@@ -86,20 +86,14 @@ In order to make our collective work fluid and smooth, we agree to follow the fo
 * [Definition of Done, aka DoD](Definition-of-Done)
 * ...
 
-
-## Resources
-Links to a selection of supplementary documents and resources related to the product can be found here in the wiki as well (to be provided). 
-
------------------
-
 ## Prototypes, Services, Assistants, Components...
 Each team will focus ideally on a small set of services, assistants or tools to develop and integrate in the whole platform.
 
 Here is a list of initial ideas being prototyped (to explore and validate the technologies involved):
 
-* Store (automation tools, using the Jumpseller API) (APO - [@henrism10](https://github.com/henrism10))
-  * [T5.3: E‐Commerce Core Features](https://github.com/FEUP-MEIC-DS-2025-26/madeinportugal.store/wiki/%5BT5.3-Prototype%5D-Shopping-Cart-Features)
-  * [T4.4: Product Categories](https://github.com/FEUP-MEIC-DS-2025-26/madeinportugal.store/wiki/%5B4.4-Prototype%5D-Product-Categories)
+* Strategic Goals and Indicators
+
+  * [Mockups for Strategic Goals and Indicators](Mockups-for-Strategic-Goals-and-Indicators)
 
 
 ## Architecture
@@ -111,3 +105,6 @@ The overall system architecture may need to follow a ...
 The chosen technological stack is ...
 
 Details about the technological architecture are documented in...
+
+## Other Resources
+Links to a selection of supplementary documents and resources related to the product can be found here in the wiki as well (to be provided). 
