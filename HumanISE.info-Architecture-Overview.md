@@ -10,10 +10,7 @@ The system serves two main user personas:
 
 HumanISE.info acts as a centralized aggregation and visualization system situated between external data providers and end users. It processes raw administrative, scholarly, and strategic data, normalizes it, and presents it via interactive dashboards.
 
-```
 ![C4 Model](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/c4-model.svg)
-
-```
 
 ### External Integrations
 
