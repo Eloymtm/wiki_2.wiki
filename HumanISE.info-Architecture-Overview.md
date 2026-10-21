@@ -32,7 +32,7 @@ HumanISE.info is structured into three distinct operational layers: **Presentati
 
 The Presentation Layer follows a microfrontend architecture, allowing domain-specific UI components to be developed, deployed, and scaled independently.
 
-The microfrontend architecture can be implemented using [Modular Federation](#) (NOTE: under decision).
+The microfrontend architecture can be implemented using [Modular Federation](#) ([NOTE: under decision](https://github.com/FEUP-MEIC-DS-2026-27/h.i/discussions/197)).
 
 #### 1.1 Dashboard UI
 * **Technology / Type:** Microfrontend Shell (Frontend). 
