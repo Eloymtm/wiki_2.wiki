@@ -36,6 +36,10 @@ The microfrontend architecture can be implemented using [Modular Federation](htt
   * Serves **Researchers** and **Coordinators**.
   * Dynamically loads and composes all microfrontend modules (Strategic Alignment, People & Teams, Publications & Venues, Projects & Grants).
 
+Example of an existing Dashboard from INESC TEC.
+
+<img width="auto" height="auto" alt="SPA UI" src="https://github.com/user-attachments/assets/8be5424d-ba4c-44ef-bb7d-0c622494a17f" />
+
 #### 1.2 Microfrontends
 * **Technology / Type:** Web Microfrontend (Frontend).
 * **Description:** Provides views and dashboards for the four different value areas, namely: 
