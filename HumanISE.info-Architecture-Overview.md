@@ -4,8 +4,7 @@ The system serves two main user personas:
 * **Researcher:** Explores R&D activities, personnel details, active projects, publication outputs, venues, and strategic alignment.
 * **Coordinator (Manager):** Monitors organizational R&D performance, manages projects and personnel structures, tracks indicators (KPIs), identifies trends, and supports strategic planning and decision-making.
 
----
-
+ 
 ## System Landscape Overview
 
 HumanISE.info acts as a centralized aggregation and visualization system situated between external data providers and end users. It processes raw administrative, scholarly, and strategic data, normalizes it, and presents it via interactive dashboards.
@@ -20,13 +19,9 @@ HumanISE.info integrates with four primary external data sources:
 3. **Projects & Grants Data Sources:** Systems hosting project portfolios, consortium details, funding allocations, proposals, and grant metrics.
 4. **Strategic Planning Data Sources:** Repositories containing institutional strategic commitments, targets, and Key Performance Indicators (KPIs).
 
----
-
 ## Architectural Layers & Container Breakdown
 
 HumanISE.info is structured into three distinct operational layers: **Presentation Layer**, **Services Layer**, and **Data Ingestion Layer**.
-
----
 
 ### 1. Presentation Layer
 
@@ -41,35 +36,16 @@ The microfrontend architecture can be implemented using [Modular Federation](#) 
   * Serves **Researchers** and **Coordinators**.
   * Dynamically loads and composes all microfrontend modules (Strategic Alignment, People & Teams, Publications & Venues, Projects & Grants).
 
-#### 1.2 Strategic Alignment Microfrontend
+#### 1.2 Microfrontends
 * **Technology / Type:** Web Microfrontend (Frontend).
-* **Description:** Provides views and dashboards for strategic objectives, R&D activity alignment, KPIs, and progress indicators.
+* **Description:** Provides views and dashboards for the four different value areas, namely: 
+  - strategic objectives, R&D activity alignment, KPIs, and progress indicators; 
+  - organizational structures, researcher profiles, team compositions, expertise maps, capacity planning, and institutional affiliations;
+  - bibliometric data, scholarly publication outputs, publication venues, impact metrics, and associated indicators;
+  - active and historical projects, consortium networks, active grant funding, proposal statuses, and financial distributions.
 * **Interactions:**
   * Loaded by **Dashboard UI**.
   * Fetches domain data via **API Gateway** over `HTTPS/JSON`.
-
-#### 1.3 People & Teams Microfrontend
-* **Technology / Type:** Web Microfrontend (Frontend).
-* **Description:** Renders organizational structures, researcher profiles, team compositions, expertise maps, capacity planning, and institutional affiliations.
-* **Interactions:**
-  * Loaded by **Dashboard UI**.
-  * Fetches domain data via **API Gateway** over `HTTPS/JSON`.
-
-#### 1.4 Publications & Venues Microfrontend
-* **Technology / Type:** Web Microfrontend (Frontend).
-* **Description:** Displays bibliometric data, scholarly publication outputs, publication venues, impact metrics, and associated indicators.
-* **Interactions:**
-  * Loaded by **Dashboard UI**.
-  * Fetches domain data via **API Gateway** over `HTTPS/JSON`.
-
-#### 1.5 Projects, Consortia & Grants Microfrontend
-* **Technology / Type:** Web Microfrontend (Frontend).
-* **Description:** Visualizes active and historical projects, consortium networks, active grant funding, proposal statuses, and financial distributions.
-* **Interactions:**
-  * Loaded by **Dashboard UI**.
-  * Fetches domain data via **API Gateway** over `HTTPS/JSON`.
-
----
 
 ### 2. Services Layer
 
@@ -82,63 +58,19 @@ The Services Layer implements a domain-driven microservices pattern. Each domain
   * Receives requests from all Microfrontends via `HTTPS/JSON`.
   * Routes incoming traffic to the respective domain backend services (`Strategic`, `People`, `Publications`, `Projects`) over `HTTPS/JSON`.
 
-#### 2.2 Strategic Alignment Services
+#### 2.2 Services
 * **Technology / Type:** Backend Service (Core Service)
-* **Description:** Encapsulates business logic for strategic objectives, organizational priorities, target KPIs, and activity mappings.
+* **Description:** Encapsulates business logic for each value area.
 * **Interactions:**
   * Handles requests routed from **API Gateway**.
-  * Performs CRUD operations on **Strategic Alignment Database**.
+  * Performs CRUD operations on the **Databases**.
   * Consumes and produces domain events on the **R&D Event Streaming Platform**.
 
-#### 2.3 Strategic Alignment Database
+#### 2.3 Databases
 * **Technology / Type:** Relational Database (Database)
-* **Description:** Stores strategic objectives, performance targets, mapping rules, and derived alignment indicators.
+* **Description:** Stores information useful for the services of each value area.
 * **Interactions:**
-  * Read/Write interactions restricted to **Strategic Alignment Services**.
-
-#### 2.4 People, Roles & Teams Services
-* **Technology / Type:** Backend Service (Core Service)
-* **Description:** Manages core domain logic for researcher identities, organizational hierarchies, team assignments, skill taxonomies, and affiliations.
-* **Interactions:**
-  * Handles requests routed from **API Gateway**.
-  * Performs CRUD operations on **People & Teams Database**.
-  * Consumes and produces domain events on the **R&D Event Streaming Platform**.
-
-#### 2.5 People & Teams Database
-* **Technology / Type:** Relational Database (Database)
-* **Description:** Stores persistent records of researchers, teams, roles, organizational units, and expertise tags.
-* **Interactions:**
-  * Read/Write interactions restricted to **People, Roles & Teams Services**.
-
-#### 2.6 Publications & Venues Services
-* **Technology / Type:** Backend Service (Core Service)
-* **Description:** Manages data pipelines and queries related to research papers, conference/journal venues, author lists, and bibliometrics.
-* **Interactions:**
-  * Handles requests routed from **API Gateway**.
-  * Performs CRUD operations on **Publications & Venues Database**.
-  * Consumes and produces domain events on the **R&D Event Streaming Platform**.
-
-#### 2.7 Publications & Venues Database
-* **Technology / Type:** Relational Database (Database)
-* **Description:** Holds records of scholarly works, venue classifications, bibliometric data, and author links.
-* **Interactions:**
-  * Read/Write interactions restricted to **Publications & Venues Services**.
-
-#### 2.8 Projects, Consortia & Grants Services
-* **Technology / Type:** Backend Service (Core Service)
-* **Description:** Owns domain logic for projects, consortia partnerships, funding bodies, grant allocations, and proposals.
-* **Interactions:**
-  * Handles requests routed from **API Gateway**.
-  * Performs CRUD operations on **Projects, Consortia & Grants Database**.
-  * Consumes and produces domain events on the **R&D Event Streaming Platform**.
-
-#### 2.9 Projects, Consortia & Grants Database
-* **Technology / Type:** Relational Database (Database)
-* **Description:** Persists project metadata, partner configurations, financial metrics, and grant status histories.
-* **Interactions:**
-  * Read/Write interactions restricted to **Projects, Consortia & Grants Services**.
-
----
+  * Read/Write interactions to its respective value area's services.
 
 ### 3. Data Ingestion Layer
 
@@ -148,34 +80,62 @@ The Data Ingestion Layer handles asynchronous data extraction, transformation, a
 * **Technology / Type:** Apache Kafka (Event Streaming)
 * **Description:** The central event backbone of the architecture. Decouples batch/streaming data ingestion processors from downstream domain microservices by handling standardized domain event delivery.
 * **Interactions:**
-  * Receives normalized domain events from all Data Processors.
+  * Receives normalized domain events from all **Data Processors**.
   * Facilitates publish-subscribe communication with Core Domain Services.
 
-#### 3.2 Strategic Alignment Data Processor
+#### 3.2 Data Processors
 * **Technology / Type:** Data Collection Service (Data Collection)
-* **Description:** Extracts raw planning data and KPI targets from source systems, normalizes the data into standard domain events, and publishes them to Kafka.
+* **Description:** Extracts raw from source systems, normalizes the data into standard domain events, and publishes them to Kafka.
 * **Interactions:**
-  * Pulls data from **Strategic Planning Data Sources**.
+  * Pulls data from the respective **Data Sources**.
   * Publishes and subscribes to events on the **R&D Event Streaming Platform**.
 
-#### 3.3 People & Teams Data Processor
-* **Technology / Type:** Data Collection Service (Data Collection)
-* **Description:** Extracts HR structures, researcher updates, and affiliation changes, transforming them into standardized events.
-* **Interactions:**
-  * Pulls data from **HR Data Sources**.
-  * Publishes and subscribes to events on the **R&D Event Streaming Platform**.
+## Why this architecture: A Cook's Tour
 
-#### 3.4 Publications & Venues Data Processor
-* **Technology / Type:** Data Collection Service (Data Collection)
-* **Description:** Ingests scholarly metadata, publication updates, and venue information from external repositories.
-* **Interactions:**
-  * Pulls data from **Scholarly Metadata Sources**.
-  * Publishes events to the **R&D Event Streaming Platform**.
+More important than to know the architecture of the system, is to understand the architectural and design problems that it addresses, what were the options, and which decisions were made.
 
-#### 3.5 Projects, Consortia & Grants Data Processor
-* **Technology / Type:** Data Collection Service (Data Collection)
-* **Description:** Ingests grant details, funding allocations, and consortium membership updates from project management systems.
-* **Interactions:**
-  * Pulls data from **Projects & Grants Data Sources**.
-  * Publishes events to the **R&D Event Streaming Platform**.
-```
+In order to design the architecture, we followed a pattern-based approach, addressing one problem at a time, selecting candidate patterns, choosing the best patterns for our context, recording the decisions using [a modified version of a minimal Architectural Decision Record](https://github.com/adr/madr), and then finally apply the patterns.
+
+### How to manage the data involved? Where to store it?
+**h.i** is a dashboard platform to visualize information gathered from, and stored in, several distinct data sources.
+
+At its essence, a dashboard can be seen as a [data-centered style system](https://kilthub.cmu.edu/articles/An_Introduction_to_Software_Architecture/6603365/files/12093737.pdf), therefore having as its core component a data repository, either a database or a blackboard, or both, serving a set of applications.
+
+### How to effectively decouple data, views and interaction?
+**h.i** is expected to provide different views over different data sources and different ways of interacting with them. It is important to have all of them as independent as possible, with loose coupling.
+
+The most common solution to the decoupling of different types of components is to organize them in [layers](https://en.wikipedia.org/wiki/Multitier_architecture), such as: presentation, services and data layers.
+
+### How to easily design, integrate and deploy new perspectives, views, and indicators in the overall dashboard?
+**h.i** is expected to allow the separation of views, data, and interaction, so that they can be developed independently and easily composable.
+
+The most common solution to this problem is addressed by [Model-View-Controller design pattern](https://en.wikipedia.org/wiki/Model–view–controller).
+
+### How to cope with data that evolves and may lead to inconsistencies?
+**h.i** is expected to provide a consolidated perspective over a myriad of data, but the dynamics of each kind of data might be a challenge.
+
+The most common solution to this problem is addressed by [Pipes-and-Filters design pattern](https://architectural-patterns.net/pipe-and-filter).
+
+### How to organize the different areas into one or more deployable/executable components?
+**h.i** is expected to deliver changes rapidly, frequently and reliably in order to keep up with the frequents change needs, and developed by many small, loosely coupled, cross-functional teams, automatically delivering into production servers as frequent as possible.
+
+The most common solution to this problem is addressed by [Microservices architecture pattern](https://martinfowler.com/articles/microservices.html).
+
+### How to scale frontend development so that many teams can work simultaneously on a large and complex product?
+**h.i** is expected to be a single page application composing different smaller applications, e.g. developed as microservices, into a whole uniform and cohesive application that can developed and deployed independently by different teams concurrently.
+
+The most common solution to this problem is addressed by [Micro Frontend architecture pattern](https://martinfowler.com/articles/micro-frontends.html).
+
+### How to deploy a service to a host without polluting the hosting environment, possibly making it unable to host incompatible applications?
+**h.i** is expected to be easy to deliver, piece by piece, team by team, without the burden of maintaing uniformity among different environments and maintaining consistency of different tools and their versions on many machines.
+
+The most common solution to this problem is addressed by [Containerized Apps pattern](https://www.cnpatterns.org/infrastructure-cloud/containerized-apps).
+
+
+### How to... ?
+Is this over? Probably not, you are invited to add more architectural problems and solutions here as they appear, need to be addressed, and decisions are made. Meanwhile, raise the problems and discuss them using GitHub Discussions.
+
+
+
+
+
