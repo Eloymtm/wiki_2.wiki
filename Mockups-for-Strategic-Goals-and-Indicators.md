@@ -12,9 +12,15 @@ Displays a simplified overview of the progress of each of the five Strategic Com
 <img width="575" height="auto" alt="StrategicCommitmentsInDashboardMockup" src="https://github.com/user-attachments/assets/d5cf0028-bf5f-416a-a84d-4c89ced5d9ce"/>
 </p>
 
-Each of the commitments would lead to its own Strategic Commitment detailed view.
+Each of the Commitments would lead to its own Strategic Commitment detailed view.
 
-## Strategic Commitment Detail 
+## Strategic Commitment Detail
+
+This view includes the evolution of total progress throughout the Commitment's Strategic Objectives, as well as an overview of the latter. It can also possibly include some of the latest events in the area.
+
+<p align="center">
+<img width="1851" height="auto" alt="StrategicCommitmentDetailMockup" src="https://github.com/user-attachments/assets/c28f6e28-a451-4317-8bce-0a301b826434" />
+</p>
 
 ## Strategic Objective
 
