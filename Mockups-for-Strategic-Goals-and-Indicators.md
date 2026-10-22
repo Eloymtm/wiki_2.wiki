@@ -26,4 +26,4 @@ This is the lowest level of the drill-down. Here is where the progress towards e
 
 ### How progress is calculated
 
-There is a defined target per Key Indicator. Each has its own data sources and calculation formula, but we expect different target types, so we can parameterize their visualization to support views for all.
+There is a defined target per Key Indicator. Each has its own data sources and calculation formula, but we expect different target types, so we can parameterize their visualization to support views for all. All the targets, identified and categorized by type of target, [can be found listed here](https://docs.google.com/spreadsheets/d/1DHme5xU_Gh_NYebBuZ2l3K7ZbN__DNenIIiB47fLVMI/edit?usp=sharing).
