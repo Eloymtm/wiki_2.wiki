@@ -6,19 +6,19 @@ Authors: Group T01G04
 
 Here are our suggestions for the DevOps of the system:
 
-# 1 -  Automated Code Formatting & Linting
-## Automatically checking that code conforms to the team's style guide for the language that is currently being submitted to the PR (e.g., indentations, variable naming, import ordering) before it can pass.
+## 1 -  Automated Code Formatting & Linting
+### Automatically checking that code conforms to the team's style guide for the language that is currently being submitted to the PR (e.g., indentations, variable naming, import ordering) before it can pass.
 
-# 2 - Dependency Vulnerability Scanning
-## Every time a developer adds or updates an external library/package (like npm or pip packages), CI automatically scans it against known security vulnerability databases.
+## 2 - Dependency Vulnerability Scanning
+### Every time a developer adds or updates an external library/package (like npm or pip packages), CI automatically scans it against known security vulnerability databases.
 
-# 3 - Automated Secret & Key Detection
-## Scanning all committed code and Pull Requests for accidentally hardcoded credentials (API keys, database passwords, tokens).
+## 3 - Automated Secret & Key Detection
+### Scanning all committed code and Pull Requests for accidentally hardcoded credentials (API keys, database passwords, tokens).
 
-# 4 - Standardized Pull Request & Issue Templates
-## Forcing every PR to auto-populate a checklist asking for specific info (e.g., "Which issue does this resolve? Have you updated the Wiki? Did you test locally?").
+## 4 - Standardized Pull Request & Issue Templates
+### Forcing every PR to auto-populate a checklist asking for specific info (e.g., "Which issue does this resolve? Have you updated the Wiki? Did you test locally?").
 
-# 5 - Continuous Integration (CI) Test Matrices
-## Running unit, integration, and contract tests across multiple system configurations or node versions simultaneously in parallel using GitHub Actions runners.
+## 5 - Continuous Integration (CI) Test Matrices
+### Running unit, integration, and contract tests across multiple system configurations or node versions simultaneously in parallel using GitHub Actions runners.
 
   
