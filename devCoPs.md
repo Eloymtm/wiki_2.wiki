@@ -2,7 +2,7 @@ The runner of github actions is running: https://github.com/organizations/FEUP-M
 
 To use it you need to specify runs-on: [self-hosted, linux, x64] in the workflows.
 
-#Authors: Group T01G04
+# Authors: Group T01G04
 
 Here are our suggestions for the DevOps of the system:
 
