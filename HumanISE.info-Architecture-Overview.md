@@ -71,7 +71,7 @@ The Services Layer implements a domain-driven microservices pattern. Each domain
   * Consumes and produces domain events on the **R&D Event Streaming Platform**.
 
 #### 2.3 Databases
-* **Technology / Type:** Relational Database (Database)
+* **Technology / Type:** Relational Database (e.g. [postgresql](https://www.postgresql.org), [ksql](https://www.confluent.io/blog/ksql-streaming-sql-for-apache-kafka/), ...)
 * **Description:** Stores information useful for the services of each value area.
 * **Interactions:**
   * Read/Write interactions to its respective value area's services.
