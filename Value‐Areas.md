@@ -174,3 +174,16 @@ The current schema is available at:
 `services/people-teams/database/init.sql`
 
 ---
+## Data Model Diagram
+
+The current diagram provides a visual representation of the entities, attributes and relationships described on this page.
+
+
+![docs/mock_database.png](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/d019d77b66b81d6f0f2de60ce5cdd01ec2b51e9b/docs/mock_database.png)
+
+> **TODO / NOTE:** Upload the final Data Model diagram to the repository/wiki and replace this note with the correct image reference.
+>
+> Example:
+> `![Researchers & Teams Data Model](../path/to/data-model.png)`
+
+---
