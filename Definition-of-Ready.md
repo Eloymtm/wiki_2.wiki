@@ -1,0 +1,11 @@
+Each **Product Backlog Item** must meet at least the following criteria before the Development Team can take it as a candidate for the work on the Sprint Backlog during Sprint Planning:
+- **Title**: The PBI has a clear and concise Title that describes the work to be done.
+- **Actionable**: The work is immediately actionable by the team.
+- **Value**: The planned deliverable has Value.
+- **Authors**: The planned deliverable has Authors.
+- **Value Area**: The planned deliverable has Value Area.
+- **PBI Type**: The planned deliverable has PBI type.
+- **Discussion**: The Product Owner and the Development Team have discussed it.
+- **Estimation**: The Development Team has estimated it.
+- **Testability**: It is testable, and the Product Owner has specified tests for it in Gherkin when necessary.
+- **Mockups**: It has mockups when necessary.
