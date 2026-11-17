@@ -8,7 +8,7 @@ APIs for projects, grants and events, owned by projects, partners, grants, event
 
 ## Architecture
 
-![VA3 architecture](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/images/va3-architecture.png)
+[![VA3 architecture](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/projects_grants_events/architecture.png?raw=true)](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/projects_grants_events/architecture.png)
 
 Source: [`va3-architecture.excalidraw`](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/images/va3-architecture.excalidraw)
 
