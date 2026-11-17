@@ -1,5 +1,3 @@
-# Projects, Grants and Events API
-
 APIs for projects, grants and events, owned by projects, partners, grants, events, software and supervisions (VA3). This page is the reference for how the three areas are built and how they connect. Update it when a decision changes.
 
 | Area | Service | Status |
