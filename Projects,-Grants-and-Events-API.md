@@ -4,7 +4,7 @@ APIs for projects, grants and events, owned by projects, partners, grants, event
 | --- | --- | --- |
 | Events | `events-service` | Exists |
 | Projects | `projects-service` | To build |
-| Grants | `grants-service` | Future |
+| Grants | `grant-funding-service-api` | Prototype ([Prototype-T04G04](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04)) |
 
 ## Architecture
 
@@ -21,7 +21,7 @@ Source: [`va3-architecture.excalidraw`](https://github.com/FEUP-MEIC-DS-2026-27/
 | --- | --- |
 | `/api/events` | `events-service` |
 | `/api/projects` | `projects-service` |
-| `/api/grants` | `grants-service` |
+| `/api/grants` | `grant-funding-service-api` |
 | `/api/search` | `search-service` |
 
 ## Events
@@ -97,7 +97,51 @@ To build. `projects-service` owns projects and is the only place that writes the
 
 ## Grants
 
-Future. `grants-service` will own grants and their funding, and will follow the same pattern: its own database and a REST API under `/api/grants`, read by the Search Service. The resource shape is not defined yet.
+Grant funding: which funder gave how much to which project and team, and the grant's status and dates. The [Grant Explorer prototype](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04) implements it with a Go API on SQLite and a React dashboard exposed as the Module Federation remote `grantDashboard`.
+
+The API is read-only: every endpoint answers `GET` and returns `405` for any other method.
+
+**Endpoints**
+
+| Request | Response |
+| --- | --- |
+| `GET /api/grants?funder=&team=&year=&theme=` | `200`, grants ordered by award date; `400` when `year` is not a positive integer |
+| `GET /api/funders` | `200`, `[{ "id": "1", "name": "Northstar Foundation" }]` |
+| `GET /api/teams` | `200`, `[{ "id": 1, "name": "Climate Research" }]` |
+| `GET /api/themes` | `200`, `[{ "id": 1, "name": "Climate" }]` |
+| `GET /api/health` | `200` `{ "status": "ok", "service": "grant-api" }`; `503` when the database is down |
+
+`/api/grants` filters, all optional:
+- `funder` matches the funder name or id.
+- `team` matches the team name.
+- `year` is the award year.
+- `theme` matches a theme name.
+
+**Grant**
+```json
+{
+  "id": 1001,
+  "projectId": 1001,
+  "title": "Community Climate Labs",
+  "funderId": "0",
+  "funder": "European Green Fund",
+  "team": "Climate Research",
+  "themes": ["Climate"],
+  "year": 2023,
+  "amount": 420000,
+  "status": "active",
+  "awardDate": "2023-01-01",
+  "expirationDate": null
+}
+```
+- `title` is the title of the funded project. A grant belongs to one project, and the project belongs to one team.
+- `themes` are the project's themes.
+- `status` is one of `pending`, `approved`, `denied`, `active`, `completed` or `expired`. A grant whose `expirationDate` has passed is set to `expired` when it is inserted or its expiration date changes.
+- `expirationDate` is `null` when the grant has no end date.
+
+**Data model**: `teams`, `funders`, `projects`, `themes`, `project_themes` and `grants`. The schema is in [`backend/data/scheme.sql`](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/main/backend/data/scheme.sql).
+
+**Kafka**: the API has an `EventPublisher` interface ready for Kafka, but the prototype uses a no-op publisher and does not connect to Kafka.
 
 ## Kafka
 
