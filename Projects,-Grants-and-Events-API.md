@@ -3,7 +3,7 @@ APIs for projects, grants and events, owned by projects, partners, grants, event
 | Area | Service | Status |
 | --- | --- | --- |
 | Events | `events-service` | Exists ([Prototype_MEIC02T1](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_MEIC02T1)) |
-| Projects | `projects-service` | To build |
+| Projects | `projects-service` | To build ([Projects-Service](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service)) |
 | Grants | `grant-funding-service-api` | Prototype ([Prototype-T04G04](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04)) |
 
 ## Architecture
@@ -73,7 +73,7 @@ The prototype repository also has a `data-generator/` that creates fake events w
 
 ## Projects
 
-To build. `projects-service` owns projects and is the only place that writes them.
+To build, in the [Projects-Service](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service) repository (empty for now). `projects-service` owns projects and is the only place that writes them.
 
 **Endpoints**
 
