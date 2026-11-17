@@ -2,7 +2,7 @@ APIs for projects, grants and events, owned by projects, partners, grants, event
 
 | Area | Service | Status |
 | --- | --- | --- |
-| Events | `events-service` | Exists |
+| Events | `events-service` | Exists ([Prototype_MEIC02T1](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_MEIC02T1)) |
 | Projects | `projects-service` | To build |
 | Grants | `grant-funding-service-api` | Prototype ([Prototype-T04G04](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04)) |
 
@@ -26,7 +26,7 @@ Source: [`va3-architecture.excalidraw`](https://github.com/FEUP-MEIC-DS-2026-27/
 
 ## Events
 
-Events are R&D happenings such as PhD defences, seminars and conferences, plus the people registered for them. `events-service` (Java 21, Spring Boot, MongoDB) already implements them.
+Events are R&D happenings such as PhD defences, seminars and conferences, plus the people registered for them. `events-service` (Java 21, Spring Boot, MongoDB) already implements them. It started as the [Events prototype](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_MEIC02T1) (`backend/`) and now lives in `federation-value-areas/services/events`.
 
 **Endpoints**
 
@@ -60,6 +60,16 @@ Events are R&D happenings such as PhD defences, seminars and conferences, plus t
 - `details` are label/value rows that change with the event type.
 
 **Registration**: request `{ "name": "...", "email": "..." }`, response adds `id`, `eventId` and `registeredAt`. Emails are stored in lowercase.
+
+**Data generator**
+
+The prototype repository also has a `data-generator/` that creates fake events with Datafaker and publishes them to Kafka:
+- Topic `events`, with the event `type` as the key.
+- One message per event type: PhD Defence, Seminar, Workshop, Talk and Conference.
+- The message is the event without `id`: `type`, `title`, `start`, `end`, `location`, `capacity`, `summary`, `details` and `keywords`.
+- `kafka/docker-compose.yml` starts a single local Kafka broker for it.
+
+`events-service` does not consume this topic yet.
 
 ## Projects
 
