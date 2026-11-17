@@ -14,9 +14,9 @@ APIs for projects, grants and events, owned by projects, partners, grants, event
 
 Source: [`va3-architecture.excalidraw`](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/images/va3-architecture.excalidraw)
 
-- **One service, one database.** Each area owns its data and is the only one that writes to it, following the Services Layer of the [architecture](HumanISE.info-Architecture-Overview).
-- **Changes go through Kafka.** Every create, update and delete is published to the area's topic. Other services read the topic instead of calling the owner's API.
-- **Search reads from Kafka, not from the services.** The Search Service consumes the topics and keeps an Elasticsearch index up to date. The micro-frontend searches through it.
+- **One repository and one database per service.** Projects, Grants and Events each own their data, following the Services Layer of the [architecture](HumanISE.info-Architecture-Overview).
+- **Search repository.** The micro-frontend searches through Elastic Search (`GET /search?`). The Search Service fills Elastic Search with data it reads from the Projects, Grants and Events services (`GET /project`, `GET /Grants`, `GET /events`).
+- **Kafka repository.** `Service "Post Events"`, with its own database, publishes events to Kafka. The Search Service consumes them to keep the search information up to date.
 - **Frontend calls go through the API Gateway**, under the public routes below.
 
 | Public route | Service |
@@ -63,8 +63,6 @@ Events are R&D happenings such as PhD defences, seminars and conferences, plus t
 
 **Registration**: request `{ "name": "...", "email": "..." }`, response adds `id`, `eventId` and `registeredAt`. Emails are stored in lowercase.
 
-**To do:** publish to `events.changes` (see [Kafka](#kafka)).
-
 ## Projects
 
 To build. `projects-service` owns projects and is the only place that writes them.
@@ -99,66 +97,27 @@ To build. `projects-service` owns projects and is the only place that writes the
 - `status` is one of `Planned`, `Active`, `On Hold`, `Completed` or `Cancelled`.
 - `priority` is one of `Low`, `Medium`, `High` or `Critical`.
 
-Every write publishes to `projects.changes`.
-
 ## Grants
 
-Future. `grants-service` will own grants and their funding, and will follow the same pattern: its own database, a REST API under `/api/grants`, and changes published to `grants.changes`. The resource shape is not defined yet.
+Future. `grants-service` will own grants and their funding, and will follow the same pattern: its own database and a REST API under `/api/grants`, read by the Search Service. The resource shape is not defined yet.
 
 ## Kafka
 
-All VA3 services use the shared Kafka broker (the R&D Event Streaming Platform), not a broker per service.
+Kafka lives in its own repository, together with `Service "Post Events"`.
 
-| Topic | Producer | Consumers |
-| --- | --- | --- |
-| `events.changes` | `events-service` | `search-service` |
-| `projects.changes` | `projects-service` | `search-service` |
-| `grants.changes` | `grants-service` | `search-service` |
-
-**Message**
-
-The key is the entity `id`, so every change to the same entity lands in the same partition, in order.
-
-```json
-{
-  "op": "upsert",
-  "id": "INE-25-0013",
-  "occurredAt": "2026-11-17T10:00:00Z",
-  "data": { "...": "the full entity, as returned by GET /api/<area>/{id}" }
-}
-```
-- `op` is `upsert` for create and update, and `delete` for delete. A `delete` message has `data: null`.
-- `data` always carries the full entity, never a partial diff, so a consumer does not need to call the owner's API.
-- Topics use `cleanup.policy=compact`, so Kafka keeps the latest message per `id` and a new consumer can rebuild its state by reading from the start.
-
-A service publishes after its database write succeeds. If the publish fails, the write still stands and the publish is retried.
+- `Service "Post Events"` stores what it receives in its own database and publishes events to Kafka.
+- The Search Service is the consumer. When an event arrives, it updates the search information in Elastic Search.
+- The Projects, Grants and Events services do not publish to Kafka.
 
 ## Search
 
-`search-service` serves one search across projects, grants and events.
+The search repository holds Elastic Search and the Search Service.
 
 **How the index stays up to date**
-1. A service writes to its database and publishes the change to its topic.
-2. `search-service` consumes the topic. On `upsert` it indexes `data` in Elasticsearch; on `delete` it removes the document.
-3. To rebuild the index, reset the consumer group and replay the topics from the start.
+1. The Search Service reads data from the domain services: `GET /project`, `GET /Grants` and `GET /events`.
+2. It indexes that data in Elastic Search.
+3. It consumes the events on Kafka and updates the index when they arrive.
 
-**Endpoint**
+**Query**
 
-`GET /api/search?q=solar&types=project,event&page=1`
-
-| Parameter | |
-| --- | --- |
-| `q` | Optional. Words, `"quoted phrases"` and `-excluded`. Empty lists everything, newest first. |
-| `types` | Optional. Any of `project`, `grant`, `event`. Defaults to all. |
-| `status`, `priority`, `projectType`, `client`, `department`, `manager` | Optional project filters. |
-| `page` | Optional. Starts at 1, 20 results per page. |
-
-```json
-{
-  "items": [{ "type": "project", "id": "INE-25-0013", "title": "Solar Power Installation - Hamburg #13", "description": "..." }],
-  "page": 1,
-  "hasMore": false
-}
-```
-
-Results of all types are ranked together, because they come from one Elasticsearch index.
+The micro-frontend sends `GET /search?` to Elastic Search, with the search terms and filters as query parameters.
