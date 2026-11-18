@@ -11,6 +11,7 @@ This PostgreSQL schema models academic publishing venues and their associated re
 - Publications, their authors, research fields, and associated files.
 - User-defined lists of academic venues.
 - Following academic venues.
+- Notifying followers when a new edition of a followed venue is added.
 - Tracking user attendance and interest in academic venues.
 - Questions and replies associated with individual event editions.
 
@@ -432,6 +433,37 @@ Constraints and behavior:
 
 **Note:** Neither `venue_question` nor `venue_question_reply` stores an authenticated user identifier. The author's identity is represented only by the `author_name` field.
 
+### 10. Venue notifications
+
+These objects announce new editions of followed venues, so that followers do not miss a call for papers. The venue lists service reads and marks them as read; it never creates them.
+
+#### `venue_notification`
+
+Stores one "new edition announced" notification per edition of a followed venue.
+
+| Column | Type | Description |
+|---|---|---|
+| `id` | `INTEGER` identity, PK | Notification identifier. |
+| `venue_id` | `INTEGER` FK | Followed academic activity the new edition belongs to. |
+| `edition_id` | `INTEGER` FK, unique | Edition that was added. |
+| `created_at` | `TIMESTAMP` | Time the notification was created; defaults to `now()`. |
+| `read_at` | `TIMESTAMP` | Time the notification was first marked as read; `NULL` while unread. |
+
+Constraints and behavior:
+
+- `venue_id` references `academic_activity(id)` and `edition_id` references `edition(id)`, both with `ON DELETE CASCADE`.
+- `edition_id` is unique, so an edition is announced at most once.
+- Rows are written only by the `trg_edition_notify` trigger below.
+
+#### `notify_new_edition_of_followed_venue()` trigger function
+
+An `AFTER INSERT` trigger on `edition` (`trg_edition_notify`) inserts a `venue_notification` row when both conditions hold:
+
+- the edition's event series is in `venue_follow` at that moment, and
+- the edition's `year` is the current year or later, so importing past editions does not announce them.
+
+Because the logic lives in the database, editions added by the conference importer, the venues seed or plain SQL all notify the same way. Following a venue does not create notifications for editions it already had.
+
 ## Relationships at a glance
 
 - `academic_activity` has one subtype row in either `journal` or `event_series`, identified by `kind`.
@@ -451,6 +483,8 @@ Constraints and behavior:
 - `edition` has many `venue_question` rows.
 - `venue_question` has many `venue_question_reply` rows.
 - Deleting an edition cascades to its questions, and deleting a question cascades to its replies.
+- `edition` has at most one `venue_notification` row, created when the edition is added to a followed venue.
+- `academic_activity` has many `venue_notification` rows; deleting the venue or the edition removes them.
 
 ## Indexes
 
@@ -476,6 +510,7 @@ In addition to primary-key and unique-constraint indexes, the schema creates the
 | `idx_publication_file_publication` | `publication_file(publication_id)` |
 | `idx_publication_file_origin` | `publication_file(publication_id, origin, version)` |
 | `idx_venue_list_item_venue` | `venue_list_item(venue_id)` |
+| `idx_venue_notification_venue` | `venue_notification(venue_id)` |
 
 ## Important implementation notes
 
@@ -491,6 +526,7 @@ In addition to primary-key and unique-constraint indexes, the schema creates the
 10. **Question and reply authorship.** Questions and replies store display names but do not reference authenticated users. If user-level ownership, moderation, or editing permissions are required, additional identity fields or foreign keys may be necessary.
 11. **Genre source.** The `genre_source` enum is defined but is not currently referenced by any table. It is intended to distinguish AI-generated and manually assigned research classifications, but that distinction is not persisted in the current schema.
 12. **Attendance format.** `edition.attendance_format` is nullable, so an unknown attendance format is represented by `NULL`, rather than a separate enum value.
+13. **Venue notifications.** Like `venue_follow`, `venue_notification` has no user identifier: notifications and their read state are shared by every user. On an existing database, create the table, trigger and index with `apps/va2/container/db/migrations/002-venue-notifications.sql` (safe to run more than once).
 
 ## Setup
 
