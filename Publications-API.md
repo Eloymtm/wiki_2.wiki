@@ -1,3 +1,5 @@
+# HumanISE: publications-api
+
 Dashboard and import service for the HumanISE.info publications radiator. It covers the user story "*As a HumanISE researcher, I want my publications to appear on the dashboard automatically*".
 
 Publications are imported from three metadata providers:
@@ -36,13 +38,13 @@ variables.
 The service listens on `:8080` by default. On startup, the backend creates the journal favorites table if it is missing. Favorites are scoped to the selected researcher's ORCID.
 
 - `GET /api/healthz` — liveness probe
-- `GET /api/researchers` — registered researchers
+- `GET /api/publication-researchers` — registered researchers
 - `GET /api/journals` — journal catalogue with ranking metadata
 - `GET /api/publications` — every stored publication, with optional `orcid`, `year_from`, `year_to`, `venue`, `page`, and `page_size` filters
 - `POST /api/publications` — add one publication to a profile by DOI; body `{ "orcid": "0000-0002-1825-0097", "doi": "10.1145/1234567.1234567" }`. Set `"downloadPdf": true` to also attach an open-access PDF when a provider has one.
 - `PUT /api/publications/{id}` — edit a stored publication's metadata and author list
-- `GET /api/researchers/{orcid}/journal-favorites` — list journal venue favorites for a researcher
-- `PUT` / `DELETE /api/researchers/{orcid}/journal-favorites/{venue}` — add or remove a favorite journal venue
+- `GET /api/publication-researchers/{orcid}/journal-favorites` — list journal venue favorites for a researcher
+- `PUT` / `DELETE /api/publication-researchers/{orcid}/journal-favorites/{venue}` — add or remove a favorite journal venue
 - `GET /api/publications/{id}/files` — list the full-text files attached to a publication
 - `POST /api/publications/{id}/files` — upload a PDF (`multipart/form-data`: `orcid`, `file`, optional `version` and `replace`)
 - `GET /api/publications/{id}/files/{fileID}` — download or open a stored PDF
@@ -63,7 +65,7 @@ Researchers and their publications are stored in the existing PostgreSQL databas
 - The venue is stored as an `academic_activity`: journals map to `journal`, and conference and workshop papers map to `event_series`.
 - `publication_file` stores every attached full text: its version (`preprint`, `postprint`, `published`), origin (`open-access` or `upload`), size, and the path on disk under `PDF_STORAGE_DIR`. At most one automatically imported open-access copy is kept per publication; uploaded versions can coexist.
 
-Running an import registers the ORCID and begins filling its publication list. The name is resolved from ORCID (falling back to OpenAlex), so the dashboard shows a real name rather than a bare identifier. Imported ORCIDs appear in `GET /api/researchers`, in the dashboard, and in any optional scheduled imports.
+Running an import registers the ORCID and begins filling its publication list. The name is resolved from ORCID (falling back to OpenAlex), so the dashboard shows a real name rather than a bare identifier. Imported ORCIDs appear in `GET /api/publication-researchers`, in the dashboard, and in any optional scheduled imports.
 
 Automatic imports are **optional and off by default**:
 
@@ -106,7 +108,7 @@ Each `POST /api/imports` returns `202 Accepted` with an import job. Job status i
 - **Graceful degradation.** If a source is unreachable or returns an error, it is marked `unavailable`, the failure is logged on the job, and the remaining sources still import. The job finishes as `partial` rather than failing outright.
 - **Full texts are optional.** Imports only download metadata by default. With `"downloadPdfs": true`, the service looks for open-access PDFs reported by OpenAlex (falling back to Unpaywall), downloads one to `PDF_STORAGE_DIR`, and attaches it with a version label. Only links the provider flags as open access are used; paywalled pages are never bypassed. Each work is tried through every candidate URL (including an HTTPS variant of plain HTTP links), HTML landing pages are inspected for `citation_pdf_url`/PDF alternate links, and transient `429`/`5xx` responses are retried. If a stored file is missing from disk, its record is dropped and the copy is downloaded again. A failed download is logged and counted in `pdfFailed`, but the metadata is still stored. This keeps imports fast when PDFs are not needed.
 
-Import jobs are kept in memory for polling; researchers and publications are persisted to PostgreSQL after each successful import. Importing a researcher also resolves their public name from ORCID (falling back to OpenAlex), so `GET /api/researchers` shows a real name instead of a bare ORCID iD.
+Import jobs are kept in memory for polling; researchers and publications are persisted to PostgreSQL after each successful import. Importing a researcher also resolves their public name from ORCID (falling back to OpenAlex), so `GET /api/publication-researchers` shows a real name instead of a bare ORCID iD.
 
 ## Debugging Setup
 
@@ -130,14 +132,16 @@ POSTGRES_USER=app POSTGRES_PASSWORD=test POSTGRES_DB=db PGADMIN_DEFAULT_EMAIL=te
 cd Publications-API-Repo/
 docker build -t publications-backend . # build the image
 
-cp .env.example .env # IMPORTANT: set all the POSTGRES variables in the .env file as they are above, adding:
-# CORS_ORIGINS=http://localhost:3000,http://localhost:3002
+cp .env.example .env # IMPORTANT: uncomment and set all the POSTGRES variables in the .env file as they are above, adding:
+# CORS_ORIGINS=http://localhost:3000,http://localhost:3002,http://127.0.0.1:3000,http://127.0.0.1:3002  # replace or add to the default value
 # POSTGRES_HOST=postgres
 # POSTGRES_PORT=5432
 # POSTGRES_SSLMODE=disable
 
-# finally start the backend with port 8004 mapped, this is what the frontend is expecting
-docker run --rm -it --env-file .env -p 8004:8080 --network container_default --name publications-backend publications-backend
+# finally start the backend with host port 8200 mapped. The h.i VA2 dev proxy forwards
+# /api/publications, /api/imports, /api/dois and /api/publication-researchers to
+# http://127.0.0.1:8200, so any other host port makes every API call from the frontend fail.
+docker run --rm -it --env-file .env -p 8200:8080 --network container_default --name publications-backend publications-backend
 
 # for the frontend (needs pnpm):
 cd h.i/federation-value-areas/
