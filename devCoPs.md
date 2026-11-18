@@ -23,3 +23,6 @@ Here are our suggestions for the DevOps of the system:
 
 ## 6 - Standardized PR Title & Conventional Commits Enforcement
 - Automatically enforcing standard prefixes on pull request titles to maintain a clean and structured commit history.
+
+## 7 - Automated Branch Naming & PR Standardization
+- Automatically validating that all incoming Pull Request titles follow the Conventional Commits specification and that source branch names conform to a standard convention (<type>/<description>), ensuring a tidy, structured, and easily traceable git history.
