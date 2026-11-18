@@ -21,4 +21,5 @@ Here are our suggestions for the DevOps of the system:
 ## 5 - Continuous Integration (CI) Test Matrices
 - Running unit, integration, and contract tests across multiple system configurations or node versions simultaneously in parallel using GitHub Actions runners.
 
-  
+## 6 - Standardized PR Title & Conventional Commits Enforcement
+- Automatically enforcing standard prefixes on pull request titles to maintain a clean and structured commit history.
