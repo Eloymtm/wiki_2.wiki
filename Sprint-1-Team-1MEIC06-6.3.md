@@ -50,7 +50,8 @@ Stories chosen for Sprint 2: [#728](https://github.com/FEUP-MEIC-DS-2026-27/h.i/
 ### What to improve
 
 - The gateway change that our protected route needed (#549) waited about three days for a review and a merge.
-- Pull request #550 was merged before its review was recorded, and some commits went straight to `main` before we learned that every change goes through a branch.
+- Pull request #550 was merged before its review was recorded.
+- Four commits went straight to `main` (the attending colleagues list, its display name in the gateway identity, and the README credit). They were made before the teacher's feedback in the Sprint 0 practical class, where he pointed out that we had made the same mistake. Since then every change of the team goes through a branch and a pull request.
 - A story of 13 points (#217) was too big for one person, and its estimate had to be raised during the sprint.
 - #216 stayed without an owner and was never started.
 - The Definition of Done page is missing from the wiki, so the team could not check its stories against it.
