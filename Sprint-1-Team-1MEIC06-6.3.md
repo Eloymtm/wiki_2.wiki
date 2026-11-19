@@ -4,7 +4,7 @@ Sprint 1 runs from 9 to 23 November 2026. Team 6.3 works in the Publications and
 
 ## Sprint Planning
 
-Planning Two moved six stories from the Product Backlog to the Sprint Backlog, ordered from most to least relevant to the venues work already done. They were estimated in Fibonacci story points (47 in total).
+Planning Two moved six stories from the Product Backlog to the Sprint Backlog, ordered from most to least relevant to the venues work already done. They were estimated in Fibonacci story points (the table shows the estimates at the end of the sprint).
 
 | Story | Points |
 |---|---|
@@ -30,7 +30,7 @@ Result of the sprint, from the Scrum board on 19 November 2026 (the Demo and Baz
 | [#216](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/216) Import catalog venue dataset | 8 | Not started. Returned to the Product Backlog |
 | [#219](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/219) External calendar integration API | 13 | Not done by this team. It moved to team 3.5 during the sprint |
 
-26 of the 47 points that the team estimated for the sprint are Done, and 5 more wait for a merge. The estimate of #217 was raised from 8 to 13 during the sprint, because it needed the login, the gateway, the backend and the frontend. Mockups were added to the stories with a user interface (#217, #220, #148).
+Of the 39 points that stayed with the team (all stories except #219), 26 are Done and 5 more wait for a merge. The estimate of #217 was raised from 8 to 13 during the sprint, because it needed the login, the gateway, the backend and the frontend. Mockups were added to the stories with a user interface (#217, #220, #148).
 
 Left out of #217: the scenario that saves the status for a personal calendar. It depends on the calendar stories of other teams ([#448](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/448), [#526](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/526)). Attendance set before the colleague list was added has no stored name and shows as "A colleague".
 
