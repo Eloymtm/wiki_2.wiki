@@ -75,11 +75,13 @@ Each action has an owner and a check, to be verified at the next retrospective.
 
 ## Happiness Meter
 
+Scale: 😀 happy, ☹️ sad.
+
 | Member | Sprint 1 |
 |---|---|
-| FranciscoAraujoPT | |
-| Kurosakimugen | |
-| tomassilva03 | |
-| RuiMNFelix | |
-| Vasco888888 | |
-| 202603365 | |
+| FranciscoAraujoPT | ☹️ |
+| Kurosakimugen | ☹️ |
+| tomassilva03 | 😀 |
+| RuiMNFelix | 😀 |
+| Vasco888888 | 😀 |
+| 202603365 | 😀 |
