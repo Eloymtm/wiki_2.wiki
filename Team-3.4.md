@@ -30,8 +30,17 @@ We were able to do all the user sories that we planned.
 The only problem we had was that one of the PO erased one of our user stories from the scrumboard (#214). We talked to them and solved the problem so that the user story appears again on the board.   
 
 ## Sprint Retrospective  
+### What went well:  
+- The communication was much better than during the Sprint 0, we were able to talk to other groups. This communication allowed us to solve problems that other groups "created".  
+- The work charge was well distributed among the four members of the group.  
+- We did every user storie that we planned on the beggining of the sprint.  
+- We interacted the right way with the scrumboard, always moving the user stories when it was needed   
 
-(TO DO)  
+### What we have to improve:  
+- For the frondend user stories we have to add the mockups to the user stories.  
+- Do a better sprint planning, last time we didn't have enough user stories so during the refinement we had to add some more.  
+- Distribute the work more evenly throughout the sprint and don't wait until the last two days to finish our user stories. 
+- Wait for more review before pushing our pull requests to the main branch of the project.   
 
 ## Happiness Meter  
 For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, 😞 BRUH, 👻 MIA.  
