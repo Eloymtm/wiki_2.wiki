@@ -1,5 +1,18 @@
 # Sprint 1
 
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Camila Correia | - |
+| Maria Mota | - |
+| Rafael Dias | - |
+| Luís Gonçalves | 3 |
+| Carlos Cerqueira | - |
+| Sofia Sousa | - |
+
 ## Sprint Retrospective
 
 This retrospective follows a less structured Sprint 0, during which discussions about technologies and architecture took place. The main objective of Sprint 1 was to expand the initial prototype's functionality and deploy the website beyond local environments.
@@ -26,6 +39,19 @@ In collaboration with other teams, we successfully achieved the following:
 
 # Sprint 2
 
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Camila Correia | - |
+| Maria Mota | - |
+| Rafael Dias | - |
+| Luís Gonçalves | - |
+| Carlos Cerqueira | - |
+| Sofia Sousa | - |
+
 ## Sprint Retrospective
 
 ### To Maintain:
@@ -38,6 +64,19 @@ In collaboration with other teams, we successfully achieved the following:
 - 
 
 # Sprint 3
+
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Camila Correia | - |
+| Maria Mota | - |
+| Rafael Dias | - |
+| Luís Gonçalves | - |
+| Carlos Cerqueira | - |
+| Sofia Sousa | - |
 
 ## Sprint Retrospective
 
