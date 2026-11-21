@@ -55,13 +55,24 @@ For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, �
 
 # Sprint 2 - publications and venues  
 ## Sprint planning  
-During our practical class, after showing to the teacher our work done during the previous sprint, we went to the scrumboard to select some user stories to do during the next sprint. Unfortunately they were none available because all the groups had taken the one existing. We talked to our PO, she noticed some groups had to many user stories and we are now waiting for them to "give up" some so we can also have user stories. In addition during this sprint we will also be working on some past user stories that weren't accepted during te retrospective of the past sprint.  
-THe following table shows the user storie we will be working on and their value:  
+During our practical class, after showing to the teacher our work done during the previous sprint, we went to the scrumboard to select some user stories to do during the next sprint. Unfortunately they were none available because all the groups had taken the one existing. We talked to our PO, she noticed some groups had to many user stories and we are now waiting for them to "give up" some so we can also have user stories. In addition during this sprint we will also be working on some past user stories that weren't accepted during te retrospective of the past sprint. We were able to select our user stories for this sprint on the 21 November 2026   
+The following table shows the user storie we will be working on and their value:  
 
 |User Storie | Points | 
 | --- | --- |  
 | #567 View adaptive publication recommendations with explanation labels | 8 |
 | #211 Remove venue from custom list | 3 |
+| #826 View the list of collaborators and their permissions on a shared venue list | 5 | 
+| #827 Grant or switch colleague permissions to "Can Edit" | 5 | 
+| #829 Revoke sharing access from custom venue list (Owner's Side) | 5 | 
+| #828 Add and remove venues in a shared list ("Can Edit") | 5 | 
+| #824 Share a custom venue list with a colleague in read-only mode | 3 | 
+| #825 View custom venuw lists shared with me in read-only mode | 3 | 
+| #830 Leave a custom venue list shared with me (Collaborator side) | 3 | 
+| #831 Receive a notification when a colleague shares a venue list with me | 2 |  
+
+This time we have more user stories because some of them are just a small refinement from the previous sprint so we consider that it will be really quick to do. 
+ 
 
  
  
