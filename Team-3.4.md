@@ -52,6 +52,17 @@ For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, �
 | Leonardo Carvalho | lccaracol | 😊 | 
 | José Ferreira | zepedro09 | 😊 |  
 
+
+# Sprint 2 - publications and venues  
+## Sprint planning  
+During our practical class, after showing to the teacher our work done during the previous sprint, we went to the scrumboard to select some user stories to do during the next sprint. Unfortunately they were none available because all the groups had taken the one existing. We talked to our PO, she noticed some groups had to many user stories and we are now waiting for them to "give up" some so we can also have user stories. In addition during this sprint we will also be working on some past user stories that weren't accepted during te retrospective of the past sprint.  
+THe following table shows the user storie we will be working on and their value:  
+
+|User Storie | Points | 
+| --- | --- |  
+| #567 View adaptive publication recommendations with explanation labels | 8 |
+| #211 Remove venue from custom list | 3 |
+
  
  
    
