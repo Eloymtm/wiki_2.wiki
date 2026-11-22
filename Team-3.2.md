@@ -13,11 +13,11 @@ Team 3.2 works in the Publications and Venues value area (VA2). Our code goes in
 
 # Sprint 0: Prototype
 
-The prototype was built in [`Prototype_T03G02`](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02), which was created on 23 October 2026, around the story [#210](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/210) *Add venue to custom list*. The team we moved the feature into `h.i`.
+The prototype was built in [`Prototype_T03G02`](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02), which was created on 23 October 2026, around the story [#210](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/210) *Add venue to custom list*. We then moved the feature into `h.i`.
 
 | Pull request | Author | Merged | Reviewed by |
 |---|---|---|---|
-| [Prototype #1](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02/pull/1) Docker configuration for frontend, backend and Postgres | diogopmac | 31 Oct (merged by atfas) | ffpacheco , joseferreira02 |
+| [Prototype #1](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02/pull/1) Docker configuration for frontend, backend and Postgres | diogopmac | 31 Oct (merged by atfas) | ffpacheco, joseferreira02 |
 | [Prototype #2](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02/pull/2) Lists API (#210) | joseferreira02 | 1 Nov | ffpacheco |
 | [Prototype #3](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02/pull/3) Lists frontend (#210) | ffpacheco | 1 Nov | joseferreira02 |
 | [Prototype #5](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_T03G02/pull/5) Move the database to PostgreSQL | diogopmac | 2 Nov | ffpacheco |
@@ -28,11 +28,12 @@ The prototype was built in [`Prototype_T03G02`](https://github.com/FEUP-MEIC-DS-
 ---
 
 # Sprint 1: Publications and Venues
+
 > Sprint 1 ran **9 to 23 November 2026**
 
 ## Sprint Planning
 
-During this second planning we chose stories related to the venues work we were already doing (custom lists, venue questions and the venue calendar), because they fit what we had built so far. There were not many stories left to choose from on the Scrum board, so we took the ones that were available and fitted our area. 
+During Planning Two we chose stories related to the venues work we were already doing (custom lists, venue questions and the venue calendar), because they fit what we had built so far. There were not many stories left to choose from on the Scrum board, so we took the ones that were available and fitted our area.
 
 | Story | Assigned to | Points |
 |---|---|---|
@@ -41,7 +42,7 @@ During this second planning we chose stories related to the venues work we were 
 | [#540](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/540) Delete a custom list | atfas, diogopmac | 3 |
 | [#221](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/221) Delete posted venue forum reply | joseferreira02, ffpacheco | 5 |
 | [#574](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/574) Filter calendar by milestone type | joseferreira02, ffpacheco | 5 |
-| [#814](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/814) Seed VA2 demo venues when the database is created (a *Task*, not a user story, created on 19 Nov during the sprint and not set to an iteration on the board) | diogopmac | 5 |
+| [#814](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/814) Seed VA2 demo venues when the database is created | diogopmac | 5 |
 
 That makes 18 points of user stories, plus 5 points for the task #814.
 
@@ -71,12 +72,12 @@ All five user stories (18 points) and the task #814 (5 points) are Done on the b
 - Every change reached `main` through a pull request. No commits went straight to `main`.
 - We worked in two pairs at the same time (atfas and diogopmac on the custom lists and venue topics, joseferreira02 and ffpacheco on the forum replies and the calendar filter), so no one waited on anyone else.
 - 4 of our 7 pull requests were approved by another member of the team before they were merged.
+- Review comments were acted on: in #819 the README note asked for by ffpacheco was added (`20b5c92`) and the edition dates pointed out by atfas were fixed (`0d7da18`) before the merge.
 - We added things that help the whole value area: the VA2 checks now run on the organization's self-hosted runner (#690), and the database now gets demo venues when it is created (#819).
 
 ### What to improve
 
 - 3 pull requests were merged without an approval: #659 and #668 (merged by someone outside the team) and #690.
-- #819 was merged after a "changes requested" review, and the answer to those changes was not recorded on GitHub.
 - Most of the work was merged at the end of the sprint: all 6 stories were merged between 18 and 22 November.
 
 ### Impediments
@@ -92,10 +93,11 @@ Each action comes out of this retrospective and will be checked at the next one 
 | Action | Owner | Check |
 |---|---|---|
 | Every pull request gets an approval from another team member before it is merged | Whole team | 0 team pull requests merged without an approval in the next sprint |
-| A "changes requested" review is answered (new commit or reply) and re-approved before merging | Author of the PR | No team pull request merged while it still had changes requested |
+| After a "changes requested" review, the reviewer approves again before the merge | Author of the PR and reviewer | No team pull request merged while it still had changes requested |
 | Each member reviews at least one pull request of the team | Whole team | Each of the 4 members has at least 1 review on a team pull request in the next sprint |
 | Open the first pull request of each story in the first week of the sprint | Whole team | Each story of the next sprint has a pull request opened before the middle of the sprint |
 | Every pull request uses `Closes #<issue>` and every story is set to the current iteration on the board | Author of the PR / Scrum Master | All stories of the next sprint are linked to their PR and appear in the right iteration on the board |
+
 ## Happiness Meter
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 ghosted
@@ -113,7 +115,7 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 ghosted
 
 ## Sprint Planning
 
-During Planning Two we chose four stories for Sprint 2. Two of them, [#611](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/611) and [#719](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/719), go together: marking notifications as read needs the notification center, so it made sense. The other two, [#725](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/725) and [#733](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/733), keep us in the venues area we worked on in Sprint 0 and Sprint 1;
+During Planning Two we chose four stories for Sprint 2. Two of them, [#611](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/611) and [#719](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/719), go together: marking notifications as read needs the notification center, so it made sense to take both. The other two, [#725](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/725) and [#733](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/733), keep us in the venues area we worked on in Sprint 0 and Sprint 1.
 
 Since we finished all the points of Sprint 1, we took more points this time (24, against 18 points of user stories in Sprint 1). All four stories are assigned to the whole team.
 
