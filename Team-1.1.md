@@ -11,7 +11,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | Rafael Dias | - |
 | Luís Gonçalves | 3 |
 | Carlos Cerqueira | - |
-| Sofia Sousa | - |
+| Sofia Sousa | 3 |
 
 ## Sprint Retrospective
 
