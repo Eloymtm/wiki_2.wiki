@@ -7,5 +7,5 @@ Each **Product Backlog Item** must meet at least the following criteria before t
 - **PBI Type**: The planned deliverable has PBI type.
 - **Discussion**: The Product Owner and the Development Team have discussed it.
 - **Estimation**: The Development Team has estimated it.
-- **Testability**: It is testable, and the Product Owner has specified tests for it in Gherkin when necessary.
+- **Acceptance Criteria & Testability**: The Product Owner has defined clear and testable Acceptance Criteria that describe the conditions required for the PBI to be accepted. Acceptance Criteria may be written as a structured list or as Gherkin scenarios (Given/When/Then), when appropriate.
 - **Mockups**: It has mockups when necessary.
