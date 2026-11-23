@@ -10,7 +10,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | Maria Mota | 3 |
 | Rafael Dias | - |
 | Luís Gonçalves | 3 |
-| Carlos Cerqueira | - |
+| Carlos Cerqueira | 3 |
 | Sofia Sousa | 3 |
 
 ## Sprint Retrospective
