@@ -6,10 +6,10 @@ Scale: 😀 (good), 😐 (neutral), 🙁 (bad) , 🫥 (ghost)
 
 | Member | Sprint 1 |
 | --- | --- |
-| António Pereira |
-| Casemiro Medeiros |
-| Guilherme Triães |
-| Lucas Fernandes |
+| António Pereira |😀
+| Casemiro Medeiros |😀
+| Guilherme Triães |😀
+| Lucas Fernandes |😀
 
 ## Sprint 1
 
