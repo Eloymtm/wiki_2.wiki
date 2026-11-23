@@ -46,15 +46,19 @@ Result of the sprint, from GitHub on 22 November 2026:
 ## Sprint Retrospective
 
 ### What went well
-
+- Pull request were reviewed from other teams devs
+- All PBIs were implemented.
+- Good coordination within the team
 
 
 ### What to improve
-
+- Better communication between teams and POs
+- Improve understanding and integration time for all teams within sprint.
+- Technical Debt is still needed in order to make everything coordinator 
 
 
 ### Impediments
-
+- Authentication was introduced without being ready and created bugs in implemented version with backend integration. 
 
 
 ## Happiness Meter
@@ -63,12 +67,12 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 ghosted
 
 | Member | Git username | Sprint 1 |
 |---|---|---|
-| Afonso Poças | `afonsocp35` |  |
-| Catarina Guimarães | `Catarina-Guimaraes` |  |
-| Diogo Sousa | `DiogoSousa25` |  |
-| Inês Oliveira | `inesroliveira` |  |
-| Pedro Ribas | `pedroRibas372` |  |
-| Sara García | `staragarcia` |  |
+| Afonso Poças | `afonsocp35` | 😀 |
+| Catarina Guimarães | `Catarina-Guimaraes` | 😀 |
+| Diogo Sousa | `DiogoSousa25` | 😀 |
+| Inês Oliveira | `inesroliveira` | 😀 |
+| Pedro Ribas | `pedroRibas372` | 😀 |
+| Sara García | `staragarcia` | 😀 |
 
 
 ---
