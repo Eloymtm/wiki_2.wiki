@@ -8,7 +8,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | Camila Correia | 3 |
 | Maria Mota | 3 |
-| Rafael Dias | - |
+| Rafael Dias | 3 |
 | Luís Gonçalves | 3 |
 | Carlos Cerqueira | 3 |
 | Sofia Sousa | 3 |
