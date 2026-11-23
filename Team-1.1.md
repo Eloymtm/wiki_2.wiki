@@ -7,7 +7,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | Member | Happiness |
 | --- | --- |
 | Camila Correia | - |
-| Maria Mota | - |
+| Maria Mota | 3 |
 | Rafael Dias | - |
 | Luís Gonçalves | 3 |
 | Carlos Cerqueira | - |
