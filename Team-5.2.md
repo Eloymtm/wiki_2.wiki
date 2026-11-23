@@ -22,11 +22,11 @@ The prototype was built in [Prototype_1MEIC05T02](https://github.com/FEUP-MEIC-D
 > Sprint 1 ran **9 to 23 November 2026**
 
 ## Sprint Planning
-During Planning Sprint 1, the team committed to 8 story points across the following user stories and technical debt items:
+During Planning Sprint 1, the Product Owners shared a list of user stories on Discord organized by team. From the Team Management section, the team selected the two core user stories ([#83](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/83) and [#94](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/94)), alongside an additional technical debt item ([#578](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/578)) to integrate the researcher routes into the unified VA backend.
 
 | Story | Assigned to | Points |
 |---|---|---|
-| [#578](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/578) Researcher routes added to unified VA backend | Pedro Ribas (`pedroRibas372`) | - |
+| [#578](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/578) Researcher routes added to unified VA backend | Pedro Ribas (`pedroRibas372`) | 5 |
 | [#83](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/83) View Team Members, Expertise, and Capabilities | Sara García (`staragarcia`) | 5 |
 | [#94](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/94) Receive Alerts for Approaching Contract and Scholarship End Dates | Diogo Sousa (`DiogoSousa25`), Afonso Poças (`afonsocp35`), Pedro Ribas (`pedroRibas372`) | 3 |
 
@@ -37,7 +37,7 @@ Result of the sprint, from GitHub on 22 November 2026:
 
 | Story | Points | Result |
 |---|---|---|
-| [#578](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/578) Researcher routes added to unified VA backend | - | Accepted |
+| [#578](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/578) Researcher routes added to unified VA backend | 5 | Accepted |
 | [#83](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/83) View Team Members, Expertise, and Capabilities | 5 | Accepted |
 | [#94](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/94) Receive Alerts for Approaching Contract and Scholarship End Dates | 3 | Accepted |
 
@@ -56,13 +56,6 @@ Result of the sprint, from GitHub on 22 November 2026:
 ### Impediments
 
 
-
-### Action points (verifiable)
-
-Each action comes out of this retrospective and will be checked at the next one (end of Sprint 2).
-
-| Action | Owner | Check |
-|---|---|---|
 
 ## Happiness Meter
 
