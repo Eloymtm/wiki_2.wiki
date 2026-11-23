@@ -14,14 +14,14 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | Tomás Esteves | - |
 
 ## Sprint Retrospective
-
+-
 
 
 ### To Maintain
-
+-
 
 ### To Improve
-
+-
 
 ### Actionable Steps
 
