@@ -11,11 +11,9 @@
 ---
 
 # Sprint 0: Prototype
+The prototype was built in [Prototype_1MEIC05T02](https://github.com/FEUP-MEIC-DS-2026-27/Prototype_1MEIC05T02), which was created on 19 October 2026, around the story [#93](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/93) View Researcher Contract and Scholarship Information. We then moved the feature into h.i.
 
 
-| Pull request | Author | Merged | Reviewed by |
-
----
 
 # Sprint 1: People and Teams
 
