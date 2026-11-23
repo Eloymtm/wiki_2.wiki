@@ -19,18 +19,18 @@ The estimate of #217 was raised from 8 to 13 during the sprint, because it neede
 
 ## Sprint Review
 
-Result of the sprint, from the Scrum board on 19 November 2026 (the Demo and Bazaar were the same day):
+Result of the sprint, from the Scrum board on 23 November 2026:
 
 | Story | Points | Result |
 |---|---|---|
 | [#217](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/217) Toggle venue attendance status | 13 | Done. Pull request [#550](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/550), plus the list of attending colleagues with their names |
 | [#148](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/148) Notify new edition of followed venue | 8 | Done. Pull request [#662](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/662) |
 | [#209](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/209) View one-sentence venue summary | 5 | Done. Pull request [#638](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/638) |
-| [#220](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/220) Filter attended venues history by role | 5 | Pull request [#762](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/762) is reviewed and approved and waits for its merge |
-| [#216](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/216) Import catalog venue dataset | 8 | Not started. Returned to the Product Backlog |
+| [#220](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/220) Filter attended venues history by role | 5 | Done. Pull request [#762](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/762), merged on 19 November |
+| [#216](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/216) Import catalog venue dataset | 8 | Not started. We returned it to the Product Backlog, and on 19 November the Product Owner moved it back to the Sprint Backlog, without an iteration |
 | [#219](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/219) External calendar integration API | 13 | Not done by this team. It moved to team 3.5 during the sprint |
 
-Of the 39 points that stayed with the team (all stories except #219), 26 are Done and 5 more wait for a merge. The estimate of #217 was raised from 8 to 13 during the sprint, because it needed the login, the gateway, the backend and the frontend. Mockups were added to the stories with a user interface (#217, #220, #148).
+Of the 39 points that stayed with the team (all stories except #219), 31 are Done. The estimate of #217 was raised from 8 to 13 during the sprint, because it needed the login, the gateway, the backend and the frontend. Mockups were added to the stories with a user interface (#217, #220, #148).
 
 Left out of #217: the scenario that saves the status for a personal calendar. It depends on the calendar stories of other teams ([#448](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/448), [#526](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/526)). Attendance set before the colleague list was added has no stored name and shows as "A colleague".
 
@@ -42,7 +42,7 @@ Stories chosen for Sprint 2: [#728](https://github.com/FEUP-MEIC-DS-2026-27/h.i/
 
 ### What went well
 
-- Four stories were finished and reviewed, and the demo showed them working in the shared platform.
+- Four stories were finished, merged and reviewed, and the demo showed them working in the shared platform.
 - The attendance story was tested end to end with the real shell, login and gateway before it was merged. That found two real problems: a gateway route that broke every app container, and a missing secret in the local setup.
 - Pull requests of the team got reviews from other members, and a continuous integration workflow now runs the VA2, auth BFF and venue-lists tests on pull requests (#619).
 - Mockups were added to the stories that have a user interface.
