@@ -45,33 +45,11 @@ Other changes users and other teams can see:
 - The Kafka repository runs a shared broker that any group can join with its own consumer group. Its README documents the message format.
 - The wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) describes how search gets data from every service in the value area.
 
-### Not finished
-
-[h.i#602](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/602) asked for `projects`, `grants` and `events` topics. Only `projects` exists so far, so grant and event data can't reach search yet. That part has to go back into the backlog.
-
 ### How the work went through review
 
 We merged 18 pull requests across the four repositories. 17 of them had an approval from another member before the merge. [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610) went in without a recorded review.
 
 We closed [h.i#652](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/652) without merging it, because another pull request had already fixed the search proxy.
-
-### Next sprint
-
-The Sprint 2 backlog has three items. None of them has an assignee yet.
-
-| Item | Value | Points |
-| --- | --- | --- |
-| Project Details | Medium | 21 |
-| Project Filter Search | Low | not estimated |
-| Similar Project Detection | Low | not estimated |
-
-Before Sprint 2 starts, these need attention:
-
-- Project Details is 21 points, more than half of what we delivered in all of Sprint 1. It should be split.
-- Project Filter Search and Similar Project Detection have no estimate.
-- Project Filter Search has the same title as [h.i#519](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/519), which we delivered in this sprint. We need to check whether it repeats that story or extends it.
-- All three are draft items on the board. A draft can't be linked to a pull request, so each one has to become an issue before work starts.
-
 
 ## Happiness Meters
 
