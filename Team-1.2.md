@@ -25,21 +25,21 @@ Sprint 0 was mostly exploratory. We focused on choosing the tech stack and agree
 
 ### What We Delivered
 Working alongside the other teams, we:
-- ✅ Displayed every Strategic Commitment, Objective and Indicator in the interface
-- ✅ Added search and filtering
-- ✅ Deployed the dashboard to the INESC TEC server
+- Displayed every Strategic Commitment, Objective and Indicator in the interface
+- Added search and filtering
+- Deployed the dashboard to the INESC TEC server
 
-### 👍 What Went Well
+### What Went Well
 - **Communication:** fast feedback inside the team and with the other teams kept blockers short.
 - **Prioritisation:** we focused on the essentials first, which let us reach the sprint goal.
 - **Testing:** new features came with tests, so we had fewer regressions.
 - **Documentation:** decisions and setup steps were written down as we went.
 
-### 👎 What Could Be Better
+### What Could Be Better
 - **Planning:** tasks were sometimes vague, and it wasn't always clear who owned what.
 - **Code reviews:** large pull requests made reviews slow and shallow.
 
-### 🎯 Action Items
+### Action Items
 
 | # | Action | Owner | Status |
 | :---: | :--- | :--- | :---: |
@@ -76,13 +76,13 @@ Working alongside the other teams, we:
 ### What We Delivered
 - 
 
-### 👍 What Went Well
+### What Went Well
 - 
 
-### 👎 What Could Be Better
+### What Could Be Better
 - 
 
-### 🎯 Action Items
+### Action Items
 
 | # | Action | Owner | Status |
 | :---: | :--- | :--- | :---: |
@@ -115,13 +115,13 @@ Working alongside the other teams, we:
 ### What We Delivered
 - 
 
-### 👍 What Went Well
+### What Went Well
 - 
 
-### 👎 What Could Be Better
+### What Could Be Better
 - 
 
-### 🎯 Action Items
+### Action Items
 
 | # | Action | Owner | Status |
 | :---: | :--- | :--- | :---: |
