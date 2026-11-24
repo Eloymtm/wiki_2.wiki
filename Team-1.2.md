@@ -79,24 +79,16 @@ These results come from the Scrum board on **19 November 2026**, during our spri
 
 ## Happiness Meter
 
-We measure team morale the same way we would check a server's health, using HTTP status codes:
-
-| Status | Meaning |
-| --- | --- |
-| `200 OK` | Running smoothly: motivated and happy with the sprint |
-| `202 Accepted` | Doing well, with a few things still being processed |
-| `304 Not Modified` | Neutral: nothing special, business as usual |
-| `429 Too Many Requests` | Overloaded: too much work or pressure |
-| `503 Service Unavailable` | Burnt out or barely present this sprint |
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 | Member | Git username | Sprint 1 |
 | --- | --- | :---: |
-| Ana Beatriz Pinto | `anabspinto` | `200 OK` |
-| Dinis Silva | `DinisBSilva` | `200 OK` |
-| Eduardo Brito | `EDbrito-99` | `200 OK` |
-| João Ferreira | `Forreca05` | `200 OK` |
-| João Marques | `jPMm7` | `200 OK` |
-| Micael Rotaru | `Celllier` | `200 OK` |
+| Ana Beatriz Pinto | `anabspinto` | 3 |
+| Dinis Silva | `DinisBSilva` | 3 |
+| Eduardo Brito | `EDbrito-99` | 3 |
+| João Ferreira | `Forreca05` | 3 |
+| João Marques | `jPMm7` | 3 |
+| Micael Rotaru | `Celllier` | 3 |
 
 ---
 
@@ -160,13 +152,13 @@ _To be completed at the end of the sprint._
 
 ## Happiness Meter
 
-Same scale as Sprint 1: `200 OK` · `202 Accepted` · `304 Not Modified` · `429 Too Many Requests` · `503 Service Unavailable`
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 | Member | Git username | Sprint 1 | Sprint 2 |
 | --- | --- | :---: | :---: |
-| Ana Beatriz Pinto | `anabspinto` | `200 OK` | |
-| Dinis Silva | `DinisBSilva` | `200 OK` | |
-| Eduardo Brito | `EDbrito-99` | `200 OK` | |
-| João Ferreira | `Forreca05` | `200 OK` | |
-| João Marques | `jPMm7` | `200 OK` | |
-| Micael Rotaru | `Celllier` | `200 OK` | |
+| Ana Beatriz Pinto | `anabspinto` | 3 | |
+| Dinis Silva | `DinisBSilva` | 3 | |
+| Eduardo Brito | `EDbrito-99` | 3 | |
+| João Ferreira | `Forreca05` | 3 | |
+| João Marques | `jPMm7` | 3 | |
+| Micael Rotaru | `Celllier` | 3 | |
