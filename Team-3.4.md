@@ -1,79 +1,148 @@
-# Sprint 1 . publications and venues  
-## Sprint Planning  
-For the planning two during our practical class we choose 8 user stories to be completed by the end of the Sprint. We moved them from the `Product Backlog` to the `Sprint Backlog`. We estimated them using the Fibonacci story points.  
-The following table shows the user stories and their value:  
-| User Story | Points | 
-| --- | --- | 
-| #152 Ask questions about a venue | 5 | 
-| #215 Reply to venue question | 3 |
-| #211 Remove venue from custom list | 3 |
-| #564 View personal publication viewing history | 3 | 
-| #563 Opt-in or opt-out of publication viewing history tracking | 3 |
-| #566 Delete entries from publication viewing history | 3 | 
-| #567 View adaptive publication recommendations with explanation labels | 8 | 
-| #214 Sort venues by speaker publication record | 3 |  
+# Sprint 1 – Publications and Venues
 
-## Sprint Review  
-Result of the sprint, from the Scrum board on 20 November 2026 (during our sprint review with the professor in the practical class):  
-| User Story | Points | Result |
-| --- | --- | --- |
-| #152 Ask questions about a venue | 5 | Done. Pull request #596 |
-| #215 Reply to venue question | 3 | Done. Pull request #596 | 
-| #211 Remove venue from custom list | 3 | Done. Pull request #636 |
-| #564 View personal publication viewing history | 3 | Done. Pull request #717 | 
-| #563 Opt-in or opt-out of publication viewing history tracking | 3 | Done. Pull request #717 | 
-| #566 Delete entries from publication viewing history | 3 | Done. Pull request #717 |
-| #567 View adaptive publication recommendations with explanation labels | 8 | Done. Pull request #682 |
-| #214 Sort venues by speaker publication record | 3 | Done. Pull request #683 |  
+## Sprint Planning
 
-We were able to do all the user sories that we planned.  
-The only problem we had was that one of the PO erased one of our user stories from the scrumboard (#214). We talked to them and solved the problem so that the user story appears again on the board.   
+**Sprint goal:** _To be defined_
 
-## Sprint Retrospective  
-### What went well:  
-- The communication was much better than during the Sprint 0, we were able to talk to other groups. This communication allowed us to solve problems that other groups "created".  
-- The work charge was well distributed among the four members of the group.  
-- We did every user storie that we planned on the beggining of the sprint.  
-- We interacted the right way with the scrumboard, always moving the user stories when it was needed   
+During the practical class, we selected the user stories for this sprint and moved them from the `Product Backlog` to the `Sprint Backlog`. Each story was estimated in story points on the Fibonacci scale.
 
-### What we have to improve:  
-- For the frondend user stories we have to add the mockups to the user stories.  
-- Do a better sprint planning, last time we didn't have enough user stories so during the refinement we had to add some more.  
-- Distribute the work more evenly throughout the sprint and don't wait until the last two days to finish our user stories. 
-- Wait for more review before pushing our pull requests to the main branch of the project.   
+| User Story | Points |
+| --- | :---: |
+| | |
+| | |
+| | |
+| | |
+| | |
+| **Total** | |
 
-## Happiness Meter  
-For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, 😞 BRUH, 👻 MIA.  
+## Sprint Review
 
-| Member | Git username | Sprint 1 |  
-| --- | --- | --- |  
-| Ana Luís Carvalho | analuispsc | 😊 | 
-| Emilie Kernivinen | emilie-kernivinen | 😊 | 
-| Leonardo Carvalho | lccaracol | 😊 | 
-| José Ferreira | zepedro09 | 😊 |  
+These results come from the Scrum board on **20 November 2026**, during our sprint review with the professor in the practical class.
 
+| User Story | Points | Result | Pull Request |
+| --- | :---: | --- | --- |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
-# Sprint 2 - publications and venues  
-## Sprint planning  
-During our practical class, after showing to the teacher our work done during the previous sprint, we went to the scrumboard to select some user stories to do during the next sprint. Unfortunately they were none available because all the groups had taken the one existing. We talked to our PO, she noticed some groups had to many user stories and we are now waiting for them to "give up" some so we can also have user stories. In addition during this sprint we will also be working on some past user stories that weren't accepted during te retrospective of the past sprint. We were able to select our user stories for this sprint on the 21 November 2026   
-The following table shows the user storie we will be working on and their value:  
+### Sprint Metrics
 
-|User Storie | Points | 
-| --- | --- |  
-| #567 View adaptive publication recommendations with explanation labels | 8 |
-| #211 Remove venue from custom list | 3 |
-| #826 View the list of collaborators and their permissions on a shared venue list | 5 | 
-| #827 Grant or switch colleague permissions to "Can Edit" | 5 | 
-| #829 Revoke sharing access from custom venue list (Owner's Side) | 5 | 
-| #828 Add and remove venues in a shared list ("Can Edit") | 5 | 
-| #824 Share a custom venue list with a colleague in read-only mode | 3 | 
-| #825 View custom venuw lists shared with me in read-only mode | 3 | 
-| #830 Leave a custom venue list shared with me (Collaborator side) | 3 | 
-| #831 Receive a notification when a colleague shares a venue list with me | 2 |  
+| Metric | Value |
+| --- | :---: |
+| Planned story points | |
+| Completed story points | |
+| Accepted story points | |
+| User stories carried over | |
 
-This time we have more user stories because some of them are just a small refinement from the previous sprint so we consider that it will be really quick to do. 
- 
+**Issues during the sprint:** _To be completed_
 
- 
- 
-   
+## Sprint Retrospective
+
+### What Went Well
+- Communication was much better than in Sprint 0. Talking regularly with other groups helped us quickly solve problems caused by overlapping work.
+- The workload was evenly split among the four members of the group.
+- We finished every user story planned at the start of the sprint.
+- We kept the Scrum board up to date, moving each user story whenever its status changed.
+
+### What Could Be Improved
+- Frontend user stories did not include mockups, which made the expected result less clear.
+- Sprint planning was too light: we didn't select enough user stories and had to add more during refinement.
+- Work piled up at the end. Most user stories were only finished in the last two days.
+- Some pull requests were merged into `main` before they had enough reviews.
+- Acceptance criteria were not checked carefully enough before marking user stories as done.
+
+### Action Items
+
+| # | Action | Owner |
+| :---: | --- | --- |
+| 1 | Attach a mockup to every frontend user story before implementation starts | Whole team |
+| 2 | Select enough user stories during planning to fill the full sprint | Whole team |
+| 3 | Set internal mid-sprint checkpoints so work is spread across the whole sprint | Whole team |
+| 4 | Require at least one approved review before merging a pull request into `main` | Whole team |
+| 5 | Review the acceptance criteria of each user story before marking it as done | Whole team |
+
+## Happiness Meter
+
+We measure team morale the same way we would check a server's health, using HTTP status codes:
+
+| Status | Meaning |
+| --- | --- |
+| `200 OK` | Running smoothly: motivated and happy with the sprint |
+| `202 Accepted` | Doing well, with a few things still being processed |
+| `304 Not Modified` | Neutral: nothing special, business as usual |
+| `429 Too Many Requests` | Overloaded: too much work or pressure |
+| `503 Service Unavailable` | Burnt out or barely present this sprint |
+
+| Member | Git username | Sprint 1 |
+| --- | --- | :---: |
+| Member 1 | `username1` | `200 OK` |
+| Member 2 | `username2` | `200 OK` |
+| Member 3 | `username3` | `200 OK` |
+| João Ferreira | `forreca05` | `200 OK` |
+
+---
+
+# Sprint 2 – Publications and Venues
+
+## Sprint Planning
+
+**Sprint goal:** _To be defined_
+
+After presenting our Sprint 1 work to the professor, we went to the Scrum board to choose the user stories for the next sprint. We selected them on **21 November 2026**. We will also keep working on any user stories from Sprint 1 that were not accepted during the review.
+
+| User Story | Points | Notes |
+| --- | :---: | --- |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| **Total** | | |
+
+### Risks
+-
+
+## Sprint Review
+
+_To be completed at the end of the sprint._
+
+| User Story | Points | Result | Pull Request |
+| --- | :---: | --- | --- |
+| | | | |
+
+## Sprint Retrospective
+
+### Review of Sprint 1 Action Items
+
+| # | Action | Result |
+| :---: | --- | --- |
+| 1 | Mockups for frontend user stories | |
+| 2 | Better sprint planning | |
+| 3 | Mid-sprint checkpoints | |
+| 4 | Reviews before merging | |
+| 5 | Checking acceptance criteria | |
+
+### What Went Well
+-
+
+### What Could Be Improved
+-
+
+### Action Items
+
+| # | Action | Owner |
+| :---: | --- | --- |
+| | | |
+
+## Happiness Meter
+
+Same scale as Sprint 1: `200 OK` · `202 Accepted` · `304 Not Modified` · `429 Too Many Requests` · `503 Service Unavailable`
+
+| Member | Git username | Sprint 1 | Sprint 2 |
+| --- | --- | :---: | :---: |
+| Member 1 | `username1` | `200 OK` | |
+| Member 2 | `username2` | `200 OK` | |
+| Member 3 | `username3` | `200 OK` | |
+| João Ferreira | `forreca05` | `200 OK` | |
