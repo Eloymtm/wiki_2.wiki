@@ -2,7 +2,7 @@
 
 ## Happiness Meters
 
-Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 | Member | Happiness |
 | --- | --- |
@@ -29,7 +29,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Happiness Meters
 
-Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 | Member | Happiness |
 | --- | --- |
@@ -55,7 +55,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Happiness Meters
 
-Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 | Member | Happiness |
 | --- | --- |
