@@ -5,10 +5,10 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 | Member |  Happiness |
 | ------ | ---------- |
-| Luís Bento |  |
-| Gonçalo Santos |  |
-| Sara Ribeiro |  |
-| Lucas Alfonsi |  |
+| Luís Bento | 3 |
+| Gonçalo Santos | 3 |
+| Sara Ribeiro | 3 |
+| Lucas Alfonsi | 3 |
 
 ## Sprint Retrospective
 
