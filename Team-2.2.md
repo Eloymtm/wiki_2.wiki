@@ -8,16 +8,16 @@ We took 7 items into the sprint, worth 34 points. The Product Owner accepted all
 
 ### Delivered items
 
-| Item | Type | Value | Points | Assignees | Pull requests | Approved by |
-| --- | --- | --- | --- | --- | --- | --- |
-| [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) Publish the Search Service as a Docker image | Task | Medium | 5 | João Pinto, Rafael Araújo | [Search-Service#9](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/9), [h.i#512](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/512) | João Pinto, Rafael Araújo |
-| [h.i#519](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/519) Project filter search | User Story | Medium | 3 | Leonor Bidarra, Sandro Sousa | [Search-Service#13](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/13), [h.i#555](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/555) | João Pinto, Rafael Araújo, Sandro Sousa |
-| [Search-Service#15](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/15) Elastic search | Task | Low | 3 | Leonor Bidarra, Sandro Sousa | [Search-Service#16](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/16) | João Pinto |
-| [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) Search Service architecture | Task | High | 5 | Whole team | [h.i#595](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/595), wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) | Rafael Araújo |
-| [h.i#603](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/603) Projects Service with its database | Task | Medium | 5 | João Pinto, Rafael Araújo | [Projects-Service#1](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service/pull/1), [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610), [h.i#650](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/650) | João Pinto, Rafael Araújo |
-| [h.i#602](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/602) Shared Kafka repository with a random events publisher | Task | Medium | 5 | Leonor Bidarra, Rafael Araújo | [Kafka#1](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/1), [Kafka#2](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/2), [Kafka#3](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/3), [h.i#664](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/664) | João Pinto, Rafael Araújo |
-| [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) Kafka consumer in the Search Service | Task | High | 8 | João Pinto, Rafael Araújo | [Search-Service#17](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/17), [Search-Service#18](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/18) | João Pinto |
-| Total | | | 34 | | | |
+| Item | Type | Value | Points | Pull requests |
+| --- | --- | --- | --- | --- |
+| [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) Publish the Search Service as a Docker image | Task | Medium | 5 | [Search-Service#9](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/9), [h.i#512](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/512) |
+| [h.i#519](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/519) Project filter search | User Story | Medium | 3 | [Search-Service#13](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/13), [h.i#555](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/555) |
+| [Search-Service#15](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/15) Elastic search | Task | Low | 3 | [Search-Service#16](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/16) |
+| [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) Search Service architecture | Task | High | 5 | [h.i#595](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/595), wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) |
+| [h.i#603](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/603) Projects Service with its database | Task | Medium | 5 | [Projects-Service#1](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service/pull/1), [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610), [h.i#650](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/650) |
+| [h.i#602](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/602) Shared Kafka repository with a random events publisher | Task | Medium | 5 | [Kafka#1](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/1), [Kafka#2](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/2), [Kafka#3](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/3), [h.i#664](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/664) |
+| [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) Kafka consumer in the Search Service | Task | High | 8 | [Search-Service#17](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/17), [Search-Service#18](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/18) |
+| Total | | | 34 | |
 
 ### What changed in the product
 
@@ -79,12 +79,12 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 | Member | Happiness |
 | --- | --- |
-| João Bettencourt | - |
-| João Pinto | - |
-| Leonor Bidarra | - |
-| Rafael Araújo | - |
-| Sandro Sousa | - |
-| Tomás Linhares | - |
+| João Bettencourt | 😀 |
+| João Pinto | 😀 |
+| Leonor Bidarra | 😀 |
+| Rafael Araújo | 😀 |
+| Sandro Sousa | 😀 |
+| Tomás Linhares | 😀 |
 
 ## Sprint Retrospective
 
