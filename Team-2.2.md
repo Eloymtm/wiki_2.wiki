@@ -73,7 +73,6 @@ We closed [h.i#652](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/652) withou
 | Write `Closes #N` in every pull request description | Pull request author | Every closed Sprint 2 issue has a linked pull request |
 | Leave at least one written comment before approving a pull request above 300 changed lines | Reviewer | Every Sprint 2 pull request above 300 lines has a review comment |
 | Merge only after an approval | Whole team | No Sprint 2 pull request merged without an approval |
-| Every member authors at least one pull request | Whole team | Sprint 2 pull requests come from all six members |
 
 ## Happiness Meters
 
