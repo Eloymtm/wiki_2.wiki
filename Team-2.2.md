@@ -66,15 +66,28 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 ## Sprint Retrospective
 
-
 ### To Maintain
--
+- Every change reached `main` through a pull request. Apart from the first commit of the two new repositories, nobody in the team committed straight to `main` in Sprint 1.
+- We finished every item in the Sprint Backlog, 34 of 34 points, and closed all 7 by 19 November.
+- Another member approved 17 of the 18 merged pull requests before the merge.
+- The two new repositories, [Kafka](https://github.com/FEUP-MEIC-DS-2026-27/Kafka) and [Projects-Service](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service), started with CI and a CONTRIBUTING guide.
 
 ### To Improve
--
+- None of the 18 pull requests has a written review comment. An approval with no comment tells the author nothing. Big pull requests got approved fast, too. [Projects-Service#1](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service/pull/1) added 2,068 lines and had its approval about an hour after it opened.
+- We merged [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610) without an approval.
+- We created some issues after the work was done. [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) and [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) came after their pull requests. [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) was opened and closed in the same minute, a day after its pull requests merged. The board showed the work only once it was over.
+- Pull requests didn't reference their issues, so 4 of the 7 issues had no linked pull request when the sprint ended.
+- Pull requests came from three of the six members.
 
 ### Actionable Steps
--
+
+| Action | Owner | Check |
+| --- | --- | --- |
+| Create each issue at Sprint Planning, before any work on it | Whole team | Every Sprint 2 issue exists before its first pull request |
+| Write `Closes #N` in every pull request description | Pull request author | Every closed Sprint 2 issue has a linked pull request |
+| Leave at least one written comment before approving a pull request above 300 changed lines | Reviewer | Every Sprint 2 pull request above 300 lines has a review comment |
+| Merge only after an approval | Whole team | No Sprint 2 pull request merged without an approval |
+| Every member authors at least one pull request | Whole team | Sprint 2 pull requests come from all six members |
 
 # Sprint 2
 
