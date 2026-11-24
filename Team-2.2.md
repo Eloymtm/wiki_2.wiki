@@ -4,26 +4,21 @@
 
 Sprint 1 ran from 9 to 23 November 2026. Team 2.2 builds project search for the Projects, Consortia & Grants value area (VA3).
 
-We took 7 items into the sprint, worth 34 points. The Product Owner accepted all 7, so we delivered 34 of 34 points. The work spans four repositories, [h.i](https://github.com/FEUP-MEIC-DS-2026-27/h.i), [Search-Service](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service), [Kafka](https://github.com/FEUP-MEIC-DS-2026-27/Kafka) and [Projects-Service](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service).
+The Product Owner accepted all 7 items of the Sprint Backlog, 34 of 34 points.
 
-### Delivered items
-
-| Item | Type | Value | Points | Pull requests |
-| --- | --- | --- | --- | --- |
-| [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) Publish the Search Service as a Docker image | Task | Medium | 5 | [Search-Service#9](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/9), [h.i#512](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/512) |
-| [h.i#519](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/519) Project filter search | User Story | Medium | 3 | [Search-Service#13](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/13), [h.i#555](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/555) |
-| [Search-Service#15](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/15) Elastic search | Task | Low | 3 | [Search-Service#16](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/16) |
-| [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) Search Service architecture | Task | High | 5 | [h.i#595](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/595), wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) |
-| [h.i#603](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/603) Projects Service with its database | Task | Medium | 5 | [Projects-Service#1](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service/pull/1), [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610), [h.i#650](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/650) |
-| [h.i#602](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/602) Shared Kafka repository with a random events publisher | Task | Medium | 5 | [Kafka#1](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/1), [Kafka#2](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/2), [Kafka#3](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/3), [h.i#664](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/664) |
-| [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) Kafka consumer in the Search Service | Task | High | 8 | [Search-Service#17](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/17), [Search-Service#18](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/18) |
-| Total | | | 34 | |
+| Item | Points | Result |
+| --- | --- | --- |
+| [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) Publish the Search Service as a Docker image | 5 | Done. The Search Service publishes its images ([Search-Service#9](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/9)) and h.i runs them ([h.i#512](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/512)) |
+| [h.i#519](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/519) Project filter search | 3 | Done. Users can filter projects by date and status ([Search-Service#13](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/13), [h.i#555](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/555)) |
+| [Search-Service#15](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/15) Elastic search | 3 | Done. [Search-Service#16](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/16) |
+| [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) Search Service architecture | 5 | Done. Documented on [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API), diagram in [h.i#595](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/595) |
+| [h.i#603](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/603) Projects Service with its database | 5 | Done. New service with its own database ([Projects-Service#1](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service/pull/1)), running in h.i ([h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610)) behind the API gateway ([h.i#650](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/650)) |
+| [h.i#602](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/602) Shared Kafka repository with a random events publisher | 5 | Done. Broker and publisher in the Kafka repository ([Kafka#1](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/1), [Kafka#2](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/2), [Kafka#3](https://github.com/FEUP-MEIC-DS-2026-27/Kafka/pull/3)), added to h.i ([h.i#664](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/664)) |
+| [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) Kafka consumer in the Search Service | 8 | Done. Search loads projects from the Projects Service ([Search-Service#17](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/17)) and applies changes from Kafka ([Search-Service#18](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/pull/18)) |
 
 ### What changed in the product
 
-Before this sprint, the Search Service kept its own copy of 75 mock projects in Postgres. Search results never changed unless someone edited that copy.
-
-Now the Projects Service owns project data, with create, read, update and delete under `/api/projects`. On startup the Search Service reads every project from it and indexes them in Elasticsearch. After that it follows the Kafka `projects` topic and applies each create, update and delete as it arrives. A change to a project shows up in search without restarting anything.
+Search used to read a fixed copy of 75 mock projects. Now the Projects Service owns the projects, and search follows every change through Kafka. Editing a project updates the search results without a restart.
 
 ```mermaid
 flowchart LR
@@ -34,22 +29,10 @@ flowchart LR
     SS --- ES[(Elasticsearch)]
     SS -- reads all projects on startup --> PS
     PES[post-events-service] -- projects topic --> K[(Kafka)]
-    K -- search-service consumer group --> SS
+    K -- project changes --> SS
 ```
 
-Other changes users and other teams can see:
-
-- The VA3 search page filters projects by date and status.
-- The frontend reaches search and projects through the API gateway.
-- Search and projects ship as Docker images, and the h.i compose file pulls the published tags.
-- The Kafka repository runs a shared broker that any group can join with its own consumer group. Its README documents the message format.
-- The wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) describes how search gets data from every service in the value area.
-
-### How the work went through review
-
-We merged 18 pull requests across the four repositories. 17 of them had an approval from another member before the merge. [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610) went in without a recorded review.
-
-We closed [h.i#652](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/652) without merging it, because another pull request had already fixed the search proxy.
+We merged 18 pull requests across four repositories. Another member approved each one before the merge, except [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610).
 
 ## Happiness Meters
 
