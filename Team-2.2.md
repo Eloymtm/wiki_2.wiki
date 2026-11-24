@@ -51,19 +51,6 @@ We merged 18 pull requests across the four repositories. 17 of them had an appro
 
 We closed [h.i#652](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/652) without merging it, because another pull request had already fixed the search proxy.
 
-## Happiness Meters
-
-Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
-
-| Member | Happiness |
-| --- | --- |
-| João Bettencourt | 😀 |
-| João Pinto | 😀 |
-| Leonor Bidarra | 😀 |
-| Rafael Araújo | 😀 |
-| Sandro Sousa | 😀 |
-| Tomás Linhares | 😀 |
-
 ## Sprint Retrospective
 
 ### To Maintain
@@ -89,20 +76,20 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 | Merge only after an approval | Whole team | No Sprint 2 pull request merged without an approval |
 | Every member authors at least one pull request | Whole team | Sprint 2 pull requests come from all six members |
 
-# Sprint 2
-
 ## Happiness Meters
 
 Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 | Member | Happiness |
 | --- | --- |
-| João Bettencourt | - |
-| João Pinto | - |
-| Leonor Bidarra | - |
-| Rafael Araújo | - |
-| Sandro Sousa | - |
-| Tomás Linhares | - |
+| João Bettencourt | 😀 |
+| João Pinto | 😀 |
+| Leonor Bidarra | 😀 |
+| Rafael Araújo | 😀 |
+| Sandro Sousa | 😀 |
+| Tomás Linhares | 😀 |
+
+# Sprint 2
 
 ## Sprint Retrospective
 
@@ -115,8 +102,6 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 ### Actionable Steps
 - 
 
-# Sprint 3
-
 ## Happiness Meters
 
 Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
@@ -130,6 +115,8 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 | Sandro Sousa | - |
 | Tomás Linhares | - |
 
+# Sprint 3
+
 ## Sprint Retrospective
 
 ### To Maintain:
@@ -140,3 +127,16 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 ### Actionable Steps
 -
+
+## Happiness Meters
+
+Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| João Bettencourt | - |
+| João Pinto | - |
+| Leonor Bidarra | - |
+| Rafael Araújo | - |
+| Sandro Sousa | - |
+| Tomás Linhares | - |
