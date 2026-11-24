@@ -8,9 +8,9 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | João Bettencourt | - |
 | João Pinto | - |
-| Lebi | - |
+| Leonor Silva Bidarra | - |
 | Rafael Araújo | - |
-| SandroProPt | - |
+| Sandro Emanuel Ferreira de Sousa | - |
 | Tomás Linhares | - |
 
 ## Sprint Retrospective
@@ -35,9 +35,9 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | João Bettencourt | - |
 | João Pinto | - |
-| Lebi | - |
+| Leonor Silva Bidarra | - |
 | Rafael Araújo | - |
-| SandroProPt | - |
+| Sandro Emanuel Ferreira de Sousa | - |
 | Tomás Linhares | - |
 
 ## Sprint Retrospective
@@ -61,9 +61,9 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | João Bettencourt | - |
 | João Pinto | - |
-| Lebi | - |
+| Leonor Silva Bidarra | - |
 | Rafael Araújo | - |
-| SandroProPt | - |
+| Sandro Emanuel Ferreira de Sousa | - |
 | Tomás Linhares | - |
 
 ## Sprint Retrospective
