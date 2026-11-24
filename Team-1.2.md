@@ -12,7 +12,7 @@
 
 | Member | Score | Comment |
 | :--- | :---: | :--- |
-| Member 1 | 3 | |
+| João Ferreira | 🙂 | |
 | Member 2 | 3 | |
 | Member 3 | 3 | |
 | Member 4 | 3 | |
