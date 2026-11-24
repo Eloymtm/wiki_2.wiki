@@ -64,7 +64,6 @@ We closed [h.i#652](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/652) withou
 - We merged [h.i#610](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/610) without an approval.
 - We created some issues after the work was done. [h.i#513](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/513) and [h.i#597](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/597) came after their pull requests. [Search-Service#19](https://github.com/FEUP-MEIC-DS-2026-27/Search-Service/issues/19) was opened and closed in the same minute, a day after its pull requests merged. The board showed the work only once it was over.
 - Pull requests didn't reference their issues, so 4 of the 7 issues had no linked pull request when the sprint ended.
-- Pull requests came from three of the six members.
 
 ### Actionable Steps
 
