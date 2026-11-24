@@ -94,6 +94,11 @@ Here is a list of initial ideas being prototyped (to explore and validate the te
 * Strategic Goals and Indicators
 
   * [Mockups for Strategic Goals and Indicators](Mockups-for-Strategic-Goals-and-Indicators)
+  * ... no more prototypes done? maybe they could be here listed, right?
+
+## Retrospectives
+
+All retrospectives, from all Sprints, both team retrospectives and overall retrospectives should be in one single page: [this one](Retrospectives).
 
 
 ## Architecture
