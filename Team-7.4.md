@@ -53,6 +53,9 @@ Following the Sprint Review, discussions were held with other Product Owners to 
 - Earlier identification and communication of cross-team dependencies and blockers.
 - More consistent adherence to agreed architectural standards and API conventions.
 - Better distribution of knowledge across teams to avoid dependency on individual specialists.
+- Excessively large pull requests from other teams, making the review process time-consuming and difficult.
+- Lack of meaningful pull request descriptions and context, making it difficult to understand the purpose and impact of changes.
+- Insufficient documentation of complex code changes, increasing the effort required for code reviews.
 
 ### Actionable Steps
 - Establish a cross-team group of authentication specialists, with one volunteer from each class group working alongside our team.
@@ -64,6 +67,11 @@ Following the Sprint Review, discussions were held with other Product Owners to 
 - Coordinate with Product Owners and Scrum Masters to ensure that cross-team dependencies are identified and addressed during Sprint Planning.
 - Organize short knowledge-sharing sessions to reduce dependency on individual team members.
 - Review the agreed actions during the next Sprint Retrospective to assess their effectiveness.
+- Encourage teams to submit smaller, focused pull requests with a clearly defined scope.
+- Establish a common pull request template requiring a description of changes, related issues, testing evidence, and potential impact on other services.
+- Require adequate explanations for complex or significant architectural changes.
+- Encourage teams to review their own changes before requesting external reviews.
+- Distribute pull request review responsibilities more evenly across team members.
 
 # Sprint 2
 
