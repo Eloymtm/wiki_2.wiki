@@ -1,1 +1,114 @@
-a
+# Sprint 1
+
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Pedro Batista | 2 |
+| Miguel  | 3 |
+| Gonçalo Calvo | 3 |
+| Pedro Araújo | 3 |
+
+## Sprint Retrospective
+
+This retrospective reflects on the team experience throughout the sprint, focusing on feature development, architectural improvements, infrastructure, and cross-team collaboration. The main objective was to expand the functionality of the People & Teams Value Area while improving the integration, maintainability, and deployment of the overall system.
+
+During this sprint, we contributed to the following:
+
+- Consolidation of People & Teams backend services into a unified implementation.
+- Discussion with the client (professor) to clarify the expected API route structure, particularly regarding endpoint atomicity and consistency across services.
+- Implementation and integration of the API Gateway.
+- Improvements to the Docker Compose configuration to facilitate deployment.
+- Collaboration through pair programming with the member of other team in charge for the deploy to support the deployment process.
+- Implementation of a CI workflow for the People & Teams backend service.
+- Review of multiple pull requests to improve code quality and architectural consistency.
+- Investigation and clarification of the authentication mechanisms due to the lack of existing documentation.
+- Development and testing of backend functionalities.
+- Continuous communication with our Product Owner and other Scrum Masters to coordinate and facilitate the integration of existing functionalities with the new unified backend.
+- Cross-team collaboration to resolve integration and architectural challenges.
+
+Despite the progress achieved, the accumulation of cross-team responsibilities and infrastructure-related tasks led to an uneven workload distribution. This highlighted the need for clearer ownership, better documentation, and improved coordination between teams.
+
+Following the Sprint Review, discussions were held with other Product Owners to request the identification of one volunteer from each class group to collaborate with our team as authentication specialists. The aim is to establish a dedicated cross-team group responsible for coordinating authentication, ensuring consistency across the system, sharing technical knowledge, and distributing responsibilities more effectively.
+
+### To Maintain
+- Proactive communication with Product Owners, Scrum Masters, and other teams to ensure successful integration.
+- Collaboration and knowledge sharing through pair programming and technical discussions.
+- Constructive pull request reviews to ensure code quality and architectural consistency.
+- Continuous improvement of shared infrastructure and deployment processes.
+- Direct communication with the client to clarify technical and architectural requirements.
+- Proactive identification and resolution of cross-team integration issues.
+- Focus on maintainability, consistency, and scalability across the system.
+- Willingness to support other teams in resolving technical challenges.
+
+### To Improve
+- More balanced workload distribution within and across teams, avoiding excessive reliance on individual team members.
+- Clearer ownership and allocation of shared technical responsibilities.
+- Better documentation of shared services, authentication mechanisms, and architectural decisions.
+- Earlier alignment between teams on architectural and integration requirements.
+- Improved coordination when introducing changes that affect multiple teams.
+- Greater involvement of other teams in shared infrastructure and integration tasks.
+- Earlier identification and communication of cross-team dependencies and blockers.
+- More consistent adherence to agreed architectural standards and API conventions.
+- Better distribution of knowledge across teams to avoid dependency on individual specialists.
+
+### Actionable Steps
+- Establish a cross-team group of authentication specialists, with one volunteer from each class group working alongside our team.
+- Define and document a common authentication strategy across all Value Areas.
+- Assign clear owners to shared infrastructure and cross-team integration tasks.
+- Distribute technical responsibilities more evenly to prevent individual workload accumulation.
+- Document shared architectural decisions, API conventions, and deployment procedures in the GitHub Wiki.
+- Communicate breaking changes and integration requirements to the affected teams before implementation.
+- Coordinate with Product Owners and Scrum Masters to ensure that cross-team dependencies are identified and addressed during Sprint Planning.
+- Organize short knowledge-sharing sessions to reduce dependency on individual team members.
+- Review the agreed actions during the next Sprint Retrospective to assess their effectiveness.
+
+# Sprint 2
+
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Pedro Batista | - |
+| Miguel  | - |
+| Gonçalo Calvo | - |
+| Pedro Araújo | - |
+
+## Sprint Retrospective
+
+### To Maintain:
+-
+
+### To Improve:
+-
+
+### Actionable Steps
+- 
+
+# Sprint 3
+
+## Happiness Meters
+
+Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
+
+| Member | Happiness |
+| --- | --- |
+| Pedro Batista | - |
+| Miguel  | - |
+| Gonçalo Calvo | - |
+| Pedro Araújo | - |
+
+## Sprint Retrospective
+
+### To Maintain:
+-
+
+### To Improve:
+-
+
+### Actionable Steps
+-
