@@ -41,13 +41,7 @@ Sprint 1 focused on delivering the Management Indicators feature in the People &
 - **Agree on the API contract for each new story during Sprint Planning,** before development starts.
 
 ## Final Remarks
-Overall, the sprint demonstrated significant progress in feature development, architectural consistency, and system integration. Proactive communication, knowledge sharing, and collaboration across teams were essential to achieving these results.
-
-However, the sprint also highlighted challenges regarding workload distribution, ownership of shared technical responsibilities, insufficient documentation, and the complexity of cross-team code reviews.
-
-Moving forward, the focus should be on establishing clearer responsibilities, improving documentation, encouraging smaller and better-documented pull requests, and distributing technical knowledge across teams.
-
-The goal is to maintain the team's proactive and collaborative approach while ensuring a more sustainable workload and reducing dependency on individual team members.
+Overall, Sprint 1 was a positive sprint for the team: we delivered the planned User Stories, integrated them into a single Management Indicators area and kept a good working relationship. Everyone rated their happiness at 3 (good). The main lessons are about how we integrate our work rather than what we built: merging earlier and more often, and planning infrastructure changes from the start, should make the next sprint smoother. In Sprint 2 we will pay off the technical debt we found, especially the hardcoded data in the frontend.
 
 # Sprint 2
 ## Happiness Meters
