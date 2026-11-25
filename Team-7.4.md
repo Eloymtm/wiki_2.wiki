@@ -73,6 +73,16 @@ Following the Sprint Review, discussions were held with other Product Owners to 
 - Encourage teams to review their own changes before requesting external reviews.
 - Distribute pull request review responsibilities more evenly across team members.
 
+### Final Remarks
+
+Overall, the sprint demonstrated significant progress in feature development, architectural consistency, and system integration. Proactive communication, knowledge sharing, and collaboration across teams were essential to achieving these results.
+
+However, the sprint also highlighted challenges regarding workload distribution, ownership of shared technical responsibilities, insufficient documentation, and the complexity of cross-team code reviews.
+
+Moving forward, the focus should be on establishing clearer responsibilities, improving documentation, encouraging smaller and better-documented pull requests, and distributing technical knowledge across teams.
+
+The goal is to maintain the team's proactive and collaborative approach while ensuring a more sustainable workload and reducing dependency on individual team members.
+
 # Sprint 2
 
 ## Happiness Meters
