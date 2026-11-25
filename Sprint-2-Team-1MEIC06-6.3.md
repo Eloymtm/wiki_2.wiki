@@ -33,6 +33,28 @@ A story is assigned to a member only when the member starts it.
 
 ## Happiness Meter
 
+Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
+
+This scale has one more state than in Sprint 1 (🫥). The teacher gave this indication, and the self-assessment below, after we had done the Sprint 1 Review, so Sprint 1 keeps its original three faces and has no self-assessment.
+
 | Member | Sprint 2 |
 |---|---|
-| | |
+| FranciscoAraujoPT | |
+| Kurosakimugen | |
+| tomassilva03 | |
+| RuiMNFelix | |
+| Vasco888888 | |
+| 202603365 | |
+
+## Self-assessment
+
+Each member assesses every member of the team, including themselves. Rows are the member who assesses, columns the member who is assessed. Each member fills only their own row at the end of the sprint.
+
+| Assessor \ Assessed | FranciscoAraujoPT | Kurosakimugen | tomassilva03 | RuiMNFelix | Vasco888888 | 202603365 |
+|---|---|---|---|---|---|---|
+| FranciscoAraujoPT | | | | | | |
+| Kurosakimugen | | | | | | |
+| tomassilva03 | | | | | | |
+| RuiMNFelix | | | | | | |
+| Vasco888888 | | | | | | |
+| 202603365 | | | | | | |
