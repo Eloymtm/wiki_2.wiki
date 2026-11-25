@@ -12,6 +12,8 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Sprint Retrospective
 
+Sprint 1 focused on delivering the Management Indicators feature in the People & Teams area: View distribution of researchers and teams across locations (#235), the workforce indicators summary (#240), colour-coded indicator statuses (#241), the prioritised list of items needing attention (#242) and the configuration of indicator thresholds and status rules (#243). By the end of the sprint the team had also moved the People & Teams backend from h.i to the People_Teams_Service repository. Below we reflect on what worked well, what slowed us down and what we will change in the next sprint.
+
 ### To Maintain
 
 - **Clear split of work by User Story:** each member owned one part of the Management Indicators feature (#240 workforce indicators, #241/#243 indicator status and thresholds, #242 prioritised attention list). This let us work in parallel with few dependencies between us.
@@ -38,6 +40,9 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 - **Follow Conventional Commits and reference the User Story number** in every commit and PR (e.g. `feat(va1): ... (#242)`).
 - **Agree on the API contract for each new story during Sprint Planning,** before development starts.
 
+## Final Remarks
+
+Overall, Sprint 1 was a positive sprint for the team: we delivered the planned User Stories, integrated them into a single Management Indicators area and kept a good working relationship. Everyone rated their happiness at 3 (good). The main lessons are about how we integrate our work rather than what we built: merging earlier and more often, and planning infrastructure changes from the start, should make the next sprint smoother. In Sprint 2 we will pay off the technical debt we found, especially the hardcoded data in the frontend.
 
 # Sprint 2
 ## Happiness Meters
