@@ -10,10 +10,10 @@ Each line corresponds to the ratings given by the member in the first column to 
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
-| João Silva | 😀 | 😐 | 😐 | 😀 | 😀 |   |
+| João Silva |  |  |  |  |  |   |
 | José Vizcaíno | | | | | | |
 | Pedro Ferreira | | | | | | |
-| Vasco Alves | 😀 | 😀 | 😐 | 😀 | 😀 | |
+| Vasco Alves |  |  |  |  |  | |
 | Hugo Silva | | | | | | |
 | Maria Sousa | | | | | | |
 
@@ -35,10 +35,10 @@ Each line corresponds to the ratings given by the member in the first column to 
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
-| João Silva | 😀 | 😐 | 😐 | 😀 | 😀 |   |
+| João Silva |  |  |  |  |  |   |
 | José Vizcaíno | | | | | | |
 | Pedro Ferreira | | | | | | |
-| Vasco Alves | 😀 | 😀 | 😐 | 😀 | 😀 | |
+| Vasco Alves |  |  |  |  |  | |
 | Hugo Silva | | | | | | |
 | Maria Sousa | | | | | | |
 
@@ -58,10 +58,10 @@ Each line corresponds to the ratings given by the member in the first column to 
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
-| João Silva | 😀 | 😐 | 😐 | 😀 | 😀 |   |
+| João Silva |  |  |  |  |  |   |
 | José Vizcaíno | | | | | | |
 | Pedro Ferreira | | | | | | |
-| Vasco Alves | 😀 | 😀 | 😐 | 😀 | 😀 | |
+| Vasco Alves |  |  |  |  |  | |
 | Hugo Silva | | | | | | |
 | Maria Sousa | | | | | | |
 
@@ -81,10 +81,10 @@ Each line corresponds to the ratings given by the member in the first column to 
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
-| João Silva | 😀 | 😐 | 😐 | 😀 | 😀 |   |
+| João Silva |  |  |  |  |  |   |
 | José Vizcaíno | | | | | | |
 | Pedro Ferreira | | | | | | |
-| Vasco Alves | 😀 | 😀 | 😐 | 😀 | 😀 | |
+| Vasco Alves |  |  |  |  |  | |
 | Hugo Silva | | | | | | |
 | Maria Sousa | | | | | | |
 
