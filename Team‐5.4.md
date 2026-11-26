@@ -47,8 +47,6 @@
 
 ### Happiness Meter
 
-*The scores below are estimates based on the tone of the written comments, not ratings explicitly submitted by the members. Members without a comment are left blank rather than assigned an assumed score.*
-
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 | Member | Happiness | Basis |
