@@ -34,7 +34,7 @@ Each line corresponds to the ratings given by the member in the first column to 
 |---|---|---|---|---|---|
 | M1 | 😀 | 😐 | 😐 | 😀 | 😀 |
 | M2 | | | | | |
-| M3 | | | | | |
+| M3 | 😀 | 😐 | 😐 | 😀 | 😀 |
 | M4 | 😀 | 😀 | 😐 | 😀 | 😀 |
 | M5 | | | | | |
 
@@ -50,7 +50,7 @@ Each line corresponds to the ratings given by the member in the first column to 
 |---|---|---|---|---|---|
 | M1 | 😀 | 😀 | 😀 | 😀 | 😀 |
 | M2 | | | | | |
-| M3 | | | | | |
+| M3 | 😀 | 😀 | 😐 | 😀 | 😀 |
 | M4 | 😀 | 😀 | 😀 | 😀 | 😀 |
 | M5 | | | | | |
 
