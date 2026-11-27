@@ -57,7 +57,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 | Member | Happiness | Basis |
 | --- | :---: | --- |
-| David Rodrigues | - | No individual retrospective comment provided. |
+| David Rodrigues | - | No individual retrospective comment. |
 | Felipe Coqueiro | 2 | Reported significant difficulties with PR reviews, stale branches, cross-team dependencies, and uncertainty about what to do next. |
 | Francisco Gouveia | 3 | Said the team’s task division and internal work went well, although there were some wider application and inter-team communication problems. |
 | Gonçalo França | 2 | Estimated from his neutral assessment of task division, with uncertainty about whether the team should use a shared branch or individual branches. |
