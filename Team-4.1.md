@@ -16,11 +16,14 @@ Did well:
 * Well-established priorities, allowing us to meet the sprint's main 
 * Effective testing 
 * Good documentation practices.
+* Applied development process with pull requests, tests, and code reviews.
+* Colaboration between team members and great team work. 
 
 Do differently:
 * Allocate more time to sprint planning, ensuring that tasks are clearly defined, estimated, and assigned, and that the team agrees on the proposed scope before implementation begins.
 * Keep pull requests smaller and more focused to facilitate code reviews.
 * Adopt git best practices, including semantic and atomic commits, to improve code history and documentation.
+* Have more visilibity of our tickets developed during the sprint 
 
 Puzzles:
 * 
