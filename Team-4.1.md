@@ -8,7 +8,8 @@ This retrospective follows a less structured Sprint 0, during which discussions 
 
 In collaboration with other teams, we successfully achieved the following:
 * All Strategic Commitments, Objectives, and Indicators are displayed in the 
-* Search and filtering features were successfully 
+* Search and filtering features were successfully implemented
+* Feedback feature was successfully implemented to enable professors to give feedback to the students
 * The dashboard was deployed to INESC TEC's server.
 
 Did well:
