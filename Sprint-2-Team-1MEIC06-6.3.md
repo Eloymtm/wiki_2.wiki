@@ -35,26 +35,15 @@ A story is assigned to a member only when the member starts it.
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
-This scale has one more state than in Sprint 1 (🫥). The teacher gave this indication, and the self-assessment below, after we had done the Sprint 1 Review, so Sprint 1 keeps its original three faces and has no self-assessment.
+Each member rates every member of the team, including themselves, at the end of the sprint. Rows are the member who rates, columns the member who is rated. Each member fills only their own row.
 
-| Member | Sprint 2 |
-|---|---|
-| FranciscoAraujoPT | |
-| Kurosakimugen | |
-| tomassilva03 | |
-| RuiMNFelix | |
-| Vasco888888 | |
-| 202603365 | |
+This format is different from the one we used for the Sprint 1 Review: the teacher gave these indications after we had done it.
 
-## Self-assessment
-
-Each member assesses every member of the team, including themselves. Rows are the member who assesses, columns the member who is assessed. Each member fills only their own row at the end of the sprint.
-
-| Assessor \ Assessed | FranciscoAraujoPT | Kurosakimugen | tomassilva03 | RuiMNFelix | Vasco888888 | 202603365 |
+| Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
 |---|---|---|---|---|---|---|
-| FranciscoAraujoPT | | | | | | |
-| Kurosakimugen | | | | | | |
-| tomassilva03 | | | | | | |
-| RuiMNFelix | | | | | | |
-| Vasco888888 | | | | | | |
-| 202603365 | | | | | | |
+| M1 RuiMNFelix | | | | | | |
+| M2 202603365 | | | | | | |
+| M3 tomassilva03 | | | | | | |
+| M4 Vasco888888 | | | | | | |
+| M5 Kurosakimugen | | | | | | |
+| M6 FranciscoAraujoPT | | | | | | |
