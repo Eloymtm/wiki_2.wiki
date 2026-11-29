@@ -31,9 +31,26 @@ A story is assigned to a member only when the member starts it.
 |---|---|---|
 | | | |
 
-## Happiness Meter
+## Self-assessment
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
+
+Each member rates every member of the team, including themselves, at the end of the sprint. Rows are the member who rates, columns the member who is rated. Each member fills only their own row.
+
+| Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
+|---|---|---|---|---|---|---|
+| M1 RuiMNFelix | | | | | | |
+| M2 202603365 | | | | | | |
+| M3 tomassilva03 | | | | | | |
+| M4 Vasco888888 | | | | | | |
+| M5 Kurosakimugen | | | | | | |
+| M6 FranciscoAraujoPT | | | | | | |
+
+## Hetero-assessment
+
+Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
+
+One rating per member, at the end of the sprint.
 
 | Member | Sprint 2 |
 |---|---|
@@ -43,29 +60,3 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at 
 | Vasco888888 | |
 | Kurosakimugen | |
 | FranciscoAraujoPT | |
-
-## Self-assessment
-
-Each member rates their own work in the sprint, with the same scale as the happiness meter, at the end of the sprint.
-
-| Member | Self-assessment |
-|---|---|
-| RuiMNFelix | |
-| 202603365 | |
-| tomassilva03 | |
-| Vasco888888 | |
-| Kurosakimugen | |
-| FranciscoAraujoPT | |
-
-## Hetero-assessment
-
-Each member rates the work of every other member, with the same scale, at the end of the sprint. Rows are the member who rates, columns the member who is rated. Each member fills only their own row.
-
-| Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
-|---|---|---|---|---|---|---|
-| M1 RuiMNFelix | — | | | | | |
-| M2 202603365 | | — | | | | |
-| M3 tomassilva03 | | | — | | | |
-| M4 Vasco888888 | | | | — | | |
-| M5 Kurosakimugen | | | | | — | |
-| M6 FranciscoAraujoPT | | | | | | — |
