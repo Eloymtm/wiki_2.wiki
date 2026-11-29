@@ -84,10 +84,10 @@ Rows are the member who rates, columns the member who is rated.
 
 | Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
 |---|---|---|---|---|---|---|
-| M1 RuiMNFelix | 😀 | 😀 | 😀 | 😀 | 😐 | ☹️ |
-| M2 202603365 | 😀 | 😀 | 😀 | 😀 | 😐 | ☹️ |
-| M3 tomassilva03 | 😀 | 😀 | 😀 | 😀 | 😐 | ☹️ |
-| M4 Vasco888888 | 😀 | 😀 | 😀 | 😀 | 😐 | ☹️ |
+| M1 RuiMNFelix | 😀 | 😀 | 😀 | 😀 | 😐 | 🫥 |
+| M2 202603365 | 😀 | 😀 | 😀 | 😀 | 😐 | 🫥 |
+| M3 tomassilva03 | 😀 | 😀 | 😀 | 😀 | 😐 | 🫥 |
+| M4 Vasco888888 | 😀 | 😀 | 😀 | 😀 | 😐 | 🫥 |
 | M5 Kurosakimugen | | | | | | |
 | M6 FranciscoAraujoPT | | | | | | |
 
@@ -102,4 +102,4 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at 
 | tomassilva03 | 😀 |
 | Vasco888888 | 😀 |
 | Kurosakimugen | 😐 |
-| FranciscoAraujoPT | ☹️ |
+| FranciscoAraujoPT | 🫥 |
