@@ -4,18 +4,18 @@
 
 This PostgreSQL schema models academic publishing venues and their associated research activity. It supports:
 
-- Journals and recurring event series (conferences, symposia, and workshops).
-- Event editions, proceedings, tracks, and submission deadlines.
+- Journals and recurring event series (conferences, symposia, and workshops), along with historical venue rankings.
+- Event editions (including submission formatting guidelines and review policies), proceedings, tracks, keynote speakers, and submission deadlines.
 - People who may act as authors, committee members, or both.
 - Committees, committee memberships, and track-level committee assignments.
-- Publications, their authors, research fields, and associated files.
+- Publications, their authors, research fields, associated files, and user-submitted publication reports.
 - User-defined lists of academic venues.
-- Following academic venues.
-- Notifying followers when a new edition of a followed venue is added.
+- Per-user venue following with configurable notification channels and email delivery queueing.
 - Tracking user attendance and interest in academic venues.
 - Questions and replies associated with individual event editions.
+- Automated notifications for new editions, colleague publications, deadline changes, and next-edition alerts.
 
-The schema uses PostgreSQL-specific features, including identity columns, enumerated types, generated columns, PL/pgSQL triggers, and regular-expression checks.
+The schema uses PostgreSQL-specific features, including identity columns, enumerated types, generated columns, partial indexes, PL/pgSQL triggers, and regular-expression checks.
 
 ## Database structure
 
@@ -49,10 +49,12 @@ The common parent table for all academic activities. It contains shared venue in
 | `kind` | `activity_kind` | Discriminator identifying the subtype. |
 | `acronym` | `VARCHAR(50)` | Optional short name. |
 | `name` | `TEXT` | Activity name; required. |
-| `rank` | `VARCHAR(20)` | Optional ranking. |
-| `rank_source` | `TEXT` | Source for the ranking. |
+| `rank` | `VARCHAR(20)` | Optional ranking (matches the latest round in `venue_rank_round` when present). |
+| `rank_source` | `TEXT` | Source for the ranking (for example, `CORE 2023`). |
 | `homepage_url` | `TEXT` | Venue homepage. |
 | `created_at` | `TIMESTAMP` | Creation time; defaults to `now()`. |
+| `summary` | `TEXT` | Optional AI-generated one-sentence summary of the venue's scope. |
+| `summary_checked_at` | `TIMESTAMP` | Timestamp of the last failed summary-generation attempt. |
 
 The pair `(id, kind)` is unique so subtype tables can reference it.
 
@@ -97,6 +99,20 @@ Allowed values:
 
 **Note:** This enum is currently defined in the schema but is not yet used by any table or column.
 
+#### `venue_rank_round`
+
+Stores historical rankings of a venue across ranking rounds (for example, `CORE 2018`, `CORE 2020`, `CORE 2023`).
+
+| Column | Type | Description |
+|---|---|---|
+| `venue_id` | `INTEGER` FK | References `academic_activity(id)` with `ON DELETE CASCADE`. |
+| `year` | `INTEGER` | Year of the ranking round. |
+| `rank` | `VARCHAR(20)` | Venue rank in that round; required. |
+| `rank_source` | `TEXT` | Ranking source label (for example, `CORE 2018`); required. |
+
+- Primary key: `(venue_id, year)`.
+- The most recent round corresponds to `academic_activity.rank` and `academic_activity.rank_source`.
+
 ### 3. Event editions, proceedings, and tracks
 
 These tables describe individual editions of an event series.
@@ -126,6 +142,10 @@ A `NULL` value indicates that the attendance format is unknown.
 | `city` | `TEXT` | Host city. |
 | `source_url` | `TEXT` | Source for edition information. |
 | `attendance_format` | `attendance_format` | Attendance format; nullable when unknown. |
+| `page_limit` | `TEXT` | Optional page-limit specification (for example, `10 pages + 2 pages for references`). |
+| `formatting_template_name` | `TEXT` | Optional name of the required formatting template. |
+| `formatting_template_url` | `TEXT` | Optional URL for the formatting template. |
+| `double_blind` | `BOOLEAN` | Optional flag indicating whether peer review is double-blind. |
 
 Constraints:
 - `(series_id, year)` is unique.
@@ -147,6 +167,19 @@ Represents a proceedings collection for an edition.
 Allowed values: `main`, `companion`.
 
 Only one proceedings row of each type can exist per edition, enforced by `UNIQUE (edition_id, type)`.
+
+#### `edition_keynote_speaker`
+
+Stores keynote speakers assigned to individual event editions.
+
+| Column | Type | Description |
+|---|---|---|
+| `id` | `INTEGER` identity, PK | Keynote-speaker record identifier. |
+| `edition_id` | `INTEGER` FK | Edition at which the speaker will appear. |
+| `name` | `TEXT` | Speaker's name. |
+| `orcid` | `VARCHAR(19)` | Speaker's ORCID identifier. |
+
+An edition can have at most one row for a given ORCID. The ORCID value must match the schema's ORCID format and is not nullable.
 
 #### `track`
 
@@ -170,10 +203,10 @@ Stores submission deadlines for a track.
 |---|---|---|
 | `id` | `INTEGER` identity, PK | Deadline identifier. |
 | `track_id` | `INTEGER` FK | Track to which the deadline belongs. |
-| `submission_type` | `TEXT` | Submission category (for example, a paper type). |
+| `submission_type` | `TEXT` | Submission category (for example, `abstract`, `submission`, `revision`). |
 | `deadline` | `TIMESTAMP` | Deadline timestamp. |
 
-Deleting a track cascades to its deadlines.
+Deleting a track cascades to its deadlines. Updating `deadline` fires `trg_deadline_notify` to alert venue followers when the calendar date changes to today or a future date.
 
 ### 4. People, authors, and committees
 
@@ -285,6 +318,7 @@ Join table for the many-to-many relationship between authors and publications.
 - `publication_id` references `publication(id)`.
 - `author_order` optionally records the author's position in the author list.
 - Primary key: `(author_id, publication_id)`.
+- Inserting rows fires `trg_publication_notify` to notify followers of the publication's venue (for current or future publication years).
 
 ### 6. Publication files
 
@@ -343,33 +377,34 @@ Deleting a list or an activity cascades to the corresponding list items.
 
 ### 8. Venue following and attendance
 
-These tables support user interactions with academic venues, including following venues and recording attendance intentions.
+These tables support per-user interactions with academic venues. Users are identified by their OpenID Connect (OIDC) `issuer` and `subject` identifiers.
 
 #### `venue_follow`
 
-Stores followed academic venues.
+Stores per-user followed academic venues and notification delivery preferences.
 
 | Column | Type | Description |
 |---|---|---|
-| `venue_id` | `INTEGER` PK/FK | References `academic_activity(id)`. |
+| `venue_id` | `INTEGER` FK | References `academic_activity(id)` with `ON DELETE CASCADE`. |
+| `issuer` | `TEXT` | OIDC issuer identifying the authentication provider. |
+| `subject` | `TEXT` | OIDC subject identifying the user within that provider. |
 | `followed_at` | `TIMESTAMP` | Time the venue was followed; defaults to `now()`. |
+| `notification_channel` | `TEXT` | Alert delivery channel: `email`, `popup`, `both`, or `muted`; defaults to `popup`. |
+| `email` | `TEXT` | Optional email address used when `notification_channel` is `email` or `both`; `NULL` otherwise. |
 
-Important characteristics:
+Constraints and behavior:
 
-- Each academic activity can have at most one row in this table.
-- `venue_id` is the primary key, meaning a venue is either followed or not followed.
-- Deleting an academic activity automatically removes its corresponding follow record.
-- This table does not store individual user identities; it represents a global follow relationship.
+- Primary key: `(venue_id, issuer, subject)`.
+- Each user can follow a given venue at most once.
+- Deleting an academic activity automatically removes its corresponding follow records.
 
 #### `venue_attendance`
 
 Stores user attendance intentions for academic venues.
 
-Users are identified by their OpenID Connect (OIDC) issuer and subject identifiers.
-
 | Column | Type | Description |
 |---|---|---|
-| `venue_id` | `INTEGER` FK | Academic activity being followed for attendance purposes. |
+| `venue_id` | `INTEGER` FK | Academic activity being tracked for attendance purposes. |
 | `issuer` | `TEXT` | OIDC issuer identifying the authentication provider. |
 | `subject` | `TEXT` | OIDC subject identifying the user within that provider. |
 | `display_name` | `TEXT` | User's display name; defaults to an empty string. |
@@ -384,7 +419,6 @@ Constraints and behavior:
 - `status` must be either `interested` or `attending`.
 - A user can have only one attendance record per venue.
 - The `is_private` flag indicates whether the attendance information should be hidden from public views.
-- The OIDC issuer and subject combination identifies the user without requiring a direct foreign key to an application user table.
 - Deleting an academic activity automatically removes its attendance records.
 
 ### 9. Venue edition questions and replies
@@ -408,7 +442,6 @@ Constraints and behavior:
 - `edition_id` references `edition(id)` with `ON DELETE CASCADE`.
 - `text` must contain between 1 and 1000 characters after trimming leading and trailing whitespace.
 - `author_name` defaults to `User` when not provided.
-- Questions are associated with an edition rather than the event series as a whole.
 - Deleting an edition automatically removes its questions and their associated replies.
 
 #### `venue_question_reply`
@@ -428,48 +461,116 @@ Constraints and behavior:
 - `question_id` references `venue_question(id)` with `ON DELETE CASCADE`.
 - `text` must contain between 1 and 1000 characters after trimming leading and trailing whitespace.
 - `author_name` defaults to `User` when not provided.
-- A question can have multiple replies.
 - Deleting a question automatically deletes all its replies.
 
 **Note:** Neither `venue_question` nor `venue_question_reply` stores an authenticated user identifier. The author's identity is represented only by the `author_name` field.
 
-### 10. Venue notifications
-
-These objects announce new editions of followed venues, so that followers do not miss a call for papers. The venue lists service reads and marks them as read; it never creates them.
+### 10. Notifications, next-edition alerts, and email delivery
 
 #### `venue_notification`
 
-Stores one "new edition announced" notification per edition of a followed venue.
+Stores per-user notifications for followed venues and next-edition subscriptions.
 
 | Column | Type | Description |
 |---|---|---|
 | `id` | `INTEGER` identity, PK | Notification identifier. |
-| `venue_id` | `INTEGER` FK | Followed academic activity the new edition belongs to. |
-| `edition_id` | `INTEGER` FK, unique | Edition that was added. |
-| `created_at` | `TIMESTAMP` | Time the notification was created; defaults to `now()`. |
-| `read_at` | `TIMESTAMP` | Time the notification was first marked as read; `NULL` while unread. |
+| `venue_id` | `INTEGER` FK | Venue associated with the notification (`ON DELETE CASCADE`). |
+| `edition_id` | `INTEGER` FK, nullable | Edition that triggered an `edition` notification (`ON DELETE CASCADE`). |
+| `issuer` | `TEXT` | OIDC issuer of the recipient. |
+| `subject` | `TEXT` | OIDC subject of the recipient. |
+| `created_at` | `TIMESTAMP` | Notification creation time; defaults to `now()`. |
+| `read_at` | `TIMESTAMP` | Read timestamp; `NULL` while unread. |
+| `kind` | `TEXT` | Notification type: `edition`, `publication`, or `deadline`; defaults to `edition`. |
+| `publication_id` | `INTEGER` FK, nullable | Publication that triggered a `publication` notification (`ON DELETE CASCADE`). |
+| `submission_deadline_id` | `INTEGER` FK, nullable | Deadline that triggered a `deadline` notification (`ON DELETE CASCADE`). |
+| `old_deadline` | `TIMESTAMP` | Previous deadline timestamp (for `deadline` notifications). |
+| `new_deadline` | `TIMESTAMP` | Updated deadline timestamp (for `deadline` notifications). |
 
-Constraints and behavior:
+Constraints:
+- `venue_notification_kind_check` enforces that:
+  - `kind = 'edition'` has a non-null `edition_id` and null `publication_id` and `submission_deadline_id`.
+  - `kind = 'publication'` has a non-null `publication_id` and null `edition_id` and `submission_deadline_id`.
+  - `kind = 'deadline'` has non-null `submission_deadline_id`, `old_deadline`, and `new_deadline`, and null `edition_id` and `publication_id`.
+- `UNIQUE (edition_id, issuer, subject)` ensures at most one notification per edition and user.
+- `UNIQUE (publication_id, issuer, subject)` ensures at most one notification per publication and user.
 
-- `venue_id` references `academic_activity(id)` and `edition_id` references `edition(id)`, both with `ON DELETE CASCADE`.
-- `edition_id` is unique, so an edition is announced at most once.
-- Rows are written only by the `trg_edition_notify` trigger below.
+Triggers populating `venue_notification`:
+- **`trg_edition_notify` (`notify_new_edition_of_followed_venue()`):** Fires `AFTER INSERT ON edition`. If `NEW.year` is the current year or later, inserts an `edition` notification for every user following the venue in `venue_follow`.
+- **`trg_publication_notify` (`notify_colleague_publication_in_followed_venue()`):** Fires `AFTER INSERT ON author_publication`. If the publication's `year` is the current year or later, inserts a `publication` notification for every follower of `publication.activity_id`. Subsequent authors linked to the same publication are ignored via `ON CONFLICT DO NOTHING`.
+- **`trg_deadline_notify` (`notify_deadline_change_of_followed_venue()`):** Fires `AFTER UPDATE OF deadline ON submission_deadline`. If the calendar date (`deadline::date`) changed and the new date is today or later (`>= CURRENT_DATE`), inserts a `deadline` notification with `old_deadline` and `new_deadline` for every follower of the track's event series.
+- **`trg_edition_notify_next_edition_alert` (`notify_next_edition_subscribers()`):** Fires `AFTER INSERT ON edition` for next-edition alert subscribers (described below).
 
-#### `notify_new_edition_of_followed_venue()` trigger function
+#### `venue_next_edition_alert`
 
-An `AFTER INSERT` trigger on `edition` (`trg_edition_notify`) inserts a `venue_notification` row when both conditions hold:
+Stores "notify me for next year's edition" subscriptions per user and venue.
 
-- the edition's event series is in `venue_follow` at that moment, and
-- the edition's `year` is the current year or later, so importing past editions does not announce them.
+| Column | Type | Description |
+|---|---|---|
+| `venue_id` | `INTEGER` FK | References `academic_activity(id)` with `ON DELETE CASCADE`. |
+| `issuer` | `TEXT` | OIDC issuer of the subscriber. |
+| `subject` | `TEXT` | OIDC subject of the subscriber. |
+| `after_year` | `INTEGER` | The edition year the user was viewing when subscribing. |
+| `subscribed_at` | `TIMESTAMP` | Subscription timestamp; defaults to `now()`. |
+| `notified_edition_id` | `INTEGER` FK, nullable | Edition that fulfilled the alert (`ON DELETE SET NULL`); `NULL` while waiting. |
 
-Because the logic lives in the database, editions added by the conference importer, the venues seed or plain SQL all notify the same way. Following a venue does not create notifications for editions it already had.
+- Primary key: `(venue_id, issuer, subject)`.
+- Deleting the fulfilled edition resets `notified_edition_id` to `NULL`, returning the subscription to a waiting state.
+
+#### `venue_next_edition_notice`
+
+Records which `venue_next_edition_alert` subscriptions were fulfilled by a given edition.
+
+| Column | Type | Description |
+|---|---|---|
+| `edition_id` | `INTEGER` FK | References `edition(id)` with `ON DELETE CASCADE`. |
+| `issuer` | `TEXT` | OIDC issuer of the subscriber. |
+| `subject` | `TEXT` | OIDC subject of the subscriber. |
+
+- Primary key: `(edition_id, issuer, subject)`.
+- Populated alongside `venue_notification` by `trg_edition_notify_next_edition_alert` (`notify_next_edition_subscribers()`): when a new edition is inserted that is strictly newer than all existing editions of the same series, every waiting subscription (`notified_edition_id IS NULL`) with `NEW.year > after_year` receives a `venue_notification`, a `venue_next_edition_notice` row, and has `notified_edition_id` set to the new edition.
+
+#### `venue_notification_email`
+
+Email delivery queue for venue notifications.
+
+| Column | Type | Description |
+|---|---|---|
+| `notification_id` | `INTEGER` PK/FK | References `venue_notification(id)` with `ON DELETE CASCADE`. |
+| `email` | `TEXT` | Recipient email address; required. |
+| `queued_at` | `TIMESTAMP` | Time the email was queued; defaults to `now()`. |
+| `attempts` | `INTEGER` | Number of delivery attempts; defaults to `0`. |
+| `next_attempt_at` | `TIMESTAMP` | Earliest time for the next delivery attempt; defaults to `now()`. |
+| `last_error` | `TEXT` | Optional error message from the last failed attempt. |
+| `sent_at` | `TIMESTAMP` | Delivery timestamp; `NULL` until sent. |
+| `gave_up_at` | `TIMESTAMP` | Timestamp set if delivery is permanently rejected or fails 24 times. |
+
+- **`trg_venue_notification_email` (`queue_venue_notification_email()`):** Fires `AFTER INSERT ON venue_notification` and queues an email row whenever the recipient follows the venue with `notification_channel` set to `email` or `both` and a non-null `email`. Because `notification_id` is the primary key, each notification is queued at most once.
+
+### 11. Publication reports
+
+#### `publication_report`
+
+Stores researcher-submitted reports of incorrect or missing publications for administrator review.
+
+| Column | Type | Description |
+|---|---|---|
+| `id` | `INTEGER` identity, PK | Report identifier. |
+| `orcid` | `VARCHAR(19)` | ORCID of the researcher who submitted the report; required. |
+| `kind` | `TEXT` | Report category: `incorrect` or `missing`; required. |
+| `publication_id` | `TEXT` | Publications API identifier (for `incorrect` reports). |
+| `title` | `TEXT` | Reported publication title. |
+| `doi` | `VARCHAR(255)` | Reported DOI (used for `missing` reports). |
+| `description` | `TEXT` | Additional details; defaults to an empty string. |
+| `status` | `TEXT` | Review status: `pending` or `reviewed`; defaults to `pending`. |
+| `created_at` | `TIMESTAMP` | Submission timestamp; defaults to `now()`. |
 
 ## Relationships at a glance
 
 - `academic_activity` has one subtype row in either `journal` or `event_series`, identified by `kind`.
 - `academic_activity` and `field_of_research` are many-to-many through `activity_for`.
+- `academic_activity` has many historical `venue_rank_round` rows (at most one per year).
 - `event_series` has many `edition` rows.
-- Each `edition` can have multiple `track` rows and proceedings rows (at most one per proceedings type).
+- Each `edition` can have multiple `track` rows, `edition_keynote_speaker` rows, and `proceedings` rows (at most one per proceedings type).
 - Each `track` can have multiple `submission_deadline` rows.
 - `person` can have an `author` row, a `committee_member` row, or both.
 - `author` and `publication` are many-to-many through `author_publication`.
@@ -478,23 +579,30 @@ Because the logic lives in the database, editions added by the conference import
 - `publication` belongs to one `academic_activity` and can optionally reference a track, proceedings collection, and research field.
 - `publication` has many `publication_file` rows.
 - `venue_list` and `academic_activity` are many-to-many through `venue_list_item`.
-- `venue_follow` stores followed academic activities, with at most one follow record per venue.
-- `venue_attendance` stores user-specific attendance intentions for academic activities.
-- `edition` has many `venue_question` rows.
-- `venue_question` has many `venue_question_reply` rows.
-- Deleting an edition cascades to its questions, and deleting a question cascades to its replies.
-- `edition` has at most one `venue_notification` row, created when the edition is added to a followed venue.
-- `academic_activity` has many `venue_notification` rows; deleting the venue or the edition removes them.
+- `venue_follow` stores per-user followed venues (`venue_id`, `issuer`, `subject`) along with notification channel preferences.
+- `venue_attendance` stores per-user attendance intentions for academic activities.
+- `edition` has many `venue_question` rows, and each `venue_question` has many `venue_question_reply` rows.
+- `venue_notification` stores per-user notifications triggered by new editions, colleague publications, deadline updates, or next-edition alerts.
+- `venue_next_edition_alert` and `venue_next_edition_notice` track per-user subscriptions for upcoming editions of a venue.
+- `venue_notification` has at most one `venue_notification_email` queue row when the follower has email notifications enabled.
+- `publication_report` stores standalone researcher reports referencing publications by external API identifier or DOI.
 
 ## Indexes
 
 In addition to primary-key and unique-constraint indexes, the schema creates these indexes to support foreign-key lookups and common filtering:
 
-| Index | Columns |
+| Index | Columns / Definition |
 |---|---|
+| `idx_venue_next_edition_alert_user` | `venue_next_edition_alert(issuer, subject)` |
+| `idx_venue_next_edition_alert_edition` | `venue_next_edition_alert(notified_edition_id)` |
+| `idx_venue_notification_email_due` | `venue_notification_email(next_attempt_at) WHERE sent_at IS NULL` |
 | `idx_venue_attendance_user` | `venue_attendance(issuer, subject)` |
 | `idx_venue_question_edition_created` | `venue_question(edition_id, created_at DESC, id DESC)` |
 | `idx_venue_question_reply_question` | `venue_question_reply(question_id, created_at, id)` |
+| `idx_venue_notification_venue` | `venue_notification(venue_id)` |
+| `idx_venue_notification_user` | `venue_notification(issuer, subject)` |
+| `idx_venue_notification_deadline` | `venue_notification(submission_deadline_id)` |
+| `idx_venue_follow_user` | `venue_follow(issuer, subject)` |
 | `idx_activity_for_for` | `activity_for(for_id)` |
 | `idx_proceedings_edition_id` | `proceedings(edition_id)` |
 | `idx_track_edition_id` | `track(edition_id)` |
@@ -510,34 +618,85 @@ In addition to primary-key and unique-constraint indexes, the schema creates the
 | `idx_publication_file_publication` | `publication_file(publication_id)` |
 | `idx_publication_file_origin` | `publication_file(publication_id, origin, version)` |
 | `idx_venue_list_item_venue` | `venue_list_item(venue_id)` |
-| `idx_venue_notification_venue` | `venue_notification(venue_id)` |
 
 ## Important implementation notes
 
-1. **PostgreSQL required.** The schema uses PostgreSQL syntax and features such as `IDENTITY`, enums, generated stored columns, PL/pgSQL, and regular-expression matching.
+1. **PostgreSQL required.** The schema uses PostgreSQL syntax and features such as `IDENTITY`, enums, generated stored columns, partial indexes, PL/pgSQL, and regular-expression matching.
 2. **Subtype integrity.** The `(id, kind)` foreign keys and subtype `CHECK` constraints ensure that a journal row points to an activity marked `journal`, and an event-series row points to one marked `event`. They do not, on their own, guarantee that every `academic_activity` has exactly one subtype row.
 3. **Publication classification.** A non-null publication `for_id` must be linked to the publication's activity in `activity_for`. Since `for_id` is nullable, publications may omit a research-field assignment.
 4. **Publication event links.** The trigger checks the event series and edition consistency of supplied track/proceedings references. It does not require an event publication to have either reference, nor does it enforce that a journal publication has neither.
 5. **Publication file uploader.** `uploaded_by` is a text field intended for an ORCID value; it is not declared as a foreign key and has no ORCID-format check in this schema.
 6. **Committee roles.** `role` is part of the membership primary key, allowing multiple role records for the same member/committee pair.
-7. **Delete behavior.** Several dependent records cascade on deletion, while publication track/proceedings links are set to `NULL`. Review these behaviors against the application's retention requirements before using the schema in production.
-8. **Venue following.** `venue_follow` has no user identifier and stores only one follow record per academic activity. It therefore represents a global follow state rather than individual users' follow preferences.
+7. **Delete behavior.** Several dependent records cascade on deletion, publication track/proceedings links are set to `NULL`, and deleting an edition resets `venue_next_edition_alert.notified_edition_id` to `NULL`. Review these behaviors against the application's retention requirements before using the schema in production.
+8. **Venue following and OIDC identity.** `venue_follow`, `venue_attendance`, `venue_notification`, `venue_next_edition_alert`, and `venue_next_edition_notice` identify users via OIDC `(issuer, subject)` pairs rather than a local users table. `venue_follow` stores each user's `notification_channel` (`email`, `popup`, `both`, or `muted`) and optional `email` address.
 9. **Attendance privacy.** `venue_attendance` stores a user-specific attendance status and a privacy flag. Application-level authorization and filtering must respect `is_private` when exposing attendance information.
 10. **Question and reply authorship.** Questions and replies store display names but do not reference authenticated users. If user-level ownership, moderation, or editing permissions are required, additional identity fields or foreign keys may be necessary.
 11. **Genre source.** The `genre_source` enum is defined but is not currently referenced by any table. It is intended to distinguish AI-generated and manually assigned research classifications, but that distinction is not persisted in the current schema.
 12. **Attendance format.** `edition.attendance_format` is nullable, so an unknown attendance format is represented by `NULL`, rather than a separate enum value.
-13. **Venue notifications.** Like `venue_follow`, `venue_notification` has no user identifier: notifications and their read state are shared by every user. On an existing database, create the table, trigger and index with `apps/va2/container/db/migrations/002-venue-notifications.sql` (safe to run more than once).
+13. **Venue summaries.** `academic_activity.summary` is optional. `summary_checked_at` records the last failed summary attempt so failing venues can be retried last, and does not itself determine whether a summary is valid.
+14. **Notification triggers and email queueing.** Notifications are created automatically by triggers for current-or-future editions (`trg_edition_notify`), current-or-future publications (`trg_publication_notify`), deadline date changes moved to today or later (`trg_deadline_notify`), and newest-edition alerts (`trg_edition_notify_next_edition_alert`). Every inserted `venue_notification` is automatically queued in `venue_notification_email` if the user follows the venue with `notification_channel` in `('email', 'both')` and a non-null `email`. Own publications are filtered out at query time rather than inside the trigger.
+15. **Publication reports.** `publication_report` does not enforce a foreign key to `publication` (it stores the external Publications API identifier as `TEXT`) and does not apply an ORCID format `CHECK` constraint.
+16. **Re-running the schema script.** `pubs-venues-db.sql` starts with destructive `DROP ... IF EXISTS ... CASCADE` statements. Note that `venue_notification_email` is not currently listed in the top `DROP TABLE` block, so re-running the script against an already initialized database requires dropping `venue_notification_email` (and any un-dropped functions) first or starting from a fresh database.
 
 ## Setup
 
-Run the schema SQL against a PostgreSQL database using a migration tool or `psql`.
+The repository includes two SQL files:
 
-For example:
+- `container/db/pubs-venues-db.sql` creates the schema, constraints, indexes, triggers, and enum types.
+- `container/db/seed-pubs-venues.sql` inserts local demo and VA2 data, including fields of research, venues (event series and journals), rank history (`venue_rank_round`), editions (with formatting guidelines and review policies), tracks, submission deadlines, a keynote speaker, and sample publications.
+
+### Docker Compose
+
+Create `container/.env` from the example and configure the PostgreSQL and pgAdmin credentials:
 
 ```bash
-psql -d your_database -f schema.sql
+cd container
+cp .env.example .env
 ```
 
-The supplied script begins by dropping existing tables, functions, and enum types with `CASCADE`. This is destructive and removes dependent objects and data. Use it only when rebuilding a disposable/development database or after taking an appropriate backup.
+Start the environment:
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose logs -f postgres
+```
+
+The Compose configuration mounts the schema and seed files into `/docker-entrypoint-initdb.d/` in numeric order:
+
+1. `pubs-venues-db.sql`
+2. `seed-pubs-venues.sql` (mounted in local development; removed in `compose.auth.prod.yaml` so production starts empty)
+
+PostgreSQL runs these scripts only when it initializes an empty data directory. To discard existing database data and initialize it again:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+Verify the schema and seed data:
+
+```bash
+docker compose exec postgres sh -lc 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM academic_activity;"'
+docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM edition;"'
+docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM venue_rank_round;"'
+docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM publication;"'
+```
+
+The counts should be greater than zero in a newly seeded database.
+
+### Manual setup
+
+To apply the scripts directly with `psql`, create an empty database and run them in order:
+
+```bash
+psql -d your_database -v ON_ERROR_STOP=1 -f container/db/pubs-venues-db.sql
+psql -d your_database -v ON_ERROR_STOP=1 -f container/db/seed-pubs-venues.sql
+```
+
+The seed script is safe to rerun. It uses natural-key and conflict checks so existing rows are skipped. Edition dates, submission deadlines, and publication years are relative to the day it runs, so future conferences and upcoming deadlines do not age while previously seeded rows remain unchanged.
+
+The supplied schema script begins by dropping existing tables, functions, and enum types with `CASCADE`. This is destructive and removes dependent objects and data. Use it only when rebuilding a disposable/development database or after taking an appropriate backup.
 
 > **SQL script formatting:** PostgreSQL uses `DROP ... IF EXISTS` (without asterisks), `--` for comments, `=` for equality, and `now()` for the current timestamp. Ensure these tokens have not been altered by rich-text or HTML formatting before executing the script.
