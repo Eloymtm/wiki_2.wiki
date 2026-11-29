@@ -4,7 +4,7 @@ The team works on Publications and Venues (VA2) in HumanISE. This page records t
 
 | GitHub username | Role |
 | --- | --- |
-| [MigFOliv](https://github.com/MigFOliv) | Developer |
+| [MigFOliv](https://github.com/MigFOliv) | Scrumaster |
 | [fmbb8](https://github.com/fmbb8) | Developer |
 | [sophcruz](https://github.com/sophcruz) | Developer |
 | [up202305199](https://github.com/up202305199) | Developer |
