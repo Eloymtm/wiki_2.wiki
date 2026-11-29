@@ -39,14 +39,14 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at 
 
 Each member rates every member of the team, including themselves, at the end of the sprint. Rows are the member who rates, columns the member who is rated. Each member fills only their own row.
 
-| Assessor \ Assessed | M1 202603365 | M2 FranciscoAraujoPT | M3 Kurosakimugen | M4 RuiMNFelix | M5 tomassilva03 | M6 Vasco888888 |
+| Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
 |---|---|---|---|---|---|---|
-| M1 202603365 |  |  |  |  |  |  |
-| M2 FranciscoAraujoPT |  |  |  |  |  |  |
-| M3 Kurosakimugen |  |  |  |  |  |  |
-| M4 RuiMNFelix |  |  |  |  |  |  |
-| M5 tomassilva03 |  |  |  |  |  |  |
-| M6 Vasco888888 |  |  |  |  |  |  |
+| M1 RuiMNFelix | | | | | | |
+| M2 202603365 | | | | | | |
+| M3 tomassilva03 | | | | | | |
+| M4 Vasco888888 | | | | | | |
+| M5 Kurosakimugen | | | | | | |
+| M6 FranciscoAraujoPT | | | | | | |
 
 ### Hetero-assessment
 
@@ -56,9 +56,9 @@ One rating per member, at the end of the sprint.
 
 | Member | Sprint 2 |
 |---|---|
-| 202603365 | |
-| FranciscoAraujoPT | |
-| Kurosakimugen | |
 | RuiMNFelix | |
+| 202603365 | |
 | tomassilva03 | |
 | Vasco888888 | |
+| Kurosakimugen | |
+| FranciscoAraujoPT | |
