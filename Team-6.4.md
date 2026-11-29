@@ -122,3 +122,9 @@ We also put more effort into following stories through, taking part in reviews a
 | fmbb8 | 😀 |
 | sophcruz | 😐 |
 | up202305199 | 😀 |
+
+### Integration and deployment
+
+Team 6.4's Sprint 2 increment includes publication search, OpenAlex citation counts, and sourced conference acceptance rates. The linked pull requests document the implementation and its checks. [Search PR #948](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/948) · [Citations PR #917](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/917) · [Acceptance rates PR #920](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/920)
+
+The publication search PR passed all four GitHub checks before merging into `main`. Production deployment of the team's increment remains unverified.
