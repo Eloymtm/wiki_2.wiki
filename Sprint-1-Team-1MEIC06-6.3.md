@@ -76,13 +76,13 @@ Each action has an owner and a check, to be verified at the next retrospective.
 
 ## Happiness Meter
 
-Scale: 😀 happy, 😐 neutral, ☹️ sad.
+Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
-| Member | Sprint 1 |
-|---|---|
-| FranciscoAraujoPT | ☹️ |
-| Kurosakimugen | 😐 |
-| tomassilva03 | 😀 |
-| RuiMNFelix | 😀 |
-| Vasco888888 | 😀 |
-| 202603365 | 😀 |
+| Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
+|---|---|---|---|---|---|---|
+| M1 RuiMNFelix |😀|😀|😀|😀|😐|🫥|
+| M2 202603365 |😀|😀|😀|😀|😐|🫥|
+| M3 tomassilva03 |😀|😀|😀|😀|😐|🫥|
+| M4 Vasco888888 |😀|😀|😀|😀|😐|🫥|
+| M5 Kurosakimugen | | | | | | |
+| M6 FranciscoAraujoPT | | | | | | |
