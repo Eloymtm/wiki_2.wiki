@@ -74,7 +74,9 @@ Each action has an owner and a check, to be verified at the next retrospective.
 | Every story is assigned when it starts, and a story that nobody can start is returned to the Product Backlog before the last week | Scrum Master | At the Sprint 2 review the Sprint Backlog has no unassigned story |
 | Impediments are tagged on the board when they appear | Scrum Master | Each impediment in the retrospective has a tagged issue |
 
-## Self-assessment
+## Happiness Meter
+
+### Self-assessment
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
@@ -89,7 +91,7 @@ Rows are the member who rates, columns the member who is rated.
 | M5 Kurosakimugen | | | | | | |
 | M6 FranciscoAraujoPT | | | | | | |
 
-## Hetero-assessment
+### Hetero-assessment
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 

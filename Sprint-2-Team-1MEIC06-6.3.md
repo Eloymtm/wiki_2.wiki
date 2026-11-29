@@ -31,7 +31,9 @@ A story is assigned to a member only when the member starts it.
 |---|---|---|
 | | | |
 
-## Self-assessment
+## Happiness Meter
+
+### Self-assessment
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
@@ -46,7 +48,7 @@ Each member rates every member of the team, including themselves, at the end of 
 | M5 Kurosakimugen | | | | | | |
 | M6 FranciscoAraujoPT | | | | | | |
 
-## Hetero-assessment
+### Hetero-assessment
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
