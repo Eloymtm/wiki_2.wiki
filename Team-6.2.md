@@ -14,7 +14,7 @@
 
 ## Overview
 
-During Sprint 0 our team built worked on two prototypes. The publications dashboard and import service was built in `Prototype-1MEIC06T02` (now `Publications-API-repo`), while the shared venues and publications database was built in `Prototype-Publications-Venues-Database` (now `Publications-Venues-Database`). We then moved both features into h.i.
+During Sprint 0 our team worked on two prototypes. The publications dashboard and import service was built in `Prototype-1MEIC06T02` (now `Publications-API-repo`), while the shared venues and publications database was built in `Prototype-Publications-Venues-Database` (now `Publications-Venues-Database`). We then moved both features into h.i.
 
 ## Product Backlog Items
 
@@ -36,7 +36,7 @@ Each line corresponds to the ratings given by the member in the first column to 
 | M2 | | | | | |
 | M3 | 😀 | 😐 | 😐 | 😀 | 😀 |
 | M4 | 😀 | 😀 | 😐 | 😀 | 😀 |
-| M5 | | | | | |
+| M5 | 😀 | 😐 | 😐 | 😀 | 😀 |
 
 # Sprint 1
 
@@ -52,7 +52,7 @@ Each line corresponds to the ratings given by the member in the first column to 
 | M2 | | | | | |
 | M3 | 😀 | 😀 | 😐 | 😀 | 😀 |
 | M4 | 😀 | 😀 | 😀 | 😀 | 😀 |
-| M5 | | | | | |
+| M5 | 😀 | 😀 | 😀 | 😀 | 😀 |
 
 ---
 
