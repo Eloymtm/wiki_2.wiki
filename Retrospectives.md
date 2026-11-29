@@ -56,6 +56,24 @@ The main goal of Sprint 1 was to add new features to the first prototype and dep
 
 ### 4.X
 
+### 6.3
+
+Full retrospective, with the Sprint Review and the action points: [Sprint 1, Team 6.3](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Sprint-1-Team-1MEIC06-6.3).
+
+**Did well:**
+* Four stories were finished, merged and reviewed, and the demo showed them working in the shared platform.
+* We tested the attendance story end to end with the real shell, login and gateway before merging it, which found two real problems.
+* Pull requests got reviews from other members, and a continuous integration workflow now runs our tests on every pull request.
+
+**Do differently:**
+* Review and merge the changes that block another story faster (the gateway change waited about three days).
+* Always go through a branch and a pull request, never straight to `main`, and record the review before merging.
+* Split stories above 8 points before they enter the Sprint Backlog, and assign every story when it starts.
+
+**Puzzles:**
+* We need to agree with the events team on who shows conference editions, so that venues and events do not duplicate pages.
+* Some stories depend on the work of other teams (calendar integration, attended venues data) and we do not know when it will be ready.
+
 etc.
 
 

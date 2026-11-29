@@ -8,4 +8,6 @@
 
 ### [1.4](https://example.com)
 
+### [6.3](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Sprint-1-Team-1MEIC06-6.3#happiness-meter)
+
 etc.
