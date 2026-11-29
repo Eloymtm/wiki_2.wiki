@@ -39,7 +39,20 @@ The team works on Publications and Venues (VA2) in HumanISE. This page records t
 
 As of 29 November, all seven Sprint 1 stories were marked Done on the board, with 26 estimated points. Several were merged after the sprint ended.
 
-**To complete with the team** — Confirm the Sprint 1 retrospective and happiness ratings.
+### Sprint Retrospective
+
+We could have been more consistent in how we contributed and communicated throughout the sprint. Updates were sometimes shared late, and checking the board, confirming the status of stories and collecting links for the sprint review often came down to a few people. By the end of the sprint, we had to spend extra time piecing together information that would have been easier to record as the work happened.
+
+For the next sprint, we want everyone to take an active part in keeping the team informed. Each member can update their own stories when something changes, flag blockers early and bring a short summary of their work to the review. A brief check-in halfway through the sprint would give us time to notice gaps and help each other before the deadline.
+
+#### Happiness Meter
+
+| GitHub username | Sprint 1 |
+| --- | --- |
+| MigFOliv | 😐 |
+| fmbb8 | 😐 |
+| sophcruz | 😐 |
+| up202305199 | 😐 |
 
 ## Sprint 2 — Publications and Venues
 
@@ -83,6 +96,10 @@ The Sprint 2 stories documented below cover publication discovery, citation coun
 
 #### What to improve
 
+Communication improved considerably in Sprint 2. We kept up with each other's work more closely, shared updates more regularly and reached out to other teams when our work overlapped. That made it easier to stay informed and coordinate changes across the project.
+
+We also put more effort into following stories through, taking part in reviews and helping resolve blockers. We want to keep that momentum by sharing progress early and keeping the board up to date as work moves forward.
+
 - Coordinate PRs that touch the same files and rerun the affected tests after updating from `main`.
 - Include database integration tests for relationships that exist only on the source when moving or merging records.
 - Record recurring runner issues with their job logs and identify who can act on them.
@@ -97,11 +114,11 @@ The Sprint 2 stories documented below cover publication discovery, citation coun
 
 #### Happiness Meter
 
-Scale used in the example: 😀 happy, 😐 neutral, ☹️ sad.
+😀 Happy · 😐 Neutral · ☹️ Sad
 
 | GitHub username | Sprint 2 |
 | --- | --- |
-| MigFOliv | To collect |
-| fmbb8 | To collect |
-| sophcruz | To collect |
-| up202305199 | To collect |
+| MigFOliv | 😀 |
+| fmbb8 | 😀 |
+| sophcruz | 😐 |
+| up202305199 | 😀 |
