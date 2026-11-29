@@ -2,14 +2,12 @@
 
 The team works on Publications and Venues (VA2) in HumanISE. This page records the sprint backlog, delivery evidence and retrospective actions.
 
-| GitHub username | Role |
-| --- | --- |
-| [MigFOliv](https://github.com/MigFOliv) | Scrumaster |
-| [fmbb8](https://github.com/fmbb8) | Developer |
-| [sophcruz](https://github.com/sophcruz) | Developer |
-| [up202305199](https://github.com/up202305199) | Developer |
-
-**To confirm with the team** — Full names, Scrum Master, and any team-specific working agreements.
+| Member | GitHub username | Role |
+| --- | --- | --- |
+| Miguel Oliveira | [MigFOliv](https://github.com/MigFOliv) | Scrum Master, developer |
+| Sofia Cruz | [sophcruz](https://github.com/sophcruz) | Developer |
+| Francisco Araújo | [fmbb8](https://github.com/fmbb8) | Developer |
+| Luisa Monteira | [up202305199](https://github.com/up202305199) | Developer |
 
 ## Sprint 1 — Publications and Venues
 
