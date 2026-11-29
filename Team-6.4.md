@@ -11,10 +11,6 @@ The team works on Publications and Venues (VA2) in HumanISE. This page records t
 
 **To confirm with the team** — Full names, Scrum Master, and any team-specific working agreements.
 
-## Sprint 0 — Prototype
-
-**To complete from the Sprint 0 records** — Link the prototype and list the assigned stories, each member's contribution, demo outcomes and retrospective actions.
-
 ## Sprint 1 — Publications and Venues
 
 3–16 November 2026.
@@ -27,8 +23,9 @@ The team works on Publications and Venues (VA2) in HumanISE. This page records t
 | Route Publications and Venues service endpoints through Nginx [#517](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/517) | up202305199 | 5 |
 | Interact with all publications via global AI chat [#515](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/515) | MigFOliv | 5 |
 | View venue submission rules [#212](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/212) | up202305199 | No estimate recorded |
-
-**To complete from the Sprint 1 Scrum board** — Confirm the remaining stories and their estimates.
+| Recommend papers by research topics [#149](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/149) | MigFOliv | 5 |
+| Email notification service API [#218](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/218) | sophcruz | 3 |
+| Set venue notification channel [#508](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/508) | fmbb8 | 3 |
 
 ### Sprint Review
 
@@ -39,12 +36,16 @@ The team works on Publications and Venues (VA2) in HumanISE. This page records t
 | Route Publications and Venues service endpoints through Nginx [#517](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/517) | up202305199 | Done on the board under Sprint 1. Integrated on 17 November, after the sprint ended. [PR #549](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/549) |
 | Interact with all publications via global AI chat [#515](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/515) | MigFOliv | Done on the board. Integrated on 24 November, after the sprint ended. [PR #557](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/557) |
 | View venue submission rules [#212](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/212) | up202305199 | Done on the board. Integrated on 27 November, after the sprint ended. [PR #832](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/832) |
+| Email notification service API [#218](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/218) | sophcruz | Done on the board. [PR #704](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/704) · [PR #705](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/705) |
+| Set venue notification channel [#508](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/508) | fmbb8 | Done on the board. Integrated on 22 November. [PR #568](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/568) |
 
-**To complete with the team** — Confirm the rest of the Sprint 1 results, the retrospective and each member's happiness rating.
+As of 29 November, all seven Sprint 1 stories were marked Done on the board, with 26 estimated points. Several were merged after the sprint ended.
+
+**To complete with the team** — Confirm the Sprint 1 retrospective and happiness ratings.
 
 ## Sprint 2 — Publications and Venues
 
-17–30 November 2026. The 29 November board snapshot showed **12 items Done (54 points)** and **1 item In progress (8 points)**, for **62 points** across the 13 displayed items. The individual issues below are grouped by their recorded iteration.
+17–30 November 2026. As of 29 November, the board showed **five of six stories Done (28 of 36 points)**. The remaining story, #898, was In progress (8 points).
 
 ### Sprint Planning
 
@@ -52,10 +53,10 @@ The Sprint 2 stories documented below cover publication discovery, citation coun
 
 | Story | Contributor | Estimate |
 | --- | --- | --- |
-| Search publications by title, author or DOI [#896](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/896) | MigFOliv | Confirm on board |
+| Search publications by title, author or DOI [#896](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/896) | MigFOliv | 5 |
 | Review reported publication issues (admin) [#898](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/898) | up202305199 | 8 |
 | Merge duplicate venues (admin) [#899](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/899) | up202305199 | 8 |
-| Save publications to a reading list [#900](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/900) | fmbb8 (board assignee) | 5 |
+| Save publications to a reading list [#900](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/900) | up202305199 (latest board card) | 5 |
 | See citation counts and most cited publications [#901](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/901) | fmbb8 | 5 |
 | View a conference's acceptance rate [#904](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/904) | MigFOliv | 5 |
 
@@ -66,13 +67,9 @@ The Sprint 2 stories documented below cover publication discovery, citation coun
 | #896 | Merged. Searches the current catalogue by title keywords, partial author name or exact DOI. The final changes combine search with the existing Newest and Most cited options. The PR showed two approvals and four passing checks before merge. [PR #948](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/948) |
 | #898 | In progress. Administrators review open publication reports and resolve or reject them with a reason. [Issue #898](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/898) |
 | #899 | Done on the board. Provides a preview and merge flow for duplicate venues. [PR #964](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/964) |
-| #900 | Done on the board. Researchers can save publications, mark them as read and remove them. [Issue #900](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/900) |
+| #900 | Done on the board. Researchers can save publications, mark them as read and remove them. [PR #959](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/959) |
 | #901 | Merged on 27 November. Displays OpenAlex citation counts and sorts by most cited, with unavailable counts last. A review follow-up added pagination before caching unknown DOIs. [PR #917](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/917) |
 | #904 | Merged on 26 November. Shows sourced rates for three ICSE editions and an unavailable state for venues with no recorded rate. The review prompted the API data, shared percentage formatter and tests for both scenarios. [PR #920](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/920) |
-
-The notification channel preference also reached main during this period. [PR #568](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/568)
-
-**To complete from the Sprint 2 board** — Confirm the remaining cards, their recorded iterations and their estimates, including the estimate for #896, before calculating Sprint 2 delivery totals.
 
 ### Sprint Retrospective
 
