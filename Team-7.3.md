@@ -43,6 +43,8 @@ The following collaboration-network PBIs were completed and integrated during Sp
 - **[#85](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/85) - Explore Personal Collaboration Network and Connections**
 - **[#86](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/86) - View Supporting Evidence for Researcher Connections**
 
+The shared frontend received the interactive network on 19 November and connection evidence on 20 November. [Interactive network PR #709](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/709) · [Connection evidence PR #691](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/691)
+
 ### Validation
 
 The collaboration functionality was validated through:
@@ -99,7 +101,11 @@ This process highlighted the importance of coordinating dependencies with other 
 
 # Sprint 2
 
+The exact sprint dates are pending team confirmation.
+
 ## Happiness Meter
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
@@ -118,43 +124,19 @@ The main goal of Sprint 2 is to extend the collaboration-network functionality d
 The planned work includes improvements to the individual researcher network, a global collaboration-network view for managers, and organisational-unit filtering for administrators.
 The existing individual researcher network should remain available and provide the foundation for these new capabilities.
 
-### Product Increment
-
-_To be completed at the end of Sprint 2._
-
-### Completed PBIs
-
-_To be completed at the end of Sprint 2._
-
-### Validation
-
-_To be completed at the end of Sprint 2._
-
-### Feedback and Identified Issues
-
-_To be completed at the end of Sprint 2._
-
-### Sprint Outcome
-
-_To be completed at the end of Sprint 2._
+The team will record completed stories, validation, feedback, and the outcome at the sprint review.
 
 ## Sprint Retrospective
 
-### To Maintain
-
-_To be completed at the end of Sprint 2._
-
-### To Improve
-
-_To be completed at the end of Sprint 2._
-
-### Actionable Steps
-
-_To be completed at the end of Sprint 2._
+The retrospective is pending team input.
 
 # Sprint 3
 
+The exact sprint dates are pending team confirmation.
+
 ## Happiness Meter
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
@@ -167,40 +149,8 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 ## Sprint Review
 
-### Sprint Goal
-
-_To be completed at the beginning of Sprint 3._
-
-### Product Increment
-
-_To be completed at the end of Sprint 3._
-
-### Completed PBIs
-
-_To be completed at the end of Sprint 3._
-
-### Validation
-
-_To be completed at the end of Sprint 3._
-
-### Feedback and Identified Issues
-
-_To be completed at the end of Sprint 3._
-
-### Sprint Outcome
-
-_To be completed at the end of Sprint 3._
+The team will record its goal at planning and the outcome at the sprint review.
 
 ## Sprint Retrospective
 
-### To Maintain
-
-_To be completed at the end of Sprint 3._
-
-### To Improve
-
-_To be completed at the end of Sprint 3._
-
-### Actionable Steps
-
-_To be completed at the end of Sprint 3._
+The retrospective is pending team input.

@@ -2,7 +2,7 @@
 
 The themes, epics, and user stories in this value area are based on the [INESCTEC 2023-2030 Strategic Plan](https://github.com/user-attachments/files/33428183/INESCTEC_Strategic.Plan.2023_2030.pdf), specifically section 9: Defining Success. This document describes the Strategic Commitments and Objectives referenced below and defines their Key Indicators (KPIs) and respective targets.
 
-Each of the following sections represents a layer of the drill-down, from the dashboard level to the lower detail pages displaying the underlying data. Note that mockups are illustrative and don't necessarily represent the final design of their corresponding components.
+These October 2026 mockups illustrate the proposed drill-down from the dashboard to the underlying indicator data. Since 28 November, the shared Overview has included the **Strategic plan progress** radar and an **All commitments** link. The integrated radar is provided by the Strategic Alignment app. [Overview integration #975](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/975) · [Strategic Alignment repository](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment)
 
 ## Strategic Commitments Overview in Dashboard
 

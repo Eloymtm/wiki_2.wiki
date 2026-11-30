@@ -62,7 +62,7 @@ Result of the sprint, from GitHub on 22 November 2026:
 All five user stories (18 points) and the task #814 (5 points) are Done on the board: **23 of 23 points**. There is also some supporting work:
 
 - [#690](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/690) (diogopmac, merged on 18 Nov) makes the VA2 checks run on the organization's self-hosted runner.
-- [Publications-Venues-Database #9](https://github.com/FEUP-MEIC-DS-2026-27/Publications-Venues-Database/pull/9) *Database Seeding* (diogopmac, opened on 22 Nov) is still open and has no review.
+- [Publications-Venues-Database #9](https://github.com/FEUP-MEIC-DS-2026-27/Publications-Venues-Database/pull/9) *Database Seeding* was opened on 22 November and merged on 29 November, after Sprint 1.
 
 ## Sprint Retrospective
 
@@ -125,3 +125,7 @@ Since we finished all the points of Sprint 1, we took more points this time (24,
 | [#719](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/719) Mark in-app notifications as read | 3 |
 | [#725](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/725) Upcoming deadlines of my followed venues | 8 |
 | [#733](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/733) Venue rank history | 8 |
+
+## Sprint 2 progress
+
+As of 29 November 2026, the [notification center](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/879) and [venue rank history](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/961) had merged into `main`. The [notification history](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/962) includes a **Mark as read** action. [#719](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/719) and [#725](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/725) are open. The sprint review, retrospective, and Happiness Meter are pending team input.

@@ -1,6 +1,6 @@
 # Sprint 1: Team 1MEIC06 (6.3), Publications and Venues
 
-Sprint 1 runs from 9 to 23 November 2026. Team 6.3 works in the Publications and Venues value area, together with 1MEIC03.
+Sprint 1 ran from 9 to 23 November 2026. Team 6.3 works in the Publications and Venues value area, together with 1MEIC03. See the [Sprint 2 record](Sprint-2-Team-1MEIC06-6.3) for carry-over and delivery updates.
 
 ## Sprint Planning
 
@@ -51,7 +51,7 @@ Stories chosen for Sprint 2: [#728](https://github.com/FEUP-MEIC-DS-2026-27/h.i/
 
 - The gateway change that our protected route needed (#549) waited about three days for a review and a merge.
 - Pull request #550 was merged before its review was recorded.
-- Four commits went straight to `main` (the attending colleagues list, its display name in the gateway identity, and the README credit). They were made during Sprint 1, before the teacher gave us the feedback on Sprint 0, in a practical class of Sprint 1, where he pointed out that we had made the same mistake in Sprint 0. Since then every change of the team goes through a branch and a pull request.
+- Four commits went straight to `main` (the attending colleagues list, its display name in the gateway identity, and the README credit). They were made during Sprint 1, before the teacher gave us the feedback on Sprint 0, in a practical class of Sprint 1, where he pointed out that we had made the same mistake in Sprint 0. The team agreed to submit subsequent changes through a branch and a pull request. The [Sprint 2 review](Sprint-2-Team-1MEIC06-6.3#sprint-review) records the follow-up on #729.
 - A story of 13 points (#217) was too big for one person, and its estimate had to be raised during the sprint.
 - #216 stayed without an owner and was never started.
 - The Definition of Done page is missing from the wiki, so the team could not check its stories against it.
@@ -80,7 +80,7 @@ Each action has an owner and a check, to be verified at the next retrospective.
 
 Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at all).
 
-Rows are the member who rates, columns the member who is rated.
+Rows are the member who rates, and columns are the member who is rated. The diagonal contains self-ratings and the other cells contain peer ratings. Blank cells are unrecorded.
 
 | Assessor \ Assessed | M1 RuiMNFelix | M2 202603365 | M3 tomassilva03 | M4 Vasco888888 | M5 Kurosakimugen | M6 FranciscoAraujoPT |
 |---|---|---|---|---|---|---|
@@ -103,3 +103,5 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 invisible (did not show up at 
 | Vasco888888 | 😀 |
 | Kurosakimugen | 😐 |
 | FranciscoAraujoPT | 🫥 |
+
+The source of the individual summary ratings is pending confirmation from the team.

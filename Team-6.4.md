@@ -56,7 +56,7 @@ For the next sprint, we want everyone to take an active part in keeping the team
 
 ## Sprint 2 — Publications and Venues
 
-17–30 November 2026. As of 29 November, the board showed **five of six stories Done (28 of 36 points)**. The remaining story, #898, was In progress (8 points).
+17–30 November 2026. The team's 29 November board snapshot recorded **five of six stories Done (28 of 36 points)** and #898 In progress (8 points). See the review for the corresponding merge status. Final totals are pending the sprint close.
 
 ### Sprint Planning
 
@@ -76,9 +76,9 @@ The Sprint 2 stories documented below cover publication discovery, citation coun
 | Story | Result |
 | --- | --- |
 | #896 | Merged. Searches the current catalogue by title keywords, partial author name or exact DOI. The final changes combine search with the existing Newest and Most cited options. The PR showed two approvals and four passing checks before merge. [PR #948](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/948) |
-| #898 | In progress. Administrators review open publication reports and resolve or reject them with a reason. [Issue #898](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/898) |
-| #899 | Done on the board. Provides a preview and merge flow for duplicate venues. [PR #964](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/964) |
-| #900 | Done on the board. Researchers can save publications, mark them as read and remove them. [PR #959](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/959) |
+| #898 | Open on 29 November. Covers the administrator flow for resolving or rejecting publication reports with a reason. The researcher-facing report submission shipped separately on 25 November. [Issue #898](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/898) · [Report submission #894](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/894) |
+| #899 | Issue closed on 27 November. The proposed duplicate-venue preview and merge are in a PR that remained open on 29 November. [PR #964](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/964) |
+| #900 | Issue closed on 26 November. The proposed reading list is in a PR that remained open on 29 November. [PR #959](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/959) |
 | #901 | Merged on 27 November. Displays OpenAlex citation counts and sorts by most cited, with unavailable counts last. A review follow-up added pagination before caching unknown DOIs. [PR #917](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/917) |
 | #904 | Merged on 26 November. Shows sourced rates for three ICSE editions and an unavailable state for venues with no recorded rate. The review prompted the API data, shared percentage formatter and tests for both scenarios. [PR #920](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/920) |
 

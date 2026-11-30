@@ -62,7 +62,7 @@ These results come from the Scrum board on **19 November 2026**, during our spri
 
 ### What Could Be Improved
 - Frontend user stories (such as [h.i#417](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/417) and [h.i#580](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/580)) did not include mockups at planning time, which made the expected UI result less clear.
-- Pull request merges piled up right before the review on 18 November: several PRs opened and approved on 11–12 November waited until the final day to be merged, and [Strategic_alignment#30](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/30) missed the sprint review cutoff.
+- Pull request merges piled up on 18 November ahead of the 19 November classroom review. Several PRs opened and approved on 11–12 November waited until the final day to be merged, and [Strategic_alignment#30](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/30) missed the sprint review cutoff.
 - Some pull requests ([Strategic_alignment#10](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/10), [Strategic_alignment#13](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/13), [Strategic_alignment#23](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/23), [Strategic_alignment#27](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/27), and [h.i#528](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/528)) were merged into `main` without a recorded peer approval.
 - Not all pull requests linked their `h.i` issues using `Closes FEUP-MEIC-DS-2026-27/h.i#N`, reducing traceability on the Scrum board.
 - Story point estimates occasionally used non-Fibonacci numbers (`4`), and completed stories were left in `Done` instead of confirming `Accepted` status with the PO during review.
@@ -100,7 +100,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
 After presenting our Sprint 1 work to the professor in the practical class on **19 November 2026**, we went to the Scrum board to select the user stories and tasks allocated to Team 1.2 for Sprint 2, alongside carrying over [h.i#417](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/417) from Sprint 1.
 
-| User Story | Points | Notes |
+| User Story | Points | Notes at planning |
 | --- | :---: | --- |
 | [h.i#375](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/375) Publications count from the Publications API | 5 | High value; integrates VA2 Publications API (`Forreca05`, `jPMm7`) |
 | [h.i#417](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/417) Points in graph point to event | 3 | Carried over from Sprint 1; PR [Strategic_alignment#30](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/30) open (`anabspinto`) |
@@ -112,7 +112,7 @@ After presenting our Sprint 1 work to the professor in the practical class on **
 | [h.i#809](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/809) Add spider chart to face page | 13 | User Story; completed early via [Strategic_alignment#46](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/46) (`Celllier`, `DinisBSilva`) |
 | **Total** | **39+** | 39 estimated points across 7 items; [h.i#788](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/788) still needs an estimate |
 
-### Risks
+### Risks at planning
 - **Cross-value-area dependency ([h.i#375](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/375)):** Consuming live publication metrics from VA2's Publications API depends on the stability of its API contract and gateway routing.
 - **Unestimated work ([h.i#788](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/788)):** Starting implementation before estimating story points on the Scrum board can distort sprint capacity tracking.
 - **Validation edge cases ([h.i#489](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/489)):** Detecting suspicious measurement values across different indicator target types requires clear alignment with the PO on warning thresholds.
@@ -120,15 +120,20 @@ After presenting our Sprint 1 work to the professor in the practical class on **
 
 ## Sprint Review
 
-_To be completed at the end of the sprint._
+Progress as of 29 November 2026. The team will record the sprint outcome and Product Owner acceptance at the review.
 
 | User Story | Points | Result | Pull Request |
 | --- | :---: | --- | --- |
-| | | | |
+| [#375](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/375) Publications count from the Publications API | 5 | Merged on 28 November. Compose runs the Publications API import for indicators 1.1.1, 1.1.2, and 1.1.5. | [h.i#918](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/918) |
+| [#417](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/417) Points in graph point to event | 3 | Issue open. Carried over from Sprint 1. | [Strategic_alignment#30](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/30) |
+| [#774](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/774) View Data Last Updated Information | 2 | Issue closed on 27 November. | |
+| [#788](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/788) Create stacked chart for Strategic Commitment | TBD at planning | Issue closed on 27 November. The linked PR merged. | [Strategic_alignment#47](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/pull/47) |
 
 ## Sprint Retrospective
 
 ### Review of Sprint 1 Action Items
+
+Record the results of these checks and the team's new action items during the Sprint 2 retrospective.
 
 | # | Action | Result |
 | :---: | --- | --- |
@@ -137,18 +142,6 @@ _To be completed at the end of the sprint._
 | 3 | Peer-approved reviews before merging | |
 | 4 | Linking `h.i` issues in every PR description | |
 | 5 | Fibonacci estimates and `Done` to `Accepted` checks with the PO | |
-
-### What Went Well
--
-
-### What Could Be Improved
--
-
-### Action Items
-
-| # | Action | Owner |
-| :---: | --- | --- |
-| | | |
 
 ## Happiness Meter
 
@@ -162,3 +155,5 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 | João Ferreira | `Forreca05` | 3 | |
 | João Marques | `jPMm7` | 3 | |
 | Micael Rotaru | `Celllier` | 3 | |
+
+The Sprint 2 ratings are pending.

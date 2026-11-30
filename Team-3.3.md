@@ -118,8 +118,8 @@ Result of the sprint, from the Scrum board and GitHub on 23 November 2026:
 | [#506](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/506) AI academic writing style and clarity check | 5 | Done. Pull request [#556](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/556) (henriqueg05), merged on 16 Nov. Litone11 asked for changes first and then approved it |
 | [#222](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/222) Accept AI Style Suggestion | 2 | Done. Pull request [#560](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/560) (Litone11), merged on 16 Nov, approved by guilhermeao2005 |
 | [#223](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/223) Decline AI Style Suggestion | 2 | Done. Pull request [#561](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/561) (guilhermeao2005), merged on 16 Nov, approved by Litone11 |
-| [#527](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/527) Filter deadlines calendar by followed venues or custom lists | 3 | Not done. It needs the deadlines calendar of team 3.5, which reached `main` on 18 November ([#643](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/643)). Moved to Sprint 2, pull request [#845](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/845) open |
-| [#529](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/529) Color-code deadline types on the calendar | 2 | Not done, for the same reason. Moved to Sprint 2, pull request [#844](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/844) open |
+| [#527](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/527) Filter deadlines calendar by followed venues or custom lists | 3 | Carried over to Sprint 2. It depended on Team 3.5's deadlines calendar, which reached `main` on 18 November. [#643](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/643) |
+| [#529](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/529) Color-code deadline types on the calendar | 2 | Carried over to Sprint 2 because it depended on the same calendar. |
 
 **25 of 30 points are Done.** By member: Litone11 8, guilhermeao2005 7, alvarottsp10 5, henriqueg05 5 (plus 5 in Sprint 2 with #527 and #529).
 
@@ -171,3 +171,11 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad.
 | Guilherme Oliveira | guilhermeao2005 | 😀 |
 | Álvaro Pacheco | alvarottsp10 | 😀 |
 | Henrique Gonçalves | henriqueg05 | 😀 |
+
+# Sprint 2: Publications and Venues
+
+## Sprint 2 progress
+
+Both carry-over pull requests merged on 25 November 2026. Calendar filtering now supports followed venues and custom lists, and deadline types have distinct colours, a legend, and a fallback badge. [Calendar filters #845](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/845) · [Deadline colours #844](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/844)
+
+The remaining Sprint 2 backlog, review, retrospective, and Happiness Meter are pending team input.

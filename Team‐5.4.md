@@ -20,6 +20,8 @@
 | [h.i#434](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/434) Merge feature “Create and Edit Formal Teams and Details” | PR [h.i#471](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/471) was merged, integrating the Teams directory, overview, and create/edit forms into VA1. Included an API client, demo data, an OpenAPI contract, and unit and end-to-end tests. Issue #434 itself was still open when checked. |
 | [h.i#95](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/95) Import Team Structure and Memberships from Institutional Source | Frontend PR [h.i#665](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/665) was merged. Delivered an administrator-only import interface with CSV/JSON upload, row-by-row preview, confirmation, import history, 40+ unit tests, and documentation. The frontend used a mock service, with the required backend endpoints specified in the API contract. |
 
+**Follow-up on 29 November 2026.** [h.i#846](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/846) merged on 23 November and added live membership management and timeline integration in VA1. The [VA1 documentation](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va1/README.md#teams) describes the current permissions and supported operations. [h.i#710](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/710) remained open. [h.i#98](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/98) and [h.i#434](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/434) were closed on 28 November.
+
 ## Sprint retrospective
 
 ### To maintain
@@ -55,11 +57,17 @@
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad), 0 (very bad)
 
+Use ratings supplied by members. The previous scores were based on retrospective comments and are pending member confirmation.
+
 | Member | Happiness | Basis |
 | --- | :---: | --- |
-| David Rodrigues | - | No individual retrospective comment. |
-| Felipe Coqueiro | 2 | Reported significant difficulties with PR reviews, stale branches, cross-team dependencies, and uncertainty about what to do next. |
-| Francisco Gouveia | 3 | Said the team’s task division and internal work went well, although there were some wider application and inter-team communication problems. |
-| Gonçalo França | 2 | Estimated from his neutral assessment of task division, with uncertainty about whether the team should use a shared branch or individual branches. |
-| João Belchior | 3 | Inferred from his delivery-focused summary: both PRs were merged, with substantial testing and documentation. These achievements suggest a positive sprint experience, while backend integration remained pending for imports. This score is an estimate, not a self-reported assessment. |
-| Tomás Esteves | 3 | Described communication and task division positively, while identifying team-wide visibility and organization as areas to improve. |
+| David Rodrigues | Not reported | No individual retrospective comment. |
+| Felipe Coqueiro | Pending confirmation | Reported significant difficulties with PR reviews, stale branches, cross-team dependencies, and uncertainty about what to do next. |
+| Francisco Gouveia | Pending confirmation | Said the team’s task division and internal work went well, although there were some wider application and inter-team communication problems. |
+| Gonçalo França | Pending confirmation | Discussed task division, with uncertainty about whether the team should use a shared branch or individual branches. |
+| João Belchior | Pending confirmation | His delivery summary recorded two merged PRs, testing and documentation, and pending backend integration for imports. |
+| Tomás Esteves | Pending confirmation | Described communication and task division positively, while identifying team-wide visibility and organization as areas to improve. |
+
+## Sprint 2
+
+The sprint dates, backlog, and outcome are pending team input.

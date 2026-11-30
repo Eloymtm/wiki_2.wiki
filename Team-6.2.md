@@ -42,6 +42,8 @@ Each line corresponds to the ratings given by the member in the first column to 
 
 ## Overview
 
+The Sprint 1 backlog, review, and retrospective are pending a verified source from the team. Blank Happiness Meter entries are unrecorded ratings.
+
 ## Happiness Meter
 
 Each line corresponds to the ratings given by the member in the first column to the members in the remaining columns.
@@ -57,3 +59,5 @@ Each line corresponds to the ratings given by the member in the first column to 
 ---
 
 # Sprint 2
+
+The team's Sprint 2 dates, backlog, review, retrospective, and Happiness Meter are pending team input. The [Team 6.3 plan](Sprint-2-Team-1MEIC06-6.3#sprint-planning) records a dependency on [#627](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/627) for publication topic classification. The issue was open on 29 November 2026.

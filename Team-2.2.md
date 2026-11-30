@@ -43,7 +43,7 @@ Other changes users and other teams can see:
 - The frontend reaches search and projects through the API gateway.
 - Search and projects ship as Docker images, and the h.i compose file pulls the published tags.
 - The Kafka repository runs a shared broker that any group can join with its own consumer group. Its README documents the message format.
-- The wiki page [Projects, Grants and Events API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/wiki/Projects,-Grants-and-Events-API) describes how search gets data from every service in the value area.
+- As of 29 November 2026, search indexes Projects and queries Events. Grants use the separate Grant Explorer. [Projects, Grants and Events API](Projects,-Grants-and-Events-API)
 
 ### How the work went through review
 
@@ -89,20 +89,15 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 # Sprint 2
 
+The sprint dates and backlog are pending team input.
+
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
-- 
+The retrospective is pending team input.
 
 ## Happiness Meters
 
-Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
+Ratings are pending team input. Use the Sprint 1 scale when recording them.
 
 | Member | Happiness |
 | --- | --- |
@@ -115,20 +110,15 @@ Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
 
 # Sprint 3
 
+The sprint dates and backlog are pending team input.
+
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
--
+The retrospective is pending team input.
 
 ## Happiness Meters
 
-Scale: 😀 (good), 😐 (neutral), ☹️ (bad), 💀 (very bad)
+Ratings are pending team input. Use the Sprint 1 scale when recording them.
 
 | Member | Happiness |
 | --- | --- |

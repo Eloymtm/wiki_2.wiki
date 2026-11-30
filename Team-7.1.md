@@ -36,7 +36,11 @@ Sprint 1 was neither particularly successful nor unsuccessful. The team made som
 
 # Sprint 2
 
+The sprint dates and backlog are pending team input.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -49,18 +53,15 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
-- 
+The retrospective is pending team input.
 
 # Sprint 3
 
+The sprint dates and backlog are pending team input.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -73,11 +74,4 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
--
+The retrospective is pending team input.

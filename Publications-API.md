@@ -1,4 +1,4 @@
-# HumanISE: publications-api
+# Publications API
 
 Dashboard and import service for the HumanISE.info publications radiator. It covers the user story "*As a HumanISE researcher, I want my publications to appear on the dashboard automatically*".
 
@@ -10,11 +10,13 @@ Publications are imported from three metadata providers:
 | **OpenAlex** | Broad coverage, venues, authors, and DOIs |
 | **Crossref** | Publisher metadata and canonical DOIs |
 
-The Go service merges the result, removes duplicates, and serves it to the
-React dashboard in [h.i](https://github.com/FEUP-MEIC-DS-2026-27/h.i). This
-repository contains the backend only.
+The Go service merges the results, removes duplicates, and serves the
+[Publications & Venues](Value‐Areas) frontend in `h.i`. The [Publications API
+repository](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo) maintains the
+backend and its [OpenAPI contract](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo/blob/main/openapi.yaml).
+The integrated Compose stack pulls the `publications-service` image from GHCR.
 
-## Repository layout
+## Backend repository layout
 
 ```text
 cmd/server/     Go entry point
@@ -24,37 +26,61 @@ go.mod, go.sum  Go module definition
 openapi.yaml    API contract
 ```
 
-## Run
+## Run through the shell
 
-### 1. Database
+From `h.i/federation-value-areas`, set up the [main Compose environment](https://github.com/FEUP-MEIC-DS-2026-27/h.i#readme),
+then start the integrated stack with `docker compose up --build`. Open `http://localhost:3000/va2/publications`
+or call `http://localhost:3000/api/publications`. The shell forwards the request to
+`publications-service:8080` on the Compose network. The integrated Compose configuration
+does not publish the Publications API container port directly on the host.
 
-The backend connects to an existing PostgreSQL database. The connection string
+### Database
+
+The backend connects to the shared [Publications and Venues PostgreSQL database](Publications-and-Venues-Database).
+In the integrated stack it connects to `publications-db`. The connection string
 is assembled at startup from the `POSTGRES_HOST`, `POSTGRES_PORT`,
 `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, and `POSTGRES_SSLMODE`
 variables.
 
-### 2. Backend
+## HTTP endpoints
 
-The service listens on `:8080` by default. On startup, the backend creates the journal favorites table if it is missing. Favorites are scoped to the selected researcher's ORCID.
+The service listens on `:8080` by default. On startup, it adds the journal favorites table and
+publication classification columns if they are missing. Favorites are scoped to the selected
+researcher's ORCID.
 
-- `GET /api/healthz` — liveness probe
+- `GET /api/healthz` — internal liveness probe, available when calling the Go backend directly
 - `GET /api/publication-researchers` — registered researchers
-- `GET /api/journals` — journal catalogue with ranking metadata
-- `GET /api/publications` — every stored publication, with optional `orcid`, `year_from`, `year_to`, `venue`, `page`, and `page_size` filters
+- `GET /api/publications` — stored publications with optional `orcid`, `year_from`, `year_to`, `venue`, `topic` (whole topic name), `keyword` (substring), `page`, and `page_size`. Filters combine with AND.
+- `GET /api/publications/venue-stats?year_from=&year_to=` — distinct publication counts by venue or journal for registered researchers. Both year bounds are optional and inclusive.
 - `POST /api/publications` — add one publication to a profile by DOI; body `{ "orcid": "0000-0002-1825-0097", "doi": "10.1145/1234567.1234567" }`. Set `"downloadPdf": true` to also attach an open-access PDF when a provider has one.
-- `PUT /api/publications/{id}` — edit a stored publication's metadata and author list
+- `PUT /api/publications/{id}` — edit `title`, `year`, `venue` and `type` using the associated researcher's `orcid`. The stored author list is preserved.
 - `GET /api/publication-researchers/{orcid}/journal-favorites` — list journal venue favorites for a researcher
 - `PUT` / `DELETE /api/publication-researchers/{orcid}/journal-favorites/{venue}` — add or remove a favorite journal venue
 - `GET /api/publications/{id}/files` — list the full-text files attached to a publication
 - `POST /api/publications/{id}/files` — upload a PDF (`multipart/form-data`: `orcid`, `file`, optional `version` and `replace`)
 - `GET /api/publications/{id}/files/{fileID}` — download or open a stored PDF
-- `PUT /api/publications/{id}/files/{fileID}` — change a file's version label
+- `PUT /api/publications/{id}/files/{fileID}` — change a file's version label with a JSON body containing `orcid` and `version`
 - `DELETE /api/publications/{id}/files/{fileID}?orcid=...` — delete a file
 - `GET /api/dois?doi=10.1145/1234567.1234567` — look up publication metadata without saving it
 - `POST /api/imports` — register an ORCID and start an import; body `{ "orcid": "0000-0002-1825-0097" }`. Set `"downloadPdfs": true` to download open-access PDFs (off by default).
 - `GET /api/imports/{id}` — poll an import job
 
-All routes live under the `/api` prefix, which is what the frontend uses.
+The gateway routes `/api/publications`, `/api/publication-researchers`, `/api/imports`, and `/api/dois` to
+the Publications API. For the journal catalogue, it routes `GET /api/journals` to the Venues API
+at `/api/v1/journals`. The standalone Publications backend also implements `GET /api/journals`.
+Use the [gateway configuration](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/deploy/nginx-shell.conf)
+for route ownership and the [OpenAPI contract](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo/blob/main/openapi.yaml)
+for response shapes, pagination and validation.
+
+### Related VA2 services
+
+| Service | Gateway routes and responsibility |
+| --- | --- |
+| [Venues API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/venues/README.md) | `/api/venues` and `/api/journals` serve venue and journal data, editions, rankings, deadlines and venue discussions. |
+| [Venue Writer](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/venue-writer/README.md) | `/venues/va2/v1/...` manages venues, editions, tracks and deadlines. Follow the service's API key instructions. |
+| [Venue Lists](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/venue-lists/README.md) | `/api/lists` manages custom venue lists. `POST /api/publication-reports` reports a wrong or missing publication. Signed-in routes cover followed venues, attendance, notifications and next-edition alerts. |
+| [Writing Assistant](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/writing-assistant/README.md) | `POST /api/citations` looks up citation counts and open-access links for DOIs. `POST /api/paper-chat` answers questions about a publication. |
+| [Conference Importer](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/conference-importer/README.md) | Imports conference information into PostgreSQL and supplies venue classification and summaries. |
 
 #### Researcher registry and storage
 
@@ -62,6 +88,7 @@ Researchers and their publications are stored in the existing PostgreSQL databas
 
 - `person` and `author` hold a researcher: the ORCID is in `author.orcid` and the resolved public name is in `person.name`. Any author row with an ORCID is treated as a registered researcher.
 - `publication` stores the work itself, shared by DOI. Works without a DOI use a stable internal placeholder DOI because the column is `NOT NULL`; the API hides that value and still returns `doi: null` (placeholder behaviour, needs to be changed later).
+- OpenAlex supplies `keywords`, `topics` (subfields such as Artificial Intelligence) and `domains` (fields such as Computer Science). The API returns those arrays when it has them. Imports without these terms preserve the values already stored.
 - The venue is stored as an `academic_activity`: journals map to `journal`, and conference and workshop papers map to `event_series`.
 - `publication_file` stores every attached full text: its version (`preprint`, `postprint`, `published`), origin (`open-access` or `upload`), size, and the path on disk under `PDF_STORAGE_DIR`. At most one automatically imported open-access copy is kept per publication; uploaded versions can coexist.
 
@@ -73,9 +100,15 @@ Automatic imports are **optional and off by default**:
 - `AUTO_IMPORT_SCHEDULE=true` repeats the import for every registered researcher every `IMPORT_INTERVAL` (default `12h`).
 - With both flags unset, the service only imports on demand through `POST /api/imports`.
 
+VA4 uses a separate Compose job, `publications-import`, to read publications from this service for indicators
+1.1.1, 1.1.2 and 1.1.5. It runs every six hours by default (`PUBLICATIONS_IMPORT_INTERVAL=21600`)
+and retains the previous indicator values if the API is unavailable. See the
+[Compose job](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.yaml).
+
 ## Configuration
 
-Configuration is read from the environment and an optional `.env` file in the repository root.
+The backend reads its environment and an optional `.env` file in the directory from which it starts.
+The table lists backend defaults. See the integrated `publications-service` block for Compose-specific values.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -110,48 +143,44 @@ Each `POST /api/imports` returns `202 Accepted` with an import job. Job status i
 
 Import jobs are kept in memory for polling; researchers and publications are persisted to PostgreSQL after each successful import. Importing a researcher also resolves their public name from ORCID (falling back to OpenAlex), so `GET /api/publication-researchers` shows a real name instead of a bare ORCID iD.
 
-## Debugging Setup
+## Develop locally
 
-Since this repository only contains the backend, the only debugging method available are the tests that are described in the section below. However, it helps having the container run in the environment it was designed for, with a frontend interface and a real PostgreSQL database to connect to. This testing can be achieved locally by cloning this repository, and two additional ones: [h.i](https://github.com/FEUP-MEIC-DS-2026-27/h.i) for the most updated frontend used in production and [Prototype-Publications-Venues-Database](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-Publications-Venues-Database) for the PostgreSQL container also used in production. From now on, it is assumed these three repositories are present in the same parent directory in the following fashion:
+To use the standalone VA2 dev server, expose the Publications API only on the local machine.
+Create a local Compose override in `h.i/federation-value-areas`, for example `compose.publications.local.yaml`:
 
+```yaml
+services:
+  publications-service:
+    ports:
+      - "127.0.0.1:8200:8080"
 ```
-.
-├── h.i/
-├── Prototype-Publications-Venues-Database/
-└── Publications-API-Repo/ # this repo
-```
 
-By running the following commands, the real production environment can be simulated, allowing for more accurate testing/debugging of the backend:
+From `h.i/federation-value-areas`:
 
 ```bash
-cd Prototype-Publications-Venues-Database/container
-#docker compose down -v # needed if this container was already started before using an old version, dropping the stale volume
-POSTGRES_USER=app POSTGRES_PASSWORD=test POSTGRES_DB=db PGADMIN_DEFAULT_EMAIL=test@mail.com PGADMIN_DEFAULT_PASSWORD=test docker compose up # start the PostgreSQL database and pgadmin dashboard
-
-# since this creates the container in the default network "container_default", we can start the backend in the same network
-cd Publications-API-Repo/
-docker build -t publications-backend . # build the image
-
-cp .env.example .env # IMPORTANT: uncomment and set all the POSTGRES variables in the .env file as they are above, adding:
-# CORS_ORIGINS=http://localhost:3000,http://localhost:3002,http://127.0.0.1:3000,http://127.0.0.1:3002  # replace or add to the default value
-# POSTGRES_HOST=postgres
-# POSTGRES_PORT=5432
-# POSTGRES_SSLMODE=disable
-
-# finally start the backend with host port 8200 mapped. The h.i VA2 dev proxy forwards
-# /api/publications, /api/imports, /api/dois and /api/publication-researchers to
-# http://127.0.0.1:8200, so any other host port makes every API call from the frontend fail.
-docker run --rm -it --env-file .env -p 8200:8080 --network container_default --name publications-backend publications-backend
-
-# for the frontend (needs pnpm):
-cd h.i/federation-value-areas/
+docker compose -f compose.yaml -f compose.publications.local.yaml up -d publications-db publications-service
+curl http://127.0.0.1:8200/api/healthz
 pnpm install
-pnpm --filter @value-areas/va2 dev     # available in http://localhost:3002
+pnpm --filter @value-areas/va2 dev
 ```
+
+Open `http://localhost:3002`. The [VA2 dev proxy](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va2/rsbuild.config.ts)
+also has separate local targets for Venues, Venue Lists and Writing Assistant. Use the integrated shell
+to develop against the full set of gateway routes and signed-in features.
+
+For backend changes, use the [Publications API source checkout](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo).
+Its `.env.example` lists the database and API settings. For a database-only setup on the host, follow the
+[standalone database instructions](Publications-and-Venues-Database#standalone-database).
+Run the server from the backend root with `go run ./cmd/server`, setting `ADDR=127.0.0.1:8200` for the VA2 dev proxy.
+
+For stored PDF files, back up the directory configured by `PDF_STORAGE_DIR` separately from PostgreSQL.
+The [backend image](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo/blob/main/Dockerfile)
+declares a `/data` volume, and the integrated Compose configuration does not name a PDF volume.
+Check the actual mount before recreating the container if you need to retain uploads.
 
 ## Tests
 
-From the repository root:
+From the Publications API repository root:
 
 ```bash
 go test ./...

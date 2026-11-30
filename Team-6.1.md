@@ -81,7 +81,13 @@ Overall, I think the development work during Sprint 1 went well. We managed to i
 
 # Sprint 2
 
+## Sprint Planning
+
+The [Sprint 2 mockups](Mockups-for-Team-6.1-Sprint-2) cover yearly HumanISE publications, publication details, and tracking venue submissions. The three linked stories were open on 29 November 2026. Confirm the sprint dates and backlog estimates with the team.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
@@ -94,17 +100,17 @@ Overall, I think the development work during Sprint 1 went well. We managed to i
 
 ## Sprint Retrospective
 
-**To Maintain:**
-
-**To Improve:**
-
-**Actionable Steps:**
+The retrospective is pending team input.
 
 ---
 
 # Sprint 3
 
+The sprint dates and backlog are pending team input.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 |   | João Silva | José Vizcaíno | Pedro Ferreira | Vasco Alves  | Hugo Silva | Maria Sousa |
 |---|---|---|---|---|---|---|
@@ -117,8 +123,4 @@ Overall, I think the development work during Sprint 1 went well. We managed to i
 
 ## Sprint Retrospective
 
-**To Maintain:**
-
-**To Improve:**
-
-**Actionable Steps:**
+The retrospective is pending team input.

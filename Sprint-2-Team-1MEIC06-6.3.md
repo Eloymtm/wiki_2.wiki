@@ -1,6 +1,6 @@
 # Sprint 2: Team 1MEIC06 (6.3), Publications and Venues
 
-Sprint 2 runs from 23 November to 7 December 2026. Team 6.3 works in the Publications and Venues value area, together with 1MEIC03.
+Sprint 2 runs from 23 November to 7 December 2026. Team 6.3 works in the Publications and Venues value area, together with 1MEIC03. See the [Sprint 1 record](Sprint-1-Team-1MEIC06-6.3) for the team's carry-over and action items.
 
 ## Sprint Planning
 
@@ -17,7 +17,18 @@ A story is assigned to a member only when the member starts it.
 
 ## Sprint Review
 
+Progress as of 29 November 2026. The final review will be recorded after the sprint closes on 7 December.
+
+| Story | Verified status |
+|---|---|
+| [#728](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/728) | Followed-venue deadline change notifications merged on 29 November. [PR #989](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/989) |
+| [#729](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/729) | CSV and BibTeX export were on `main` by 24 November. Four consecutive commits appear in the first-parent history. The associated PR and review are pending confirmation. [Export implementation](https://github.com/FEUP-MEIC-DS-2026-27/h.i/commit/d3e4def) |
+| [#732](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/732) | Issue open. The topic filter depends on [#627](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/627), which is also open. |
+| [#216](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/216) | Issue open. Carried over from Sprint 1. |
+
 ## Sprint Retrospective
+
+The retrospective and follow-up on Sprint 1 action items are pending the end of the sprint.
 
 ### What went well
 
@@ -27,11 +38,11 @@ A story is assigned to a member only when the member starts it.
 
 ### Action points (verifiable)
 
-| Action | Owner | Check |
-|---|---|---|
-| | | |
+The team will record each action, owner, and check after the retrospective.
 
 ## Happiness Meter
+
+Ratings will be entered after the sprint closes. Blank cells are unrecorded.
 
 ### Self-assessment
 

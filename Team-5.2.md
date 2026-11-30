@@ -82,5 +82,4 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad, 🫥 ghosted
 ## Sprint Planning
 
 
-| Story | Points |
-|---|---|
+The Sprint 2 dates, backlog, and estimates are pending team input.

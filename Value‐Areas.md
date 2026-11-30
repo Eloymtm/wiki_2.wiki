@@ -1,189 +1,37 @@
-## Researchers & Teams — Data Model and Mock Database
+# Value Areas
 
-### Scope
+The HumanISE.info shell loads four independently owned value areas. The [architecture overview](HumanISE.info-Architecture-Overview) describes their integration and authentication, and [Teams and Sprints](Teams-and-Sprints) links the class and team records.
 
-The current model focuses on the following concepts:
+| Value area | Classes | Course contact |
+| --- | --- | --- |
+| [VA1 · Researchers and Teams](#va1-researchers-and-teams) | 1MEIC05, 1MEIC07 | Daniel |
+| [VA2 · Publications and Venues](#va2-publications-and-venues) | 1MEIC03, 1MEIC06 | Carlos |
+| [VA3 · Projects, Partners, Grants and Events](#va3-projects-partners-grants-and-events) | 1MEIC02, 1MEIC04 | Filipe |
+| [VA4 · Strategic Goals and Indicators](#va4-strategic-goals-and-indicators) | 1MEIC01 | Ademar |
 
-- Researchers
-- Teams
-- Team memberships
-- Research topics
-- Researcher contracts / scholarships
-- Projects
-- Researcher allocation to projects
+## VA1 Researchers and Teams
 
-It is intended mainly to support Sprint 0 prototypes and should not yet be considered a final representation of the real INESC TEC data model.
+The integrated VA1 frontend is in `apps/va1`. Compose uses the published Go People & Teams image and its own PostgreSQL data volume. Use the backend repository for the current API contract and schema.
 
----
+- [VA1 contributor guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va1/README.md) describes the Teams directory, history and composition, role-gated membership edits, researcher search and profiles, and demo data.
+- [People & Teams service](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service) owns the [API contract](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service/blob/main/docs/api-contract.md) and [database schema](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service/blob/main/docs/database-schema.md).
+- [Team structure import](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/team-import.md) covers preview, confirmation, and preservation of manual edits. [Researcher ingestion and source management](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/researcher-ingestion.md) covers administrator access, configured source inventory, and manual import.
+- [Researchers and Teams Sprint 0 data model](Researchers-and-Teams-Sprint-0-Data-Model) preserves the original prototype diagram and SQL reference.
 
-### Main Entities
+## VA2 Publications and Venues
 
-#### Researcher
+- [Publications API](Publications-API) and [Publications and Venues Database](Publications-and-Venues-Database) cover the shared data, API ownership, and how to run or extend it.
+- [VA2 feature guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va2/README.md) covers the catalogue, publications, venue discovery, and notifications.
+- [Team 6.1 Sprint 2 mockups](Mockups-for-Team-6.1-Sprint-2) record the proposed designs.
 
-Represents a researcher/person visible in HumanISE.
+## VA3 Projects Partners Grants and Events
 
-Current attributes include:
+- [Projects, Grants and Events API](Projects,-Grants-and-Events-API) covers the gateway contracts, search and ingestion, and links to the related services.
+- [Project Funding](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/project-funding/README.md) documents the funding dashboard and its ingestion.
+- [News Feed](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va3/NEWS_FEED.md) documents the news feed, its data, and how to run it.
 
-- `id`
-- `name`
-- `role`
-- `member_status`
-- `employment_type`
-- `skills`
-- `research_history`
+## VA4 Strategic Goals and Indicators
 
-The model may later be extended with additional demographic attributes required by People-related KPIs.
-
----
-
-#### Team
-
-Represents a team used by the Researchers & Teams prototypes.
-
-Current attributes include:
-
-- `id`
-- `name`
-- `description`
-- `status`
-
-> **Note:** Teams are currently used as a product/prototype abstraction. Their exact correspondence to the real organisational structure of INESC TEC still needs to be validated.
-
----
-
-#### Team Membership
-
-Represents the relationship between a researcher and a team.
-
-Current attributes include:
-
-- `team_id`
-- `researcher_id`
-- `is_leader`
-- `start_date`
-- `end_date`
-
-This intermediate entity allows:
-
-- one researcher to belong to multiple teams;
-- one team to contain multiple researchers;
-- leadership information to be represented;
-- membership history to be represented over time.
-
----
-
-#### Researcher Contract
-
-Represents contract or scholarship information associated with a researcher.
-
-Current attributes include:
-
-- `id`
-- `researcher_id`
-- `type`
-- `start_date`
-- `end_date`
-
----
-
-#### Research Topic
-
-Represents a research topic or area of interest.
-
-Current attributes include:
-
-- `id`
-- `name`
-
-Researchers and teams may both be associated with multiple research topics.
-
----
-
-#### Project
-
-Represents a project referenced by People-related functionality.
-
-Current attributes include:
-
-- `id`
-- `name`
-- `status`
-
-Projects belong mainly to another Value Area, so this entity is currently included only with the minimum data needed by Researchers & Teams prototypes.
-
----
-
-#### Researcher Project Assignment
-
-Represents the relationship between a researcher and a project.
-
-Current attributes include:
-
-- `researcher_id`
-- `project_id`
-- `allocation_percentage`
-
-This supports prototype functionality related to researcher involvement and allocation across projects.
-
----
-
-### Main Relationships
-
-The main relationships currently represented are:
-
-```text
-Researcher * ---- * Team
- (via Team Membership)
-
-Researcher * ---- * Research Topic
-
-Team       * ---- * Research Topic
-
-Researcher 1 ---- * Researcher Contract
-
-Researcher * ---- * Project
-  (via Researcher Project Assignment)
-```
-
----
-
-### Sprint 0 PBI Coverage
-
-The current model supports the main PBIs selected for the Researchers & Teams Sprint 0 prototypes, including:
-
-- High-Level People Metrics
-- Team Information / Overview
-- People Distribution across Projects
-- People by Research Topic
-- Current / Former Member Status
-- Personal Researcher Profile
-- Researcher Contract / Scholarship Information
-- Researcher Project Assignments and Allocation Percentages
-- Create / Edit Formal Teams
-
-Some PBIs depend on information owned by other Value Areas, especially Projects and Publications. For Sprint 0, these dependencies are represented using mock data where necessary.
-
----
-
-### Mock Database
-
-The PostgreSQL database implements the common structure described above and contains sample data used by the Researchers & Teams prototypes.
-
-The current schema is available at:
-
-`services/people-teams/database/init.sql`
-
----
-## Data Model Diagram
-
-The current diagram provides a visual representation of the entities, attributes and relationships described on this page.
-
-
-![docs/mock_database.png](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/d019d77b66b81d6f0f2de60ce5cdd01ec2b51e9b/docs/mock_database.png)
-
-> **TODO / NOTE:** Upload the final Data Model diagram to the repository/wiki and replace this note with the correct image reference.
->
-> Example:
-> `![Researchers & Teams Data Model](../path/to/data-model.png)`
-
----
+- [Strategic Alignment](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment) owns the deployed VA4 remote and its planning, metrics, and dashboards services. The `apps/va4` workspace in `h.i` provides the local contract stub.
+- [Publications indicator import](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/blob/main/docs/publications-import.md) feeds VA4 indicators 1.1.1, 1.1.2, and 1.1.5 from the VA2 Publications API. The owner repository also documents the [researcher simulation](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment/blob/main/docs/researcher-simulation.md) and other demo indicators.
+- [Strategic Goals and Indicators mockups](Mockups-for-Strategic-Goals-and-Indicators) preserve the original design references and link to current features.

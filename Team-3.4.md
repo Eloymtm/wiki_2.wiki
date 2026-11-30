@@ -1,30 +1,30 @@
-# Sprint 1 . publications and venues  
+# Sprint 1: Publications and Venues
 ## Sprint Planning  
 For the planning two during our practical class we choose 8 user stories to be completed by the end of the Sprint. We moved them from the `Product Backlog` to the `Sprint Backlog`. We estimated them using the Fibonacci story points.  
 The following table shows the user stories and their value:  
 | User Story | Points | 
 | --- | --- | 
-| #152 Ask questions about a venue | 5 | 
-| #215 Reply to venue question | 3 |
-| #211 Remove venue from custom list | 3 |
-| #564 View personal publication viewing history | 3 | 
-| #563 Opt-in or opt-out of publication viewing history tracking | 3 |
-| #566 Delete entries from publication viewing history | 3 | 
-| #567 View adaptive publication recommendations with explanation labels | 8 | 
-| #214 Sort venues by speaker publication record | 3 |  
+| [#152](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/152) Ask questions about a venue | 5 |
+| [#215](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/215) Reply to venue question | 3 |
+| [#211](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/211) Remove venue from custom list | 3 |
+| [#564](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/564) View personal publication viewing history | 3 |
+| [#563](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/563) Opt-in or opt-out of publication viewing history tracking | 3 |
+| [#566](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/566) Delete entries from publication viewing history | 3 |
+| [#567](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/567) View adaptive publication recommendations with explanation labels | 8 |
+| [#214](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/214) Sort venues by speaker publication record | 3 |
 
 ## Sprint Review  
 Result of the sprint, from the Scrum board on 20 November 2026 (during our sprint review with the professor in the practical class):  
 | User Story | Points | Result |
 | --- | --- | --- |
-| #152 Ask questions about a venue | 5 | Done. Pull request #596 |
-| #215 Reply to venue question | 3 | Done. Pull request #596 | 
-| #211 Remove venue from custom list | 3 | Done. Pull request #636 |
-| #564 View personal publication viewing history | 3 | Done. Pull request #717 | 
-| #563 Opt-in or opt-out of publication viewing history tracking | 3 | Done. Pull request #717 | 
-| #566 Delete entries from publication viewing history | 3 | Done. Pull request #717 |
-| #567 View adaptive publication recommendations with explanation labels | 8 | Done. Pull request #682 |
-| #214 Sort venues by speaker publication record | 3 | Done. Pull request #683 |  
+| [#152](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/152) Ask questions about a venue | 5 | Done. [#596](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/596) |
+| [#215](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/215) Reply to venue question | 3 | Done. [#596](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/596) |
+| [#211](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/211) Remove venue from custom list | 3 | Done. [#636](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/636) |
+| [#564](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/564) View personal publication viewing history | 3 | Done. [#717](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/717) |
+| [#563](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/563) Opt-in or opt-out of publication viewing history tracking | 3 | Done. [#717](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/717) |
+| [#566](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/566) Delete entries from publication viewing history | 3 | Done. [#717](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/717) |
+| [#567](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/567) View adaptive publication recommendations with explanation labels | 8 | Done. [#682](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/682) |
+| [#214](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/214) Sort venues by speaker publication record | 3 | Done. [#683](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/683) |
 
 We were able to do all the user sories that we planned.  
 The only problem we had was that one of the PO erased one of our user stories from the scrumboard (#214). We talked to them and solved the problem so that the user story appears again on the board.   
@@ -53,22 +53,23 @@ For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, �
 | José Ferreira | zepedro09 | 😊 |  
 
 
-# Sprint 2 - publications and venues  
+# Sprint 2: Publications and Venues
 ## Sprint planning  
-During our practical class, after showing to the teacher our work done during the previous sprint, we went to the scrumboard to select some user stories to do during the next sprint. Unfortunately they were none available because all the groups had taken the one existing. We talked to our PO, she noticed some groups had to many user stories and we are now waiting for them to "give up" some so we can also have user stories. In addition during this sprint we will also be working on some past user stories that weren't accepted during te retrospective of the past sprint. We were able to select our user stories for this sprint on the 21 November 2026   
-The following table shows the user storie we will be working on and their value:  
+At the classroom review, the team had no unassigned stories to select. After speaking with the Product Owner, the team selected the following stories on 21 November 2026.
 
-|User Storie | Points | 
+| User Story | Points |
 | --- | --- |  
-| #567 View adaptive publication recommendations with explanation labels | 8 |
-| #211 Remove venue from custom list | 3 |
-| #826 View the list of collaborators and their permissions on a shared venue list | 5 | 
-| #827 Grant or switch colleague permissions to "Can Edit" | 5 | 
-| #829 Revoke sharing access from custom venue list (Owner's Side) | 5 | 
-| #828 Add and remove venues in a shared list ("Can Edit") | 5 | 
-| #824 Share a custom venue list with a colleague in read-only mode | 3 | 
-| #825 View custom venuw lists shared with me in read-only mode | 3 | 
-| #830 Leave a custom venue list shared with me (Collaborator side) | 3 | 
-| #831 Receive a notification when a colleague shares a venue list with me | 2 |  
+| [#567](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/567) View adaptive publication recommendations with explanation labels | 8 |
+| [#211](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/211) Remove venue from custom list | 3 |
+| [#826](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/826) View the list of collaborators and their permissions on a shared venue list | 5 |
+| [#827](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/827) Grant or switch colleague permissions to "Can Edit" | 5 |
+| [#829](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/829) Revoke sharing access from custom venue list (Owner's Side) | 5 |
+| [#828](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/828) Add and remove venues in a shared list ("Can Edit") | 5 |
+| [#824](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/824) Share a custom venue list with a colleague in read-only mode | 3 |
+| [#825](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/825) View custom venue lists shared with me in read-only mode | 3 |
+| [#830](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/830) Leave a custom venue list shared with me (Collaborator side) | 3 |
+| [#831](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/831) Receive a notification when a colleague shares a venue list with me | 2 |
 
-This time we have more user stories because some of them are just a small refinement from the previous sprint so we consider that it will be really quick to do.
+**Follow-up on 29 November 2026.** #211 closed on 17 November and #567 closed on 19 November after their Sprint 1 merges. Both are listed in the Sprint 2 plan. The team and Product Owner still need to record the remaining acceptance work or link the follow-up issues.
+
+The sprint review, retrospective, and ratings are pending team input.

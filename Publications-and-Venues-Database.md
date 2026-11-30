@@ -15,7 +15,7 @@ This PostgreSQL schema models academic publishing venues and their associated re
 - Questions and replies associated with individual event editions.
 - Automated notifications for new editions, colleague publications, deadline changes, and next-edition alerts.
 
-The schema uses PostgreSQL-specific features, including identity columns, enumerated types, generated columns, partial indexes, PL/pgSQL triggers, and regular-expression checks.
+The schema uses PostgreSQL-specific features, including identity columns, enumerated types, generated columns, partial indexes, PL/pgSQL triggers, and regular-expression checks. The [database repository](https://github.com/FEUP-MEIC-DS-2026-27/Publications-Venues-Database) maintains the standalone schema and seed scripts. The integrated stack uses the [copy in `h.i`](https://github.com/FEUP-MEIC-DS-2026-27/h.i/tree/main/federation-value-areas/apps/va2/container/db). The services also add [runtime schema changes](#runtime-schema-changes) on startup.
 
 ## Database structure
 
@@ -97,7 +97,7 @@ Allowed values:
 - `ai`: Assigned by an AI classifier.
 - `manual`: Assigned manually by an administrator.
 
-**Note:** This enum is currently defined in the schema but is not yet used by any table or column.
+The bootstrap SQL defines this enum. The Conference Importer adds the `academic_activity.genre_source` column that uses it when the service starts.
 
 #### `venue_rank_round`
 
@@ -293,7 +293,7 @@ Stores publication metadata and links each publication to an academic activity.
 
 Important constraints:
 
-- `doi` is unique, so a DOI is stored once.
+- `doi` is unique, so a DOI is stored once. The Publications API stores a placeholder for a work without a DOI and returns `doi: null` for that work.
 - If `date` is present, `year` must equal the year extracted from `date`.
 - `(activity_id, for_id)` references `activity_for(activity_id, for_id)`. Consequently, a non-null publication `for_id` must also be one of the associated activity's research fields.
 - `activity_id` is required.
@@ -350,6 +350,8 @@ Checks:
 Deleting a publication cascades to its file records.
 
 ### 7. Custom venue lists
+
+Custom venue lists are shared and use a globally unique case-insensitive name. Account-specific follows and attendance are stored separately.
 
 #### `venue_list`
 
@@ -625,29 +627,58 @@ In addition to primary-key and unique-constraint indexes, the schema creates the
 2. **Subtype integrity.** The `(id, kind)` foreign keys and subtype `CHECK` constraints ensure that a journal row points to an activity marked `journal`, and an event-series row points to one marked `event`. They do not, on their own, guarantee that every `academic_activity` has exactly one subtype row.
 3. **Publication classification.** A non-null publication `for_id` must be linked to the publication's activity in `activity_for`. Since `for_id` is nullable, publications may omit a research-field assignment.
 4. **Publication event links.** The trigger checks the event series and edition consistency of supplied track/proceedings references. It does not require an event publication to have either reference, nor does it enforce that a journal publication has neither.
-5. **Publication file uploader.** `uploaded_by` is a text field intended for an ORCID value; it is not declared as a foreign key and has no ORCID-format check in this schema.
+5. **Publication file uploader.** `uploaded_by` is a `VARCHAR(19)` intended for an ORCID value, without a foreign key or ORCID-format check in this schema.
 6. **Committee roles.** `role` is part of the membership primary key, allowing multiple role records for the same member/committee pair.
 7. **Delete behavior.** Several dependent records cascade on deletion, publication track/proceedings links are set to `NULL`, and deleting an edition resets `venue_next_edition_alert.notified_edition_id` to `NULL`. Review these behaviors against the application's retention requirements before using the schema in production.
 8. **Venue following and OIDC identity.** `venue_follow`, `venue_attendance`, `venue_notification`, `venue_next_edition_alert`, and `venue_next_edition_notice` identify users via OIDC `(issuer, subject)` pairs rather than a local users table. `venue_follow` stores each user's `notification_channel` (`email`, `popup`, `both`, or `muted`) and optional `email` address.
 9. **Attendance privacy.** `venue_attendance` stores a user-specific attendance status and a privacy flag. Application-level authorization and filtering must respect `is_private` when exposing attendance information.
 10. **Question and reply authorship.** Questions and replies store display names but do not reference authenticated users. If user-level ownership, moderation, or editing permissions are required, additional identity fields or foreign keys may be necessary.
-11. **Genre source.** The `genre_source` enum is defined but is not currently referenced by any table. It is intended to distinguish AI-generated and manually assigned research classifications, but that distinction is not persisted in the current schema.
+11. **Genre source.** The bootstrap schema defines the `genre_source` enum. The Conference Importer uses it to persist the distinction between AI-generated and manually assigned research classifications.
 12. **Attendance format.** `edition.attendance_format` is nullable, so an unknown attendance format is represented by `NULL`, rather than a separate enum value.
 13. **Venue summaries.** `academic_activity.summary` is optional. `summary_checked_at` records the last failed summary attempt so failing venues can be retried last, and does not itself determine whether a summary is valid.
-14. **Notification triggers and email queueing.** Notifications are created automatically by triggers for current-or-future editions (`trg_edition_notify`), current-or-future publications (`trg_publication_notify`), deadline date changes moved to today or later (`trg_deadline_notify`), and newest-edition alerts (`trg_edition_notify_next_edition_alert`). Every inserted `venue_notification` is automatically queued in `venue_notification_email` if the user follows the venue with `notification_channel` in `('email', 'both')` and a non-null `email`. Own publications are filtered out at query time rather than inside the trigger.
+14. **Notification triggers and email queueing.** Notifications are created automatically by triggers for current-or-future editions (`trg_edition_notify`), current-or-future publications (`trg_publication_notify`), deadline date changes moved to today or later (`trg_deadline_notify`), and newest-edition alerts (`trg_edition_notify_next_edition_alert`). Every inserted `venue_notification` is automatically queued in `venue_notification_email` if the user follows the venue with `notification_channel` in `('email', 'both')` and a non-null `email`. The in-app notification query filters out own publications when supplied with the researcher's ORCID.
 15. **Publication reports.** `publication_report` does not enforce a foreign key to `publication` (it stores the external Publications API identifier as `TEXT`) and does not apply an ORCID format `CHECK` constraint.
-16. **Re-running the schema script.** `pubs-venues-db.sql` starts with destructive `DROP ... IF EXISTS ... CASCADE` statements. Note that `venue_notification_email` is not currently listed in the top `DROP TABLE` block, so re-running the script against an already initialized database requires dropping `venue_notification_email` (and any un-dropped functions) first or starting from a fresh database.
+16. **Re-running the schema script.** `pubs-venues-db.sql` starts with destructive `DROP ... IF EXISTS ... CASCADE` statements and assumes a fresh database. The drop block omits `venue_notification_email` and some trigger functions, so applying it to an initialized database can fail after deleting objects. Use the service startup migrations or the documented incremental SQL for existing volumes.
+
+## Runtime schema changes
+
+The live schema can include objects and columns created by the services after the bootstrap SQL runs.
+
+| Service | Startup schema changes |
+| --- | --- |
+| [Publications API](https://github.com/FEUP-MEIC-DS-2026-27/Publications-API-Repo/blob/main/internal/store/store.go#L72-L88) | Creates `journal_favorite`, keyed by `orcid` and venue name, and adds `publication.keywords`, `publication.topics` and `publication.domains` as non-null `TEXT[]` with empty-array defaults. |
+| [Conference Importer](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/conference-importer/internal/store/genre.go) | Adds the `academic_activity` fields `genre_source`, `genre_confidence`, `genre_needs_review` and `genre_checked_at`; it also ensures the summary fields exist. |
+| [Venues API](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/venues/README.md) | On older databases, ensures the summary column and the venue discussion, keynote speaker and rank history tables exist. |
+| [Venue Lists](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/venue-lists/README.md) | Applies startup upgrades for follows, reports, next-edition alerts, publication and deadline change notifications, and the email queue. Its README documents incremental SQL for older volumes. |
 
 ## Setup
 
-The repository includes two SQL files:
+The standalone database repository includes two SQL files under `container/db/`. From the root of `h.i/federation-value-areas`, the integrated copies are under `apps/va2/container/db/`.
 
 - `container/db/pubs-venues-db.sql` creates the schema, constraints, indexes, triggers, and enum types.
 - `container/db/seed-pubs-venues.sql` inserts local demo and VA2 data, including fields of research, venues (event series and journals), rank history (`venue_rank_round`), editions (with formatting guidelines and review policies), tracks, submission deadlines, a keynote speaker, and sample publications.
 
-### Docker Compose
+### Integrated stack
 
-Create `container/.env` from the example and configure the PostgreSQL and pgAdmin credentials:
+From `h.i/federation-value-areas`, configure the [Compose environment](https://github.com/FEUP-MEIC-DS-2026-27/h.i#readme)
+and start the PostgreSQL 17 service:
+
+```bash
+docker compose up -d publications-db
+docker compose exec publications-db pg_isready -U app -d publications
+docker compose exec publications-db psql -U app -d publications -c "SELECT count(*) FROM academic_activity;"
+```
+
+The [base Compose file](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.yaml)
+mounts `01-schema.sql` and `02-seed-pubs-venues.sql` into the initialisation directory. The
+[production authentication overlay](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.auth.prod.yaml)
+removes the demo seed mount. PostgreSQL runs these initialisation scripts only when the `publications_data`
+volume is empty. An existing volume retains its data when the stack restarts or the mount is removed.
+
+### Standalone database
+
+From the [Publications-Venues-Database](https://github.com/FEUP-MEIC-DS-2026-27/Publications-Venues-Database)
+checkout, create `container/.env` from the example and configure the PostgreSQL and pgAdmin credentials:
 
 ```bash
 cd container
@@ -662,12 +693,17 @@ docker compose ps
 docker compose logs -f postgres
 ```
 
-The Compose configuration mounts the schema and seed files into `/docker-entrypoint-initdb.d/` in numeric order:
+This stack uses PostgreSQL 18. The database is available on host port `5432` and pgAdmin is on `http://localhost:8001`.
+In pgAdmin, add the server using `postgres_db` as the hostname and the PostgreSQL credentials from `.env`.
+The standalone Compose file in `h.i/federation-value-areas/apps/va2/container/` uses pgAdmin port `8290`;
+provide the same environment variables yourself or copy the template from the database repository.
+
+Both standalone configurations mount these files into `/docker-entrypoint-initdb.d/` in numeric order:
 
 1. `pubs-venues-db.sql`
-2. `seed-pubs-venues.sql` (mounted in local development; removed in `compose.auth.prod.yaml` so production starts empty)
+2. `seed-pubs-venues.sql`
 
-PostgreSQL runs these scripts only when it initializes an empty data directory. To discard existing database data and initialize it again:
+PostgreSQL runs these scripts only when it initializes an empty data directory. For a disposable standalone stack, these commands delete the database and pgAdmin volumes and initialise them again:
 
 ```bash
 docker compose down -v
@@ -688,14 +724,17 @@ The counts should be greater than zero in a newly seeded database.
 
 ### Manual setup
 
-To apply the scripts directly with `psql`, create an empty database and run them in order:
+To apply the scripts directly with `psql`, create an empty database and run them in order from the
+root of the Publications-Venues-Database checkout:
 
 ```bash
 psql -d your_database -v ON_ERROR_STOP=1 -f container/db/pubs-venues-db.sql
 psql -d your_database -v ON_ERROR_STOP=1 -f container/db/seed-pubs-venues.sql
 ```
 
-The seed script is safe to rerun. It uses natural-key and conflict checks so existing rows are skipped. Edition dates, submission deadlines, and publication years are relative to the day it runs, so future conferences and upcoming deadlines do not age while previously seeded rows remain unchanged.
+The seed script is safe to rerun. It uses natural-key and conflict checks so existing rows are skipped.
+Edition dates, submission deadlines and publication years are calculated when demo rows are first inserted.
+Re-running the script leaves the dates of existing demo records unchanged.
 
 The supplied schema script begins by dropping existing tables, functions, and enum types with `CASCADE`. This is destructive and removes dependent objects and data. Use it only when rebuilding a disposable/development database or after taking an appropriate backup.
 

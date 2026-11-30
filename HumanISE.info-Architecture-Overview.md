@@ -9,15 +9,18 @@ The system serves two main user personas:
 
 HumanISE.info acts as a centralized aggregation and visualization system situated between external data providers and end users. It processes raw administrative, scholarly, and strategic data, normalizes it, and presents it via interactive dashboards.
 
-![C4 Model](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/c4-model.svg)
+![HumanISE.info container diagram](images/c4-model.svg)
+
+The [repository copy of the C4 diagram](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/c4-model.svg) is also used in the project README. Update both copies when the integrated architecture changes.
 
 ### External Integrations
 
-HumanISE.info integrates with four primary external data sources:
-1. **HR Data Sources:** Institutional systems (e.g., INESC TEC HR) containing structural information on researchers, organizational centers, roles, and affiliations.
-2. **Scholarly Metadata Sources:** External or institutional repositories containing publication details, venue indices, citation data, author lists, and research outputs.
-3. **Projects & Grants Data Sources:** Systems hosting project portfolios, consortium details, funding allocations, proposals, and grant metrics.
-4. **Strategic Planning Data Sources:** Repositories containing institutional strategic commitments, targets, and Key Performance Indicators (KPIs).
+The [main repository](https://github.com/FEUP-MEIC-DS-2026-27/h.i) defines the integrated stack. Some services use published container images from team repositories, including People & Teams, Publications, Projects, Search, Project Status and Strategic Alignment.
+
+- **Researchers and Teams:** A People & Teams administrator can configure a JSON URL or service-local file for manual researcher ingestion. The real institutional HR connector is a separate integration. [Researcher ingestion](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/researcher-ingestion.md)
+- **Publications and Venues:** Publications are imported from scholarly metadata providers, including ORCID, OpenAlex and Crossref. The conference importer extracts structured metadata from conference pages using Ollama. [Publications API](Publications-API) · [Conference importer](https://github.com/FEUP-MEIC-DS-2026-27/h.i/tree/main/federation-value-areas/services/conference-importer)
+- **Projects and activities:** Projects owns the project records. Search indexes Projects and Events data in Elasticsearch and processes project updates from Kafka. Events and financial analytics also provide development fixture data.
+- **Strategic goals and indicators:** VA4 runs strategic planning, metrics and dashboard services. Its metrics service imports publications indicators on a schedule and consumes indicator events. The checked-in stack includes event and measurement simulators for development.
 
 ## Architectural Layers & Container Breakdown
 
@@ -27,7 +30,7 @@ HumanISE.info is structured into three distinct operational layers: **Presentati
 
 The Presentation Layer follows a microfrontend architecture, allowing domain-specific UI components to be developed, deployed, and scaled independently.
 
-The microfrontend architecture can be implemented using [Modular Federation](https://module-federation.io) ([NOTE: under decision](https://github.com/FEUP-MEIC-DS-2026-27/h.i/discussions/197)).
+The shell and its remotes use React, TypeScript, Rsbuild, Module Federation, and a shared Bootstrap theme. The shell owns navigation, routing, and account state. The four remotes publish versioned `./App` modules under `/va1` through `/va4`. The [original discussion](https://github.com/FEUP-MEIC-DS-2026-27/h.i/discussions/197) records the design decision.
 
 #### 1.1 Dashboard UI
 * **Technology / Type:** Microfrontend Shell (Frontend). 
@@ -36,9 +39,7 @@ The microfrontend architecture can be implemented using [Modular Federation](htt
   * Serves **Researchers** and **Coordinators**.
   * Dynamically loads and composes all microfrontend modules (Strategic Alignment, People & Teams, Publications & Venues, Projects & Grants).
 
-Example of an existing Dashboard from INESC TEC.
-
-<img width="auto" height="auto" alt="SPA UI" src="https://github.com/user-attachments/assets/8be5424d-ba4c-44ef-bb7d-0c622494a17f" />
+The overview embeds VA4's commitments radar, the header can render VA2's notifications widget, and the global profile loads VA4's profile section alongside the My Events link. Customizable UI is a separate remote reached from the shell navigation.
 
 #### 1.2 Microfrontends
 * **Technology / Type:** Web Microfrontend (Frontend).
@@ -49,18 +50,18 @@ Example of an existing Dashboard from INESC TEC.
   - active and historical projects, consortium networks, active grant funding, proposal statuses, and financial distributions.
 * **Interactions:**
   * Loaded by **Dashboard UI**.
-  * Fetches domain data via **API Gateway** over `HTTPS/JSON`.
+  * Uses same-origin API paths through the shell's Nginx gateway in Docker.
+
+The shell and VA1–VA3 are built from the main repository. The real VA4 frontend and backends are published by the [Strategic Alignment repository](https://github.com/FEUP-MEIC-DS-2026-27/Strategic_alignment). The main repository's `apps/va4` is a frontend development and CI stub. The [feature-team integration guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/integration.md) describes the remote and session contracts.
 
 ### 2. Services Layer
 
 The Services Layer implements a domain-driven microservices pattern. Each domain service manages its own dataset and exposes specialized REST APIs.
 
 #### 2.1 API Gateway
-* **Technology / Type:** Cloud API Gateway (Backend)
-* **Description:** Serves as the single backend access point for the Dashboard UI and Microfrontends. Handles request routing, security, and payload aggregation.
-* **Interactions:**
-  * Receives requests from all Microfrontends via `HTTPS/JSON`.
-  * Routes incoming traffic to the respective domain backend services (`Strategic`, `People`, `Publications`, `Projects`) over `HTTPS/JSON`.
+The shell's Nginx container serves the SPA and routes `/remotes/`, public APIs, and protected APIs to their upstreams. It uses service names and internal HTTP ports on the Compose network. Browser traffic uses HTTP in local Compose and can use HTTPS through a separately managed TLS proxy. Project Status and VA4 metrics also use server-sent events for live updates. [Gateway configuration](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/deploy/nginx-shell.conf)
+
+The shell owns `/login` and the protected `/profile` route. The authentication BFF manages an OIDC session backed by Redis and an HTTP-only browser cookie. Nginx verifies the session for `/api/protected/` routes and the domain service checks access to its resources. Development and demo login use Keycloak. The HTTPS overlay uses an external OIDC provider. [Authentication guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md)
 
 #### 2.2 Services
 * **Technology / Type:** Backend Service (Core Service)
@@ -71,28 +72,21 @@ The Services Layer implements a domain-driven microservices pattern. Each domain
   * Consumes and produces domain events on the **R&D Event Streaming Platform**.
 
 #### 2.3 Databases
-* **Technology / Type:** Relational Database (e.g. [postgresql](https://www.postgresql.org), [ksql](https://www.confluent.io/blog/ksql-streaming-sql-for-apache-kafka/), ...)
-* **Description:** Stores information useful for the services of each value area.
-* **Interactions:**
-  * Read/Write interactions to its respective value area's services.
+Services own their storage. PostgreSQL is used by Publications, Projects, analytics, VA4 and the shared feedback service. Events uses MongoDB, Search maintains an Elasticsearch index, and the authentication BFF keeps sessions in Redis. [Compose service definitions](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.yaml)
 
 ### 3. Data Ingestion Layer
 
 The Data Ingestion Layer handles asynchronous data extraction, transformation, and event-driven data propagation into the core domain services.
 
 #### 3.1 R&D Event Streaming Platform
-* **Technology / Type:** Apache Kafka (Event Streaming)
-* **Description:** The central event backbone of the architecture. Decouples batch/streaming data ingestion processors from downstream domain microservices by handling standardized domain event delivery.
-* **Interactions:**
-  * Receives normalized domain events from all **Data Processors**.
-  * Facilitates publish-subscribe communication with Core Domain Services.
+Kafka supports asynchronous flows. The shared broker carries financial analytics, funding and strategic indicator messages. Project updates, Project Status and partner activity have separate brokers in the integrated stack. Search and the Project Status source consumer use the project updates stream after importing the current state through the Projects API.
 
 #### 3.2 Data Processors
-* **Technology / Type:** Data Collection Service (Data Collection)
-* **Description:** Extracts raw from source systems, normalizes the data into standard domain events, and publishes them to Kafka.
-* **Interactions:**
-  * Pulls data from the respective **Data Sources**.
-  * Publishes and subscribes to events on the **R&D Event Streaming Platform**.
+Ingestion depends on the domain. Some services read REST APIs or files, some jobs import on a schedule, and some consumers process Kafka events. For example, VA4's scheduled publications import reads the Publications API directly. Separate development simulators publish sample indicator events.
+
+## Running the system
+
+Local Docker Compose exposes the shell on port 80 by default. Rsbuild development starts the shell and four frontend remotes on ports 3000–3004. The VM deployment script generates an HTTP overlay, optionally with demo authentication, and the separately managed HTTPS setup uses an external TLS proxy and OIDC provider. [Getting started and deployment](https://github.com/FEUP-MEIC-DS-2026-27/h.i#run-the-integrated-application-locally) · [CI and development practices](devCoPs)
 
 ## Why this architecture: A Cook's Tour
 
@@ -136,8 +130,9 @@ The most common solution to this problem is addressed by [Micro Frontend archite
 The most common solution to this problem is addressed by [Containerized Apps pattern](https://www.cnpatterns.org/infrastructure-cloud/containerized-apps).
 
 
-### How to... ?
-Is this over? Probably not, you are invited to add more architectural problems and solutions here as they appear, need to be addressed, and decisions are made. Meanwhile, raise the problems and discuss them using GitHub Discussions.
+### Record architecture decisions
+
+Raise design questions in [GitHub Discussions](https://github.com/FEUP-MEIC-DS-2026-27/h.i/discussions). When the team makes a decision, document the problem, the decision, and its rationale in the relevant guide and link the discussion.
 
 
 

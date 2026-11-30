@@ -9,7 +9,7 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | Heitor Brandão | 2 |
 | Amir Masnavi | 3 |
 | Wang Zihan | 3 |
-| Ricardo Cardoso | |
+| Ricardo Cardoso | Not reported |
 
 ## Sprint Review
 
@@ -41,7 +41,7 @@ The following PBIs were developed during Sprint 1:
 - **[#184](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/184) - Declare Collaboration Availability**
 - **[#185](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/185) - Specify Collaboration Availability Period**
 
-The backend for both PBIs was merged into People_Teams_Service. The frontend is in review in `h.i` and will be merged at the start of Sprint 2.
+The backend for both PBIs was merged into People_Teams_Service. The team carried the frontend review into Sprint 2.
 
 ### Validation
 
@@ -59,7 +59,7 @@ The functionality was validated through:
 During the Sprint Review and the validation of the feature, some limitations and improvement opportunities were identified:
 
 - The acceptance criteria of #184 and #185 were completed after the backend had been implemented. They now describe the period as applying to the **Available** status and ask for the status to return to *Not declared* when the period ends, while Sprint 1 implemented the period for the **Unavailable** status. The implementation must be aligned with the final criteria.
-- VA1 still has no real signed-in user: My Profile uses a hard-coded current researcher, so the feature cannot yet be tested as different real users, and saving is not yet protected by authorisation.
+- In the Sprint 1 version of this feature, My Profile used a hard-coded researcher. The team still needed to test saving as different users and verify authorisation.
 - The frontend should call the backend only through the HumanISE gateway, as agreed for all Value Areas.
 - Frontend tests are still missing.
 
@@ -97,7 +97,11 @@ Sprint 1 was the first sprint in which the team integrated its work into the sha
 
 # Sprint 2
 
+The exact sprint dates are pending team confirmation.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -105,8 +109,8 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | Heitor Brandão | - |
 | Ricardo Cardoso | - |
-| Amir Ashkan Masnavi | - |
-| Wang Max | - |
+| Amir Masnavi | - |
+| Wang Zihan | - |
 
 ## Sprint Review
 
@@ -117,41 +121,21 @@ The planned work includes finishing #184 and #185 (merging the frontend and alig
 
 ### Product Increment
 
-_To be completed at the end of Sprint 2._
+As of 29 November 2026, the [availability frontend PR #883](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/883) and stories [#184](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/184) and [#185](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/185) remained open. The shared My Profile flow now loads the signed-in researcher through the protected gateway and uses demo data without a session. The team still needs to confirm that the availability editor uses the signed-in identity, checks authorisation through the gateway and matches the agreed availability period. [My Profile hook](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va1/src/components/my-profile/useMyResearcher.ts)
 
-### Completed PBIs
-
-_To be completed at the end of Sprint 2._
-
-### Validation
-
-_To be completed at the end of Sprint 2._
-
-### Feedback and Identified Issues
-
-_To be completed at the end of Sprint 2._
-
-### Sprint Outcome
-
-_To be completed at the end of Sprint 2._
+The team will record completed stories, validation, feedback, and the outcome at the sprint review.
 
 ## Sprint Retrospective
 
-### To Maintain
-
-_To be completed at the end of Sprint 2._
-
-### To Improve
-
-_To be completed at the end of Sprint 2._
-
-### Actionable Steps
-
-_To be completed at the end of Sprint 2._
+The retrospective is pending team input.
 
 # Sprint 3
 
+The exact sprint dates are pending team confirmation.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -159,45 +143,13 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 | --- | --- |
 | Heitor Brandão | - |
 | Ricardo Cardoso | - |
-| Amir Ashkan Masnavi | - |
-| Wang Max | - |
+| Amir Masnavi | - |
+| Wang Zihan | - |
 
 ## Sprint Review
 
-### Sprint Goal
-
-_To be completed at the beginning of Sprint 3._
-
-### Product Increment
-
-_To be completed at the end of Sprint 3._
-
-### Completed PBIs
-
-_To be completed at the end of Sprint 3._
-
-### Validation
-
-_To be completed at the end of Sprint 3._
-
-### Feedback and Identified Issues
-
-_To be completed at the end of Sprint 3._
-
-### Sprint Outcome
-
-_To be completed at the end of Sprint 3._
+The team will record its goal at planning and the outcome at the sprint review.
 
 ## Sprint Retrospective
 
-### To Maintain
-
-_To be completed at the end of Sprint 3._
-
-### To Improve
-
-_To be completed at the end of Sprint 3._
-
-### Actionable Steps
-
-_To be completed at the end of Sprint 3._
+The retrospective is pending team input.

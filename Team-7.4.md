@@ -73,6 +73,8 @@ Following the Sprint Review, discussions were held with other Product Owners to 
 - Encourage teams to review their own changes before requesting external reviews.
 - Distribute pull request review responsibilities more evenly across team members.
 
+**Documentation follow-up on 29 November 2026.** The repository now documents the [shared authentication strategy](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md) and the [value area integration contract](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/integration.md), including the protected gateway and deployment setup.
+
 ### Final Remarks
 
 Overall, the sprint demonstrated significant progress in feature development, architectural consistency, and system integration. Proactive communication, knowledge sharing, and collaboration across teams were essential to achieving these results.
@@ -85,7 +87,11 @@ The goal is to maintain the team's proactive and collaborative approach while en
 
 # Sprint 2
 
+The sprint dates and backlog are pending team input.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -98,18 +104,15 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
-- 
+The retrospective is pending team input.
 
 # Sprint 3
 
+The sprint dates and backlog are pending team input.
+
 ## Happiness Meters
+
+Ratings are pending team input.
 
 Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
@@ -122,11 +125,4 @@ Scale: 4 (very good), 3 (good), 2 (neutral), 1 (bad) , 0 (very bad)
 
 ## Sprint Retrospective
 
-### To Maintain:
--
-
-### To Improve:
--
-
-### Actionable Steps
--
+The retrospective is pending team input.
