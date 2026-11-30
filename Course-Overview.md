@@ -1,5 +1,3 @@
-# Course Overview
-
 In FEUP’s Large Scale Development course (DS 2026–27), students apply what they learn in lectures to one shared product. The teams build HumanISE.info, an integrated dashboard that helps researchers and coordinators at INESC TEC find and use information about their research activities. [Product overview](HumanISE.info)
 
 ## Agile at scale
