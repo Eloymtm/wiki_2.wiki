@@ -4,6 +4,9 @@ HumanISE.info is an information radiator for research and development at INESC T
 
 ## Start here
 
+Read the [Course Overview](Course-Overview) for an introduction to Agile at scale, LeSS Huge, and your first sprint in DS 2026–27.
+
+
 | I want to | Go to |
 | --- | --- |
 | Run the platform or work on a frontend | [Getting Started](Getting-Started) |
