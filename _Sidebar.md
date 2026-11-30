@@ -19,7 +19,7 @@
 - [Course Process](Process)
 - [Development Practices](Development-Practices)
 - [Definition of Ready](Definition-of-Ready)
-- [Definition of Done draft](Definition-of-Done)
+- [Definition of Done](Definition-of-Done)
 - [Teams and Sprints](Teams-and-Sprints)
 - [Retrospectives](Retrospectives)
 - [Happiness Meters](Happiness-Meters)
