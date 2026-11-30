@@ -2,6 +2,8 @@ Projects, Grants and Events are part of [Value Area 3](Value‐Areas), alongside
 
 ## Services and gateway routes
 
+The [original VA3 API page](Original-Wiki-Technical-and-Design#projects-grants-and-events-api) preserves the initial design, example payloads, and original diagrams.
+
 | Area | Gateway route | Implementation |
 | --- | --- | --- |
 | Projects | `/api/projects` | [Projects Service](https://github.com/FEUP-MEIC-DS-2026-27/Projects-Service) runs on .NET with PostgreSQL and Flyway migrations. |
@@ -61,7 +63,23 @@ The current service is in `federation-value-areas/services/events`. The [Events 
 | `POST /api/events/{id}/registrations` | `201` with `Location`, `400`, `404`, or `409` for duplicate email or full capacity. |
 | `DELETE /api/events/{id}/registrations/{registrationId}` | `204`, `404`, or `409` after the event has ended. |
 
-Event responses include `id`, `type`, `title`, `start`, `end`, `location`, `capacity`, `summary`, `details` (label/value rows), `keywords`, and `status` (`SCHEDULED` or `CANCELLED`). The create and update payloads require `type`, `title`, `start`, `end`, and `location`. `capacity` is positive when supplied. `null` means unlimited. Event dates are local times in `EVENTS_TIME_ZONE`, which defaults to `Europe/Lisbon`.
+Event responses include `id`, `type`, `title`, `start`, `end`, `location`, `capacity`, `summary`, `details` (label/value rows), `keywords`, and `status` (`SCHEDULED` or `CANCELLED`). Create and update take the same request fields, with `id` and `status` managed by the service. The required fields are `type`, `title`, `start`, `end`, and `location`. The end must be on or after the start. `capacity` is positive when supplied. `null` means unlimited. Event dates are local times in `EVENTS_TIME_ZONE`, which defaults to `Europe/Lisbon`.
+
+Example create or update request body
+
+```json
+{
+  "type": "PhD Defence",
+  "title": "Mobility in low-density areas",
+  "start": "2027-01-14T09:30:00",
+  "end": "2027-01-14T12:00:00",
+  "location": "Faculdade de Engenharia, Universidade do Porto",
+  "capacity": null,
+  "summary": "A thesis defence on transport access in rural areas.",
+  "details": [{ "label": "Research area", "value": "Transport planning" }],
+  "keywords": ["mobility"]
+}
+```
 
 Registration requests contain `name` and `email`. Responses add `id`, `eventId`, and `registeredAt`. The service stores lower-case email addresses.
 
@@ -75,15 +93,15 @@ The Grant Explorer runs as `grant-funding-service-api` and `grant-funding-servic
 
 | Request through the shell | Response |
 | --- | --- |
-| `GET /remotes/grant-explorer/api/grants` | `200` with grants ordered by award date. Optional filters are `funder` (name or ID), `team` (name), `year` (award year), and `theme` (name). An invalid year returns `400`. |
-| `GET /remotes/grant-explorer/api/funders` | `200` with funding organisations. |
-| `GET /remotes/grant-explorer/api/teams` | `200` with the teams in the Grant Explorer dataset. |
-| `GET /remotes/grant-explorer/api/themes` | `200` with grant themes. |
-| `GET /remotes/grant-explorer/api/health` | `200` when the database responds or `503` when it is unavailable. |
+| `GET /remotes/grant-explorer/api/grants` | `200` with grants ordered by award date and then ID, oldest first. Optional filters are `funder` (name or ID), `team` (name), `year` (award year), and `theme` (name). A supplied year must be a positive integer, or the API returns `400`. |
+| `GET /remotes/grant-explorer/api/funders` | `200` with `{id, name}` entries and string IDs. |
+| `GET /remotes/grant-explorer/api/teams` | `200` with `{id, name}` entries and integer IDs. |
+| `GET /remotes/grant-explorer/api/themes` | `200` with `{id, name}` entries and integer IDs. |
+| `GET /remotes/grant-explorer/api/health` | `200` with `{"status":"ok","service":"grant-api"}` or `503` with `"status":"error"` when the database is unavailable. |
 
-These routes are read-only. When running the grant app on its own, call its `/api/...` paths directly. The `Grant` response includes `id`, `projectId`, `title`, `funderId`, `funder`, `team`, `themes`, `year`, `amount`, `status`, `awardDate`, and nullable `expirationDate`. A grant belongs to a project, and the project belongs to a delivery team. Status can be `pending`, `approved`, `denied`, `active`, `completed`, or `expired`. SQLite updates the status when a past expiration date is inserted or set.
+These routes are read-only. When running the grant app on its own, call its `/api/...` paths directly. The `Grant` response includes `id`, `projectId`, `title`, `funderId`, `funder`, `team`, `themes`, `year`, `amount`, `status`, `awardDate`, and nullable `expirationDate`. A grant belongs to a project, and the project belongs to a delivery team. `title` and `themes` describe the funded project. Status can be `pending`, `approved`, `denied`, `active`, `completed`, or `expired`. SQLite updates the status when a past expiration date is inserted or set.
 
-See the [Grant Explorer SQLite schema](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/master/backend/data/scheme.sql) and [HTTP handlers](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/master/backend/cmd/api/handlers.go). The grant API currently uses a no-op event publisher.
+See the [Grant Explorer SQLite schema](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/master/backend/data/scheme.sql), [response models](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/master/backend/internal/models/grants/grants.go), and [HTTP handlers](https://github.com/FEUP-MEIC-DS-2026-27/Prototype-T04G04/blob/master/backend/cmd/api/controllers/grants/grants.go). The grant API currently uses a no-op event publisher.
 
 Project Funding provides a separate view of project disbursements, including project and partner lists and summary endpoints with year and partner filters. Its consumer accepts `funding.events` on the shared `kafka` broker. See the [Project Funding contract and Kafka events](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/services/project-funding/README.md#http-api-endpoints).
 
@@ -93,13 +111,13 @@ The [Post Events service](https://github.com/FEUP-MEIC-DS-2026-27/Kafka) stores 
 
 ## Run through the shell
 
-From `h.i/federation-value-areas`, follow the [main repository setup](https://github.com/FEUP-MEIC-DS-2026-27/h.i#readme) for the Compose environment and published images, then run the integrated shell. Example read requests from the host:
+Follow [Getting Started](Getting-Started) to run the integrated shell. Example read requests using the default Compose address
 
 ```bash
-curl http://localhost:3000/api/projects
-curl 'http://localhost:3000/api/search?types=project&types=event'
-curl http://localhost:3000/api/events
-curl http://localhost:3000/remotes/grant-explorer/api/grants
+curl http://localhost/api/projects
+curl 'http://localhost/api/search?types=project&types=event'
+curl http://localhost/api/events
+curl http://localhost/remotes/grant-explorer/api/grants
 ```
 
 Use the service references above for standalone API and test commands. Signed-in event subscription requests use a session configured through the [authentication setup](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md).

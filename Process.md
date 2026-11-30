@@ -2,6 +2,8 @@
 
 DS 2026–27 uses Scrum and LeSS Huge, adapted for FEUP’s Large Scale Development course. Feature teams work across four [value areas](Value%E2%80%90Areas) and coordinate shared decisions through [communities of practice](devCoPs).
 
+All teams share responsibility for designing, building, deploying, and operating the integrated system. Use descriptive repository names for prototypes, experiments, and separately maintained components. Record decisions that affect other teams in the wiki and link their discussion and implementation.
+
 ## Sprint records
 
 - **Planning.** Teams record the sprint goal, selected Product Backlog Items (PBIs), estimates, ownership, and dependencies. The [Definition of Ready](Definition-of-Ready) lists the course’s criteria for bringing a PBI into planning.

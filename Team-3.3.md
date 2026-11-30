@@ -121,6 +121,8 @@ Result of the sprint, from the Scrum board and GitHub on 23 November 2026:
 | [#527](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/527) Filter deadlines calendar by followed venues or custom lists | 3 | Carried over to Sprint 2. It depended on Team 3.5's deadlines calendar, which reached `main` on 18 November. [#643](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/643) |
 | [#529](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/529) Color-code deadline types on the calendar | 2 | Carried over to Sprint 2 because it depended on the same calendar. |
 
+The team recorded pull requests [#845](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/845) and [#844](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/844) as open in its Sprint 1 review. Their merge dates appear in the Sprint 2 record.
+
 **25 of 30 points are Done.** By member: Litone11 8, guilhermeao2005 7, alvarottsp10 5, henriqueg05 5 (plus 5 in Sprint 2 with #527 and #529).
 
 Decision: #507 and #506 use a new Go service, `services/writing-assistant`, with a local Ollama model (`llama3.2`). The existing chatbot service belongs to VA3 and only answers questions about projects and grants. #222 and #223 build on the style check of #506 and were merged after it.
@@ -172,10 +174,109 @@ Scale: 😀 happy, 😐 neutral, ☹️ sad.
 | Álvaro Pacheco | alvarottsp10 | 😀 |
 | Henrique Gonçalves | henriqueg05 | 😀 |
 
+---
+
 # Sprint 2: Publications and Venues
+
+> Sprint 2 ran **17 to 30 November 2026** (Iteration field of the Scrum board).
 
 ## Sprint 2 progress
 
 Both carry-over pull requests merged on 25 November 2026. Calendar filtering now supports followed venues and custom lists, and deadline types have distinct colours, a legend, and a fallback badge. [Calendar filters #845](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/845) · [Deadline colours #844](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/844)
 
-The remaining Sprint 2 backlog, review, retrospective, and Happiness Meter are pending team input.
+## Sprint Planning
+
+At Sprint Planning One, the PO and the APOs set the priority for the sprint: technical debt first, then refinements of existing features, then new features. At Planning Two we took seven Publications and Venues stories (29 points): #527 and #529, carried over from Sprint 1 now that the deadlines calendar of team 3.5 was in `main`, four refinements of features that already existed (journals, notifications and alerts), and one new feature, #730. During the sprint we added two stories created on 24 November, #907 and #905 (10 points), so the sprint ended with nine stories and 39 points.
+
+| Story | Assigned to | Points |
+|---|---|---|
+| [#735](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/735) Compare two journals | Litone11 | 3 |
+| [#730](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/730) Report an incorrect or missing publication | Litone11 | 5 |
+| [#721](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/721) Receive venue notifications on both channels reliably | guilhermeao2005 | 8 |
+| [#907](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/907) Notify when a colleague publishes in a venue I follow | guilhermeao2005 | 5 |
+| [#576](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/576) Subscribe to next-edition alerts for a recurring conference | alvarottsp10 | 5 |
+| [#720](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/720) View full notification history via "View All" overflow link | alvarottsp10 | 3 |
+| [#527](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/527) Filter deadlines calendar by followed venues or custom lists | henriqueg05 | 3 |
+| [#529](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/529) Color-code deadline types on the calendar | henriqueg05 | 2 |
+| [#905](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/905) Show open access availability | henriqueg05 | 5 |
+
+The bigger stories were split into tasks with sub-issues (for example #730 into #864, #865 and #866, and #721 into #884 to #887).
+
+## Sprint Review
+
+Result of the sprint, from the Scrum board and GitHub on 29 November 2026:
+
+| Story | Points | Result |
+|---|---|---|
+| [#735](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/735) Compare two journals | 3 | Done. Pull request [#891](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/891) (Litone11), merged on 24 Nov, approved by guilhermeao2005 |
+| [#730](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/730) Report an incorrect or missing publication | 5 | Done. Pull request [#894](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/894) (Litone11), merged on 25 Nov, approved by guilhermeao2005 |
+| [#529](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/529) Color-code deadline types on the calendar | 2 | Done. Pull request [#844](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/844) (henriqueg05), merged on 25 Nov, approved by Litone11 |
+| [#527](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/527) Filter deadlines calendar by followed venues or custom lists | 3 | Done. Pull request [#845](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/845) (henriqueg05), merged on 25 Nov, approved by Litone11 |
+| [#720](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/720) View full notification history via "View All" overflow link | 3 | Done. Pull request [#848](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/848) (alvarottsp10), merged on 26 Nov, approved by diogopmac (team 3.2, who built the notification center). It was reverted the same day ([#943](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/943)) because the automatic deploy failed; the cause was the deploy script, fixed in [#945](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/945). The same code went back in [#962](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/962) on 27 Nov |
+| [#576](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/576) Subscribe to next-edition alerts for a recurring conference | 5 | Done. Pull request [#847](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/847) (alvarottsp10), merged on 27 Nov, approved by henriqueg05 after several review rounds |
+| [#907](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/907) Notify when a colleague publishes in a venue I follow | 5 | Done. Pull request [#957](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/957) (guilhermeao2005), merged on 28 Nov, approved by alvarottsp10 |
+| [#721](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/721) Receive venue notifications on both channels reliably | 8 | Done. Pull request [#983](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/983) (guilhermeao2005), merged on 29 Nov. alvarottsp10 asked for changes first and then approved it |
+| [#905](https://github.com/FEUP-MEIC-DS-2026-27/h.i/issues/905) Show open access availability | 5 | Done. Pull request [#1006](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/1006) (henriqueg05), merged on 29 Nov, approved by Litone11 |
+
+**All 39 points are Done.** By member: Litone11 8, guilhermeao2005 13, alvarottsp10 8, henriqueg05 10.
+
+Decisions:
+
+- #720 and #576 build on the per-user notification center of team 3.2 ([#879](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/879), story #611). #720 was first built on its own and then rebuilt on top of it, after talking with team 3.2 in the pull request, so the platform has a single notification center.
+- #721 sends the emails from the venue lists service over SMTP, because the email service of #218 ([#705](https://github.com/FEUP-MEIC-DS-2026-27/h.i/pull/705), another team) is not in `main` yet. All sending goes through one interface, so it can move to #218 later.
+- #730 stores the reports in the venue lists service, since the Publications API belongs to another team.
+- #735 compares journals with the data that the venues API already returns. Its third task, #863 (use the journal data of #722, team 6.1), was closed as not planned: #722 keeps the same API format, so nothing changes on our side.
+
+## Sprint Retrospective
+
+### What went well
+
+- We finished every story of the sprint and more than in Sprint 1: 39 points Done, against 25, including two stories taken during the sprint.
+- Every story pull request was approved by a reviewer before the merge, and the reviews found real problems that were fixed first (for example deleting a venue that has alerts, in #847, and restarting the service while it sends emails, in #983).
+- On 24 November we agreed a review rotation: each member reviews the pull requests of one fixed colleague. Every member reviewed at least one pull request.
+- We worked with team 3.2 on notifications instead of building a second notification center.
+- The bigger stories were split into tasks with sub-issues.
+
+### What to improve
+
+- Four stories (#576, #720, #721 and #907) changed the same files of the venue lists service, which caused conflicts and rebases near the end of the sprint.
+- Two pull requests were opened in the last two days of the sprint (#721 and #905).
+
+### Impediments
+
+- The shared CI runner ran out of disk space (24 to 26 November), so the checks failed before they ran and merges had to wait.
+- After #848 was merged, the automatic deploy failed and the merge was reverted. The cause was the deploy script (fixed in #945), not our code.
+- The email service of #218 (another team) is still not merged.
+
+### Check of the Sprint 1 action points
+
+| Action | Result |
+|---|---|
+| Every pull request of the team is approved by another member before it is merged | Done. All 9 story pull requests were approved before their merge. #962 had no new review because it only restored the approved code of #848 |
+| Each member reviews at least one pull request of the team | Done. All 4 members reviewed at least one |
+| Before a story is taken, check whether it depends on the work of another team and write it in the issue | Done for #527, #529, #721 and #735. The dependency of #720 on #611 (team 3.2) was agreed in its pull request |
+| Open the pull request of each story at least three days before the end of the sprint | 7 of 9 stories. #721 was opened on 28 November and #905, added during the sprint, on 29 November |
+| Every story has an estimate, an assignee and the current iteration on the board | Done. All 9 stories |
+
+### Action points (verifiable)
+
+Each action will be checked at the next retrospective (end of Sprint 3).
+
+| Action | Owner | Check |
+|---|---|---|
+| Every pull request of the team, including the ones that restore or fix code, is approved by another member before it is merged | Scrum Master | 0 team pull requests merged without an approval in Sprint 3 |
+| Open the pull request of each story at least three days before the end of the sprint | Whole team | Each Sprint 3 story has a pull request opened by 11 December |
+| At Planning Two, when two stories change the same files, agree the order in which they are merged | Scrum Master, at Sprint Planning | Each Sprint 3 story that shares files with another one has the merge order written in its issue |
+| Write every dependency on another team in the issue, also when it is agreed in a pull request | Whole team | Every Sprint 3 story with a dependency has it written in the issue |
+| No story of the team is left in "In progress" at the end of the sprint | Scrum Master | On 14 December, no team story is "In progress" on the board |
+
+## Happiness Meter
+
+Scale: 😀 happy, 😐 neutral, ☹️ sad.
+
+| Member | Git username | Sprint 2 |
+|---|---|---|
+| Luís Martins | Litone11 | 😀 |
+| Guilherme Oliveira | guilhermeao2005 | 😀 |
+| Álvaro Pacheco | alvarottsp10 | 😀 |
+| Henrique Gonçalves | henriqueg05 | 😀 |

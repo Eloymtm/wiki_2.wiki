@@ -13,6 +13,8 @@ HumanISE.info acts as a centralized aggregation and visualization system situate
 
 The [repository copy of the C4 diagram](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/docs/c4-model.svg) is also used in the project README. Update both copies when the integrated architecture changes.
 
+See the [original architecture page](Original-Wiki-Technical-and-Design#humaniseinfo-architecture-overview) for the previous C4 diagram, the INESC TEC example dashboard, and the initial design.
+
 ### External Integrations
 
 The [main repository](https://github.com/FEUP-MEIC-DS-2026-27/h.i) defines the integrated stack. Some services use published container images from team repositories, including People & Teams, Publications, Projects, Search, Project Status and Strategic Alignment.
@@ -70,6 +72,13 @@ The shell owns `/login` and the protected `/profile` route. The authentication B
   * Handles requests routed from **API Gateway**.
   * Performs CRUD operations on the **Databases**.
   * Consumes and produces domain events on the **R&D Event Streaming Platform**.
+
+##### VA1 Researchers and Teams
+
+- **People & Teams** owns researcher and team data, membership records, and VA1 role assignments. [People & Teams API contract](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service/blob/main/docs/api-contract.md)
+- **Collaboration Network Service** (`collaboration-network-service`) provides the researcher and interactive graphs in **Collaborations** (`/va1/collaborations`). It reads researcher, project, topic, and publication data from People & Teams. The gateway validates the shared session for `/api/collaboration/*` and forwards the verified identity to the service. [Service repository](https://github.com/FEUP-MEIC-DS-2026-27/Collaboration_Network_Service) · [Compose services](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.yaml#L567-L586) · [Gateway route](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/deploy/nginx-shell.conf#L166-L174)
+
+**VA1 permissions.** The VA1 backend services manage and enforce access to the resources they own. The shared authentication layer validates the user's session and provides their verified identity. People & Teams manages the VA1 role assignments, and each VA1 service applies its own resource-level access rules using that identity. [Authentication and domain API integration](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/integration.md#protected-domain-apis)
 
 #### 2.3 Databases
 Services own their storage. PostgreSQL is used by Publications, Projects, analytics, VA4 and the shared feedback service. Events uses MongoDB, Search maintains an Elasticsearch index, and the authentication BFF keeps sessions in Redis. [Compose service definitions](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/compose.yaml)

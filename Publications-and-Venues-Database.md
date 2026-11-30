@@ -2,6 +2,8 @@
 
 ## Overview
 
+The [original database page](Original-Wiki-Technical-and-Design#publications-and-venues-database) preserves the earlier schema notes and setup steps.
+
 This PostgreSQL schema models academic publishing venues and their associated research activity. It supports:
 
 - Journals and recurring event series (conferences, symposia, and workshops), along with historical venue rankings.

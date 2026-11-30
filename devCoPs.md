@@ -1,8 +1,10 @@
 # Development Communities of Practice
 
+The communities cover architecture, technologies and frameworks, development environments and tooling, and AI-assisted software engineering. See the [original course brief](Original-Wiki-Project-and-Course#home) for the initial scope.
+
 ## Continuous integration
 
-The checked-in workflows use the course's GitHub Actions self-hosted runner, with the `self-hosted`, `linux`, and `x64` labels. Some jobs also specify the `Default` runner group. The organisation's runner settings show current availability and repository access.
+The checked-in workflows use the course's GitHub Actions self-hosted runner, with the `self-hosted`, `linux`, and `x64` labels. Some jobs also specify the `Default` runner group. Members with access to [organization runner settings](https://github.com/organizations/FEUP-MEIC-DS-2026-27/settings/actions/runners) can check availability and repository access there.
 
 | Workflow | Coverage |
 | --- | --- |

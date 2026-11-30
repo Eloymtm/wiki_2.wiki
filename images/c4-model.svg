@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 700" width="1160" height="700" role="img" aria-labelledby="title description">
   <title id="title">HumanISE.info container diagram</title>
-  <desc id="description">Researchers and coordinators use the shell and four federated value areas. The shell gateway routes APIs to value-area services, verifies protected requests through an authentication BFF, and serves frontend remotes. Domain services own their data and use direct data imports and Kafka where needed.</desc>
+  <desc id="description">Researchers and coordinators use the shell and four federated value areas. The shell gateway serves remotes, routes APIs, and verifies protected sessions through an authentication BFF. Domain services manage permissions for their own resources. The VA1 Collaboration Network Service uses People &amp; Teams data. Services use direct data imports and Kafka where needed.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
       <path d="M0 0L8 4L0 8Z" fill="#566b83"/>
@@ -54,7 +54,8 @@
   <path d="M308 356V452M580 356V452M852 356V452" stroke="#d0dbe7"/>
   <text class="heading" x="56" y="375">Researchers and Teams</text>
   <text class="detail" x="56" y="399">People &amp; Teams</text>
-  <text class="detail" x="56" y="421">Collaboration Network</text>
+  <text class="detail" x="56" y="421">Collaboration Network Service</text>
+  <text class="label" x="56" y="441">Uses People &amp; Teams data</text>
   <text class="heading" x="328" y="375">Publications and Venues</text>
   <text class="detail" x="328" y="399">Publications, Venues and Venue Lists</text>
   <text class="detail" x="328" y="421">Conference and writing services</text>
@@ -64,7 +65,7 @@
   <text class="heading" x="872" y="375">Strategic Goals and Indicators</text>
   <text class="detail" x="872" y="399">Planning, Metrics and Dashboards</text>
   <text class="detail" x="872" y="421">Consumers and simulators</text>
-  <text class="label" x="56" y="450">The gateway also routes the platform-wide feedback form to its own service.</text>
+  <text class="label" x="56" y="459">Domain services enforce access to their resources. The gateway routes feedback to a separate service.</text>
 
   <path class="flow" d="M196 471V524"/>
   <path class="flow" d="M580 471V524"/>

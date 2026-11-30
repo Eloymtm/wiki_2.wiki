@@ -55,7 +55,7 @@ For the happiness meter we are using the following scale : 😊 TOP, 😐 MEH, �
 
 # Sprint 2: Publications and Venues
 ## Sprint planning  
-At the classroom review, the team had no unassigned stories to select. After speaking with the Product Owner, the team selected the following stories on 21 November 2026.
+At the classroom review, the team had no unassigned stories to select. According to the [original planning notes](Original-Wiki-Teams-1-to-5#team-34), the Product Owner asked teams to free up stories, and this team planned to revisit work awaiting Sprint 1 acceptance. The team selected the stories below on 21 November 2026 and expected the larger backlog to be manageable because some items needed small refinements.
 
 | User Story | Points |
 | --- | --- |  

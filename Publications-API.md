@@ -28,11 +28,13 @@ openapi.yaml    API contract
 
 ## Run through the shell
 
-From `h.i/federation-value-areas`, set up the [main Compose environment](https://github.com/FEUP-MEIC-DS-2026-27/h.i#readme),
-then start the integrated stack with `docker compose up --build`. Open `http://localhost:3000/va2/publications`
-or call `http://localhost:3000/api/publications`. The shell forwards the request to
+Follow [Getting Started](Getting-Started) to configure the Compose environment in `h.i/federation-value-areas`,
+then start the integrated stack with `docker compose up --build`. Open `http://localhost/va2/publications`
+or call `http://localhost/api/publications` using the default shell port. The shell forwards the request to
 `publications-service:8080` on the Compose network. The integrated Compose configuration
 does not publish the Publications API container port directly on the host.
+
+The [original Publications API page](Original-Wiki-Technical-and-Design#publications-api) preserves the earlier three-checkout debugging workflow and its examples.
 
 ### Database
 
@@ -88,7 +90,7 @@ Researchers and their publications are stored in the existing PostgreSQL databas
 
 - `person` and `author` hold a researcher: the ORCID is in `author.orcid` and the resolved public name is in `person.name`. Any author row with an ORCID is treated as a registered researcher.
 - `publication` stores the work itself, shared by DOI. Works without a DOI use a stable internal placeholder DOI because the column is `NOT NULL`; the API hides that value and still returns `doi: null` (placeholder behaviour, needs to be changed later).
-- OpenAlex supplies `keywords`, `topics` (subfields such as Artificial Intelligence) and `domains` (fields such as Computer Science). The API returns those arrays when it has them. Imports without these terms preserve the values already stored.
+- OpenAlex supplies `keywords`, `topics` (subfields such as Artificial Intelligence) and `domains` (fields such as Computer Science). `GET /api/publications` returns these arrays with the most relevant terms first and duplicates removed. For works with no stored terms, the arrays are empty. The service stores them in three `TEXT[]` columns that it adds to `publication` at startup if needed. Importing without terms, such as when OpenAlex is unavailable, and adding a work by DOI without terms preserve the values already stored.
 - The venue is stored as an `academic_activity`: journals map to `journal`, and conference and workshop papers map to `event_series`.
 - `publication_file` stores every attached full text: its version (`preprint`, `postprint`, `published`), origin (`open-access` or `upload`), size, and the path on disk under `PDF_STORAGE_DIR`. At most one automatically imported open-access copy is kept per publication; uploaded versions can coexist.
 

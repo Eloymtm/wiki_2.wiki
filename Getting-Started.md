@@ -6,7 +6,7 @@ The project lives in [h.i](https://github.com/FEUP-MEIC-DS-2026-27/h.i). Work fr
 
 Use Docker with Compose v2. Copy the repository’s `.env.example` to `.env` in `federation-value-areas`, configure the image tags and local settings, and follow the quick start for GitHub Container Registry access. Compose builds some components from `h.i` and pulls others as published images. The shell is the default browser entry point at [http://localhost](http://localhost), on host port 80. Service addresses inside Docker use the Compose service names.
 
-Use the [authentication guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md) to enable local sign-in. Use the [deployment instructions](https://github.com/FEUP-MEIC-DS-2026-27/h.i#deployment) for the HTTP VM script and the separate HTTPS authentication overlay.
+Use the [authentication guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md) to enable local sign-in. For deployment, see the [HTTP VM script](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/scripts/deploy.sh) or the [HTTPS authentication overlay instructions](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/authentication.md#https-deployment-option).
 
 ## Work on the frontends
 

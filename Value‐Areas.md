@@ -15,8 +15,10 @@ The integrated VA1 frontend is in `apps/va1`. Compose uses the published Go Peop
 
 - [VA1 contributor guide](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/apps/va1/README.md) describes the Teams directory, history and composition, role-gated membership edits, researcher search and profiles, and demo data.
 - [People & Teams service](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service) owns the [API contract](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service/blob/main/docs/api-contract.md) and [database schema](https://github.com/FEUP-MEIC-DS-2026-27/People_Teams_Service/blob/main/docs/database-schema.md).
+- [Collaboration Network Service](https://github.com/FEUP-MEIC-DS-2026-27/Collaboration_Network_Service) powers the researcher and interactive collaboration graphs using data from People & Teams. See [VA1 services and permissions](HumanISE.info-Architecture-Overview#va1-researchers-and-teams) for how the shared session and VA1 authorization fit together.
 - [Team structure import](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/team-import.md) covers preview, confirmation, and preservation of manual edits. [Researcher ingestion and source management](https://github.com/FEUP-MEIC-DS-2026-27/h.i/blob/main/federation-value-areas/docs/researcher-ingestion.md) covers administrator access, configured source inventory, and manual import.
 - [Researchers and Teams Sprint 0 data model](Researchers-and-Teams-Sprint-0-Data-Model) preserves the original prototype diagram and SQL reference.
+- The [original Value Areas page](Original-Wiki-Technical-and-Design#value-areas) has the prototype model in its original wording.
 
 ## VA2 Publications and Venues
 

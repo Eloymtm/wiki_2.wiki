@@ -2,6 +2,12 @@
 
 Browse the HumanISE.info wiki as it stood on 29 November 2026, before the reorganization. The archive preserves the exact text of each page from commit 6ac2471. Archive sections may include old setup instructions, placeholder links, or sprint statuses recorded at the time. Use the **Current** column for the maintained version.
 
+The snapshot covers all 33 Markdown files and 11 tracked media files. The nine unchanged VA2 mockup images remain at their original paths. Copies of both original VA3 diagram files are linked below, along with the original system C4 diagram from the project repository.
+
+The [30 November updates](Original-Wiki-November-30-Updates) cover the five pages added or edited on the original wiki branch after this snapshot, including the new Team 3.1 page.
+
+The original pages also preserve links to external material such as issue attachments and spreadsheets. Those remain subject to the hosting service's access and availability.
+
 ## Find an original page
 
 ### Project and course
